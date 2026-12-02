@@ -1,5 +1,5 @@
 {
-  "assumption": "Equal weights across the class holdings in the price sheet (SPY and IGV are benchmarks, not holdings). Replace with the real class weights if the class portfolio is not equal-weighted.",
+  "assumption": "Equal weights across the class holdings in the price sheet (per Brandon, Dec 2, 2026). SPY and IGV are benchmarks, not holdings.",
   "window": {
     "start": "2026-09-04",
     "end": "2026-11-27"

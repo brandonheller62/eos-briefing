@@ -380,7 +380,7 @@
     "figure": "Portfolio before: volatility",
     "site": 0.24122166217586535,
     "source": "-",
-    "sourceRef": "computed; weights are an ASSUMPTION",
+    "sourceRef": "computed; equal weights",
     "status": "computed"
   },
   {
@@ -388,7 +388,7 @@
     "figure": "Portfolio before: beta",
     "site": 1.057900195319211,
     "source": "-",
-    "sourceRef": "computed; weights are an ASSUMPTION",
+    "sourceRef": "computed; equal weights",
     "status": "computed"
   },
   {
@@ -396,7 +396,7 @@
     "figure": "Portfolio sell: volatility",
     "site": 0.22625953869902385,
     "source": "-",
-    "sourceRef": "computed; weights are an ASSUMPTION",
+    "sourceRef": "computed; equal weights",
     "status": "computed"
   },
   {
@@ -404,7 +404,7 @@
     "figure": "Portfolio sell: beta",
     "site": 0.9756165901905012,
     "source": "-",
-    "sourceRef": "computed; weights are an ASSUMPTION",
+    "sourceRef": "computed; equal weights",
     "status": "computed"
   },
   {
@@ -412,7 +412,7 @@
     "figure": "Portfolio keep: volatility",
     "site": 0.23517582425761369,
     "source": "-",
-    "sourceRef": "computed; weights are an ASSUMPTION",
+    "sourceRef": "computed; equal weights",
     "status": "computed"
   },
   {
@@ -420,7 +420,7 @@
     "figure": "Portfolio keep: beta",
     "site": 1.0389541489233944,
     "source": "-",
-    "sourceRef": "computed; weights are an ASSUMPTION",
+    "sourceRef": "computed; equal weights",
     "status": "computed"
   },
   {

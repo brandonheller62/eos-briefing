@@ -9,8 +9,10 @@ export const config = {
 
   /* 1. The verdict. Rubric: you must write the decision and the reasoning yourself. */
   verdict: {
-    pltrDecision: "[BRANDON WRITES THIS: Keep or Sell]",
+    pltrDecision: "Keep",
     pltrTarget: "[BRANDON WRITES THIS: 12-month price target, e.g. $___]",
+    /** Which section-8 scenario is the trade: "keep" (keep PLTR, add JPM) or "sell" (sell PLTR, buy JPM). */
+    trade: "keep" as "keep" | "sell",
     pickTarget: "[BRANDON WRITES THIS: JPM 12-month price target, e.g. $___]",
     reasoning: [
       "[BRANDON WRITES THIS: your decision and reasoning, in your own words. Add as many paragraphs as you like.]",

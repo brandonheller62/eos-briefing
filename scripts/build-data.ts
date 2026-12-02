@@ -302,8 +302,8 @@ function buildPortfolio() {
   };
   const sc = { before: port(w0), sell: port(sell), keep: port(keep) };
   for (const [k, v] of Object.entries(sc)) {
-    check({ section: "8", figure: `Portfolio ${k}: volatility`, site: v.vol, source: "-", sourceRef: "computed; weights are an ASSUMPTION", status: "computed" });
-    check({ section: "8", figure: `Portfolio ${k}: beta`, site: v.beta, source: "-", sourceRef: "computed; weights are an ASSUMPTION", status: "computed" });
+    check({ section: "8", figure: `Portfolio ${k}: volatility`, site: v.vol, source: "-", sourceRef: "computed; equal weights", status: "computed" });
+    check({ section: "8", figure: `Portfolio ${k}: beta`, site: v.beta, source: "-", sourceRef: "computed; equal weights", status: "computed" });
   }
   write("portfolio.json", {
     assumption: holdingsFile.weights ? "Class weights from data/manual/portfolio_weights.json" : holdingsFile.ASSUMPTION,

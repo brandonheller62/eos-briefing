@@ -1,5 +1,5 @@
 {
-  "ASSUMPTION": "Equal weights across the class holdings in the price sheet (SPY and IGV are benchmarks, not holdings). Replace with the real class weights if the class portfolio is not equal-weighted.",
+  "ASSUMPTION": "Equal weights across the class holdings in the price sheet (per Brandon, Dec 2, 2026). SPY and IGV are benchmarks, not holdings.",
   "holdings": ["PLTR","ORCL","SOFI","CEG","NVDA","ELF","CROX","JNJ","WMT","GILD","NBIX","LLY","TTWO","CVX","AAPL","AVGO"],
   "weights": null
 }

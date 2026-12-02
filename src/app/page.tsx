@@ -69,7 +69,7 @@ export default function Page() {
           <div className="grid gap-6 md:grid-cols-3">
             <div className="border-t border-accent pt-3">
               <div className="eyebrow">PLTR decision</div>
-              <div className="mt-2"><Placeholder>{config.verdict.pltrDecision}</Placeholder></div>
+              <div className="mt-2">{config.verdict.pltrDecision.startsWith("[BRANDON") ? <Placeholder>{config.verdict.pltrDecision}</Placeholder> : <span className="display text-[2.5rem] text-accent">{config.verdict.pltrDecision} PLTR, add {PICK}</span>}</div>
             </div>
             <div className="border-t border-line pt-3">
               <div className="eyebrow">PLTR 12-month target</div>
@@ -294,8 +294,11 @@ export default function Page() {
               {Object.entries(scen).map(([k, s]) => {
                 const w = s.weights as Record<string, number>;
                 return (
-                  <tr key={k}>
-                    <td>{s.label}</td>
+                  <tr key={k} className={k === config.verdict.trade ? "bg-ink-2" : ""}>
+                    <td>
+                      {s.label}
+                      {k === config.verdict.trade && <span className="eyebrow ml-3 text-accent">My trade</span>}
+                    </td>
                     <td>{pct(w.PLTR ?? 0, 1, false)}</td>
                     <td>{pct(w[PICK] ?? 0, 1, false)}</td>
                     <td className={k !== "before" ? tone(scen.before.vol - s.vol) : ""}>{pct(s.vol, 1, false)}</td>
