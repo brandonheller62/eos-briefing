@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import ExcelJS from "exceljs";
 import { reverseDcf, solveImpliedGrowth, type ReverseDcfInputs } from "../src/lib/dcf";
+import { jpmDcf, type JpmInputs, type JpmModel, type JpmScenario } from "../src/lib/jpmDcf";
 import { riskStats, dailyReturns, correlation, stdev, covariance, mean, TRADING_DAYS } from "../src/lib/stats";
 
 const ROOT = path.resolve(__dirname, "..");
@@ -355,6 +356,75 @@ function buildPortfolio() {
   });
 }
 
+// ---------------------------------------------------------------- JPM Part 2 DCF (two workbooks)
+function tryNum(ws: ExcelJS.Worksheet, addr: string): number | null {
+  const v = val(ws.getCell(addr).value);
+  return typeof v === "number" ? v : null;
+}
+
+async function buildJpmDcf() {
+  const engine = JSON.parse(fs.readFileSync(path.join(DATA, "raw", "jpm_engine_values.json"), "utf8"));
+  const models: Record<string, unknown> = {};
+  let comps: unknown = null;
+  for (const model of ["Standard", "Bank"] as JpmModel[]) {
+    const file = `JPM_DCF_${model}.xlsx`;
+    const wb = await readWorkbook(file);
+    const inp = wb.getWorksheet("Inputs")!;
+    const dcfWs = wb.getWorksheet("DCF")!;
+    const n = (ws: ExcelJS.Worksheet, a: string) => {
+      const x = tryNum(ws, a);
+      if (x == null) throw new Error(`${file} ${ws.name}!${a} is not a number`);
+      return x;
+    };
+    // Same formulas as the workbook: Inputs!G21 = D21-E21+F21, Inputs!B10 = G23/G22, Inputs!B16 = B13+B14*B15
+    const ttm = (row: number) => n(inp, `D${row}`) - n(inp, `E${row}`) + n(inp, `F${row}`);
+    const inputs: JpmInputs = {
+      price: n(inp, "B5"), shares: n(inp, "B6"), cash: n(inp, "B7"), debt: n(inp, "B8"), equity: n(inp, "B9"),
+      taxRate: ttm(23) / ttm(22), baseRevenue: ttm(21), discountRate: n(inp, "B13") + n(inp, "B14") * n(inp, "B15"),
+    };
+    const excelSaved = tryNum(inp, "B10") != null;
+    const ref = (excelCell: [ExcelJS.Worksheet, string], engineVal: number) => {
+      const x = tryNum(excelCell[0], excelCell[1]);
+      return x != null ? { v: x, by: `Excel result ${file} ${excelCell[0].name}!${excelCell[1]}` } : { v: engineVal, by: `${file} ${excelCell[0].name}!${excelCell[1]}, recalculated by formulas engine (open + save in Excel to check against Excel itself)` };
+    };
+    const e = engine[model];
+    for (const [k, cell, ev] of [["taxRate", "B10", e.taxRate], ["baseRevenue", "G21", e.baseRevenue], ["discountRate", "B16", e.discountRate]] as const) {
+      const rr = ref([inp, cell], ev);
+      check({ section: "6b", figure: `JPM ${model}: ${k}`, site: inputs[k], source: rr.v, sourceRef: rr.by, tolerance: 1e-9 });
+    }
+    const label = (r: number) => String(val(dcfWs.getCell(`A${r}`).value) ?? "");
+    const scenarios = Object.fromEntries(["Bear", "Base", "Bull"].map((s, j) => {
+      const c = "BCD"[j];
+      const sc: JpmScenario = { growth: n(dcfWs, `${c}6`), margin: n(dcfWs, `${c}7`), reinvestment: n(dcfWs, `${c}8`), terminalGrowth: n(dcfWs, `${c}9`) };
+      const out = jpmDcf(model, inputs, sc);
+      const rr = ref([dcfWs, `${c}${e.perShareRow}`], e.perShare[s]);
+      check({ section: "6b/9", figure: `JPM ${model} ${s}: value per share`, site: out.perShare, source: rr.v, sourceRef: rr.by, tolerance: 1e-6 });
+      return [s, { inputs: sc, perShare: out.perShare, upside: out.upside, tvShare: out.tvShare, reference: rr.v, referenceBy: rr.by }];
+    }));
+    const base = scenarios.Base.inputs as JpmScenario;
+    const up = jpmDcf(model, { ...inputs, discountRate: inputs.discountRate + 0.01 }, base);
+    check({ section: "7", figure: `JPM ${model} Base at discount rate +1pt`, site: up.perShare, source: "-", sourceRef: `${file} formulas with discount rate + 0.01`, status: "computed" });
+    models[model] = {
+      file, excelSaved, inputs, scenarios,
+      labels: { growth: label(6), margin: label(7), reinvestment: label(8), terminalGrowth: label(9) },
+      reasons: { growth: String(val(dcfWs.getCell("E6").value)), margin: String(val(dcfWs.getCell("E7").value)), reinvestment: String(val(dcfWs.getCell("E8").value)), terminalGrowth: String(val(dcfWs.getCell("E9").value)) },
+      about: String(val(dcfWs.getCell("A2").value)),
+      ratesUp1: { discountRate: inputs.discountRate + 0.01, perShare: up.perShare, change: up.perShare / (scenarios.Base.perShare as number) - 1 },
+    };
+    if (!comps) {
+      const cw = wb.getWorksheet("Comps")!;
+      const rows = [4, 5, 6, 7].map((r) => {
+        const g = (col: string) => { const x = val(cw.getCell(`${col}${r}`).value); return typeof x === "number" ? x : null; };
+        return { ticker: String(val(cw.getCell(`A${r}`).value)), name: String(val(cw.getCell(`B${r}`).value)), pe: g("C"), fwdPe: g("D"), evEbitda: g("E"), pb: g("F"), beta: g("G") };
+      });
+      for (const row of rows) for (const k of ["pe", "fwdPe", "pb"] as const)
+        if (row[k] != null) check({ section: "6b", figure: `${row.ticker} ${k}`, site: row[k]!, source: row[k]!, sourceRef: `${file} Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_${row.ticker}.json)`, status: "manual" });
+      comps = { rows, source: String(val(cw.getCell("A10").value)), note: String(val(cw.getCell("A11").value)) };
+    }
+  }
+  write("jpmdcf.json", { models, comps });
+}
+
 // ---------------------------------------------------------------- manual + optional files
 function buildManual() {
   const q3 = readJson("manual/pltr_q3_2026.json");
@@ -372,7 +442,6 @@ function buildManual() {
 
 async function buildOptional() {
   // Stats workbook (Part 1). Not required to build; when present, its raw values are dumped for checking.
-  const jpmDcf = fs.readdirSync(DATA).find((f) => /JPM.*DCF.*\.xlsx$/i.test(f));
   const dump = async (file: string) => {
     const wb = await readWorkbook(file);
     const out: Record<string, Record<string, unknown>> = {};
@@ -387,14 +456,13 @@ async function buildOptional() {
   };
   write("optional.json", {
     statsWorkbook: { file: STATS_FILE },
-    jpmDcfWorkbook: jpmDcf ? { file: jpmDcf, sheets: await dump(jpmDcf) } : null,
   });
-  if (!jpmDcf) check({ section: "6b/7", figure: "JPM Bear/Base/Bull DCF", site: "-", source: null, sourceRef: "data/JPM_DCF.xlsx not found (add later)" });
 }
 
 (async () => {
   await buildPricesAndRisk();
   await buildDcf();
+  await buildJpmDcf();
   buildJpm();
   buildPortfolio();
   buildManual();

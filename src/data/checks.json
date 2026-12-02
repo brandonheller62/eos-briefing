@@ -1488,6 +1488,226 @@
     "status": "computed"
   },
   {
+    "section": "6b",
+    "figure": "JPM Standard: taxRate",
+    "site": 0.22640668784954684,
+    "source": 0.22640668784954684,
+    "sourceRef": "JPM_DCF_Standard.xlsx Inputs!B10, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "tolerance": 1e-9,
+    "status": "match"
+  },
+  {
+    "section": "6b",
+    "figure": "JPM Standard: baseRevenue",
+    "site": 203153,
+    "source": 203153,
+    "sourceRef": "JPM_DCF_Standard.xlsx Inputs!G21, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "tolerance": 1e-9,
+    "status": "match"
+  },
+  {
+    "section": "6b",
+    "figure": "JPM Standard: discountRate",
+    "site": 0.1001,
+    "source": 0.1001,
+    "sourceRef": "JPM_DCF_Standard.xlsx Inputs!B16, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "tolerance": 1e-9,
+    "status": "match"
+  },
+  {
+    "section": "6b/9",
+    "figure": "JPM Standard Bear: value per share",
+    "site": 186.41108099528137,
+    "source": 186.41108099528137,
+    "sourceRef": "JPM_DCF_Standard.xlsx DCF!B63, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "tolerance": 0.000001,
+    "status": "match"
+  },
+  {
+    "section": "6b/9",
+    "figure": "JPM Standard Base: value per share",
+    "site": 310.0690466420904,
+    "source": 310.0690466420904,
+    "sourceRef": "JPM_DCF_Standard.xlsx DCF!C63, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "tolerance": 0.000001,
+    "status": "match"
+  },
+  {
+    "section": "6b/9",
+    "figure": "JPM Standard Bull: value per share",
+    "site": 423.84379069279413,
+    "source": 423.84379069279413,
+    "sourceRef": "JPM_DCF_Standard.xlsx DCF!D63, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "tolerance": 0.000001,
+    "status": "match"
+  },
+  {
+    "section": "7",
+    "figure": "JPM Standard Base at discount rate +1pt",
+    "site": 264.2720657223423,
+    "source": "-",
+    "sourceRef": "JPM_DCF_Standard.xlsx formulas with discount rate + 0.01",
+    "status": "computed"
+  },
+  {
+    "section": "6b",
+    "figure": "JPM pe",
+    "site": 13.6,
+    "source": 13.6,
+    "sourceRef": "JPM_DCF_Standard.xlsx Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_JPM.json)",
+    "status": "manual"
+  },
+  {
+    "section": "6b",
+    "figure": "JPM fwdPe",
+    "site": 12.7,
+    "source": 12.7,
+    "sourceRef": "JPM_DCF_Standard.xlsx Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_JPM.json)",
+    "status": "manual"
+  },
+  {
+    "section": "6b",
+    "figure": "JPM pb",
+    "site": 2.46,
+    "source": 2.46,
+    "sourceRef": "JPM_DCF_Standard.xlsx Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_JPM.json)",
+    "status": "manual"
+  },
+  {
+    "section": "6b",
+    "figure": "BAC pe",
+    "site": 11.63,
+    "source": 11.63,
+    "sourceRef": "JPM_DCF_Standard.xlsx Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_BAC.json)",
+    "status": "manual"
+  },
+  {
+    "section": "6b",
+    "figure": "BAC fwdPe",
+    "site": 9.42,
+    "source": 9.42,
+    "sourceRef": "JPM_DCF_Standard.xlsx Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_BAC.json)",
+    "status": "manual"
+  },
+  {
+    "section": "6b",
+    "figure": "BAC pb",
+    "site": 1.24,
+    "source": 1.24,
+    "sourceRef": "JPM_DCF_Standard.xlsx Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_BAC.json)",
+    "status": "manual"
+  },
+  {
+    "section": "6b",
+    "figure": "WFC pe",
+    "site": 11.41,
+    "source": 11.41,
+    "sourceRef": "JPM_DCF_Standard.xlsx Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_WFC.json)",
+    "status": "manual"
+  },
+  {
+    "section": "6b",
+    "figure": "WFC fwdPe",
+    "site": 10.29,
+    "source": 10.29,
+    "sourceRef": "JPM_DCF_Standard.xlsx Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_WFC.json)",
+    "status": "manual"
+  },
+  {
+    "section": "6b",
+    "figure": "WFC pb",
+    "site": 1.56,
+    "source": 1.56,
+    "sourceRef": "JPM_DCF_Standard.xlsx Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_WFC.json)",
+    "status": "manual"
+  },
+  {
+    "section": "6b",
+    "figure": "C pe",
+    "site": 11.45,
+    "source": 11.45,
+    "sourceRef": "JPM_DCF_Standard.xlsx Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_C.json)",
+    "status": "manual"
+  },
+  {
+    "section": "6b",
+    "figure": "C fwdPe",
+    "site": 9.06,
+    "source": 9.06,
+    "sourceRef": "JPM_DCF_Standard.xlsx Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_C.json)",
+    "status": "manual"
+  },
+  {
+    "section": "6b",
+    "figure": "C pb",
+    "site": 1.03,
+    "source": 1.03,
+    "sourceRef": "JPM_DCF_Standard.xlsx Comps; Yahoo quoteSummary Dec 2, 2026 (data/raw/yahoo_stats_C.json)",
+    "status": "manual"
+  },
+  {
+    "section": "6b",
+    "figure": "JPM Bank: taxRate",
+    "site": 0.22640668784954684,
+    "source": 0.22640668784954684,
+    "sourceRef": "JPM_DCF_Bank.xlsx Inputs!B10, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "tolerance": 1e-9,
+    "status": "match"
+  },
+  {
+    "section": "6b",
+    "figure": "JPM Bank: baseRevenue",
+    "site": 203153,
+    "source": 203153,
+    "sourceRef": "JPM_DCF_Bank.xlsx Inputs!G21, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "tolerance": 1e-9,
+    "status": "match"
+  },
+  {
+    "section": "6b",
+    "figure": "JPM Bank: discountRate",
+    "site": 0.1001,
+    "source": 0.1001,
+    "sourceRef": "JPM_DCF_Bank.xlsx Inputs!B16, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "tolerance": 1e-9,
+    "status": "match"
+  },
+  {
+    "section": "6b/9",
+    "figure": "JPM Bank Bear: value per share",
+    "site": 226.59237455547006,
+    "source": 226.59237455547006,
+    "sourceRef": "JPM_DCF_Bank.xlsx DCF!B61, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "tolerance": 0.000001,
+    "status": "match"
+  },
+  {
+    "section": "6b/9",
+    "figure": "JPM Bank Base: value per share",
+    "site": 304.27800585164687,
+    "source": 304.27800585164687,
+    "sourceRef": "JPM_DCF_Bank.xlsx DCF!C61, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "tolerance": 0.000001,
+    "status": "match"
+  },
+  {
+    "section": "6b/9",
+    "figure": "JPM Bank Bull: value per share",
+    "site": 403.7081788337758,
+    "source": 403.7081788337758,
+    "sourceRef": "JPM_DCF_Bank.xlsx DCF!D61, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "tolerance": 0.000001,
+    "status": "match"
+  },
+  {
+    "section": "7",
+    "figure": "JPM Bank Base at discount rate +1pt",
+    "site": 264.18870904902957,
+    "source": "-",
+    "sourceRef": "JPM_DCF_Bank.xlsx formulas with discount rate + 0.01",
+    "status": "computed"
+  },
+  {
     "section": "7",
     "figure": "JPM FY2023 interest coverage (LTD)",
     "site": 4.898753401252927,
@@ -1760,13 +1980,5 @@
     "source": 315.37,
     "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
     "status": "manual"
-  },
-  {
-    "section": "6b/7",
-    "figure": "JPM Bear/Base/Bull DCF",
-    "site": "-",
-    "source": null,
-    "sourceRef": "data/JPM_DCF.xlsx not found (add later)",
-    "status": "missing"
   }
 ]

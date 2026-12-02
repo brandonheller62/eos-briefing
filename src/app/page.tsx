@@ -4,12 +4,13 @@ import dcf from "@/data/dcf.json";
 import jpm from "@/data/jpm.json";
 import portfolio from "@/data/portfolio.json";
 import manual from "@/data/manual.json";
-import optionalRaw from "@/data/optional.json";
+import jpmdcfRaw from "@/data/jpmdcf.json";
 import { config, youtubeEmbed } from "@/config";
 import { Section, Src, Tex, Placeholder, Stat, Sub } from "@/components/ui";
 import { IndexChart, BarChart, Heatmap } from "@/components/charts";
 import { DcfExplorer } from "@/components/DcfExplorer";
-import { ModelCheck } from "@/components/ModelCheck";
+import { ModelCheck, JpmModelCheck } from "@/components/ModelCheck";
+import { JpmDcfExplorer } from "@/components/JpmDcfExplorer";
 import { BorrowedFeature } from "@/components/BorrowedFeature";
 import { pct, usd, usdM, usdMx, num, tone, dateLabel } from "@/lib/format";
 import type { ReverseDcfInputs } from "@/lib/dcf";
@@ -22,7 +23,8 @@ const ASOF = dateLabel(prices.asOf);
 const PRICE_SRC = `As of ${ASOF} close. Source: Google Finance / Yahoo Finance daily closes (class price sheet in ${prices.file}; ${PICK} from Yahoo Finance).`;
 const RISK_SRC = `${dateLabel(risk.window.start)} – ${ASOF}, ${risk.window.nReturns} daily returns. Computed from the price data above. Risk-free ${pct(risk.riskFree.value, 2, false)} (${risk.riskFree.source}, ${dateLabel(risk.riskFree.date)}).`;
 const dcfInputs = dcf.inputs as ReverseDcfInputs;
-const optional = optionalRaw as { statsWorkbook: { file: string } | null; jpmDcfWorkbook: { file: string } | null };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const jd = jpmdcfRaw as any;
 
 const NAV = [
   ["verdict", "Verdict"], ["video", "Video"], ["price", "Price"], ["risk", "Risk"], ["business", "Business"],
@@ -244,11 +246,24 @@ export default function Page() {
           </Src>
 
           <Sub>(b) {PICK}: Bear / Base / Bull DCF</Sub>
-          {optional.jpmDcfWorkbook ? (
-            <Placeholder>[{PICK} DCF workbook found ({optional.jpmDcfWorkbook.file}). Ask Claude to wire its formulas into the page.]</Placeholder>
-          ) : (
-            <Placeholder>[BRANDON: add your Part 2 DCF workbook as data/JPM_DCF.xlsx, then ask Claude to wire in its Bear / Base / Bull formulas]</Placeholder>
-          )}
+          <JpmDcfExplorer models={jd.models} />
+          <Src>
+            {jd.models.Standard.file} and {jd.models.Bank.file} (Inputs, DCF and Comps tabs). Inputs: SEC 10-K / 10-Q XBRL (FY2023–FY2025, 9 months to Sep 30, 2026); price: Yahoo Finance Nov 27, 2026 close; discount rate {pct(jd.models.Standard.inputs.discountRate, 2, false)} = 10Y Treasury 4.91% (FRED DGS10, Nov 24) + Yahoo beta × 5% ERP. Scenario reasons are drafts.
+          </Src>
+
+          <Sub>{PICK} vs. competitors</Sub>
+          <table className="tbl max-w-[860px]">
+            <thead><tr><th>Ticker</th><th>P/E</th><th>Fwd P/E</th><th>EV/EBITDA</th><th>Price/Book</th><th>Beta</th></tr></thead>
+            <tbody>
+              {jd.comps.rows.map((r: { ticker: string; name: string; pe: number | null; fwdPe: number | null; evEbitda: number | null; pb: number | null; beta: number | null }) => (
+                <tr key={r.ticker}>
+                  <td className={r.ticker === PICK ? "text-accent" : ""}>{r.ticker} <span className="text-muted">{r.name}</span></td>
+                  {(["pe", "fwdPe", "evEbitda", "pb", "beta"] as const).map((k) => <td key={k}>{r[k] == null ? <span className="text-muted">n/m</span> : num(r[k] as number)}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <Src>{jd.comps.source} {jd.comps.note}</Src>
         </Section>
 
         {/* ---------------------------------------------------------------- 7 */}
@@ -276,13 +291,24 @@ export default function Page() {
           </Src>
 
           <Sub>If rates rise 1 percentage point</Sub>
-          <div className="grid max-w-[860px] gap-6 md:grid-cols-3">
-            <Stat label="PLTR value / share, now" value={usd(dcf.excel.perShare)} note={`${dcf.file} C33`} />
-            <Stat label={`Discount rate ${pct(dcf.site.discountRate, 2, false)} → ${pct(dcf.ratesUp1.discountRate, 2, false)}`} value={usd(dcf.ratesUp1.perShare)} />
-            <Stat label="Change" value={pct(dcf.ratesUp1.change)} className={tone(dcf.ratesUp1.change)} />
-          </div>
+          <table className="tbl max-w-[860px]">
+            <thead><tr><th>Value per share</th><th>Now</th><th>Rate +1 pt</th><th>Change</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>PLTR reverse DCF ({pct(dcf.site.discountRate, 2, false)} → {pct(dcf.ratesUp1.discountRate, 2, false)})</td>
+                <td>{usd(dcf.excel.perShare)}</td><td>{usd(dcf.ratesUp1.perShare)}</td><td className={tone(dcf.ratesUp1.change)}>{pct(dcf.ratesUp1.change)}</td>
+              </tr>
+              {(["Standard", "Bank"] as const).map((k) => (
+                <tr key={k}>
+                  <td>{PICK} Base, {k} version ({pct(jd.models[k].inputs.discountRate, 2, false)} → {pct(jd.models[k].ratesUp1.discountRate, 2, false)})</td>
+                  <td>{usd(jd.models[k].scenarios.Base.perShare)}</td><td>{usd(jd.models[k].ratesUp1.perShare)}</td><td className={tone(jd.models[k].ratesUp1.change)}>{pct(jd.models[k].ratesUp1.change)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="h-6" />
           <Src>
-            Same PLTR reverse DCF re-run with the discount rate +1 point and every other input unchanged ({dcf.file}). Most of PLTR&apos;s value comes from cash flows far in the future (terminal value {pct(dcf.excel.tvShare, 0, false)} of EV), so a higher rate hits it hard. {PICK} rate test: added once the Part 2 DCF workbook is in data/.
+            Each model re-run with the discount rate +1 point and every other input unchanged ({dcf.file}, {jd.models.Standard.file}, {jd.models.Bank.file}). All three lose 12–15%. {PICK} falls slightly more in percentage terms because its discount rate starts lower ({pct(jd.models.Standard.inputs.discountRate, 2, false)} vs. {pct(dcf.site.discountRate, 2, false)}), so one extra point is a bigger relative change. PLTR&apos;s value leans heavily on the far future (terminal value {pct(dcf.excel.tvShare, 0, false)} of EV).
           </Src>
         </Section>
 
@@ -332,8 +358,9 @@ export default function Page() {
           <Sub>(b) Does the site&apos;s DCF equal the spreadsheet?</Sub>
           <div className="max-w-[860px]">
             <ModelCheck inputs={dcfInputs} excel={dcf.excel.perShare} cell="C33" file={dcf.file} />
+            <JpmModelCheck models={jd.models} />
           </div>
-          <Src>The spreadsheet value is the result Excel saved in cell C33. The site value is recalculated in your browser from the same inputs each time the page loads. ✓ means they agree to the cent.</Src>
+          <Src>PLTR: the spreadsheet value is the result Excel saved in cell C33. JPM: Excel&apos;s saved result in each workbook&apos;s value-per-share row (or, until the file has been saved in Excel, the same formulas recalculated by an independent formula engine). The site value is recalculated in your browser from the same inputs each time the page loads. ✓ means they agree to the cent.</Src>
         </Section>
 
         {/* ---------------------------------------------------------------- 10 */}
@@ -347,7 +374,8 @@ export default function Page() {
             <li>PLTR Q3 2026 figures: {q3.source}, {dateLabel(q3.date)}. Balance sheet and share count: Q3 2026 10-Q (via {dcf.file}).</li>
             <li>Valuation comps: {manual.comps.source}, {dateLabel(manual.comps.date)}.</li>
             <li>{PICK} financials: {jpm.source}. Retrieved {dateLabel(jpm.retrieved)}.</li>
-            <li>Reverse DCF: {dcf.file} (my own workbook).</li>
+            <li>Reverse DCF: {dcf.file} (my own workbook). {PICK} DCF: {jd.models.Standard.file} and {jd.models.Bank.file}.</li>
+            <li>{PICK} comps: {jd.comps.source}</li>
             <li>Credit ratings: {manual.credit.JPM.ratingSource}. {manual.credit.PLTR.ratingSource}.</li>
             <li>Video: {config.video.caption}</li>
           </ul>

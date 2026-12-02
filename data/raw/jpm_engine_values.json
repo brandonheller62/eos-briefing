@@ -1,0 +1,26 @@
+{
+  "Standard": {
+    "file": "JPM_DCF_Standard.xlsx",
+    "perShareRow": 63,
+    "perShare": {
+      "Bear": 186.41108099528137,
+      "Base": 310.0690466420904,
+      "Bull": 423.84379069279413
+    },
+    "taxRate": 0.22640668784954684,
+    "baseRevenue": 203153.0,
+    "discountRate": 0.1001
+  },
+  "Bank": {
+    "file": "JPM_DCF_Bank.xlsx",
+    "perShareRow": 61,
+    "perShare": {
+      "Bear": 226.59237455547006,
+      "Base": 304.27800585164687,
+      "Bull": 403.7081788337758
+    },
+    "taxRate": 0.22640668784954684,
+    "baseRevenue": 203153.0,
+    "discountRate": 0.1001
+  }
+}

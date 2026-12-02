@@ -1,0 +1,192 @@
+{
+  "models": {
+    "Standard": {
+      "file": "JPM_DCF_Standard.xlsx",
+      "excelSaved": false,
+      "inputs": {
+        "price": 322.96,
+        "shares": 2683,
+        "cash": 326271,
+        "debt": 460160,
+        "equity": 372368,
+        "taxRate": 0.22640668784954684,
+        "baseRevenue": 203153,
+        "discountRate": 0.1001
+      },
+      "scenarios": {
+        "Bear": {
+          "inputs": {
+            "growth": 0.01,
+            "margin": 0.36,
+            "reinvestment": 0.03,
+            "terminalGrowth": 0.025
+          },
+          "perShare": 186.41108099528137,
+          "upside": -0.42280443090388475,
+          "tvShare": 0.612727377971138,
+          "reference": 186.41108099528137,
+          "referenceBy": "JPM_DCF_Standard.xlsx DCF!B63, recalculated by formulas engine (open + save in Excel to check against Excel itself)"
+        },
+        "Base": {
+          "inputs": {
+            "growth": 0.05,
+            "margin": 0.4,
+            "reinvestment": 0.02,
+            "terminalGrowth": 0.03
+          },
+          "perShare": 310.0690466420904,
+          "upside": -0.03991501535146624,
+          "tvShare": 0.6151729981733053,
+          "reference": 310.0690466420904,
+          "referenceBy": "JPM_DCF_Standard.xlsx DCF!C63, recalculated by formulas engine (open + save in Excel to check against Excel itself)"
+        },
+        "Bull": {
+          "inputs": {
+            "growth": 0.08,
+            "margin": 0.43,
+            "reinvestment": 0.01,
+            "terminalGrowth": 0.03
+          },
+          "perShare": 423.84379069279413,
+          "upside": 0.31237240120384624,
+          "tvShare": 0.6114876527177677,
+          "reference": 423.84379069279413,
+          "referenceBy": "JPM_DCF_Standard.xlsx DCF!D63, recalculated by formulas engine (open + save in Excel to check against Excel itself)"
+        }
+      },
+      "labels": {
+        "growth": "Revenue growth, years 1-5",
+        "margin": "Pretax margin (stands in for operating margin)",
+        "reinvestment": "Reinvestment (% of revenue)",
+        "terminalGrowth": "Terminal growth (after year 10)"
+      },
+      "reasons": {
+        "growth": "DRAFT. Bear 1%: rate cuts shrink net interest income and loan growth stalls. Base 5%: close to JPM's long-run pace (FY2023-25 averaged about 7%, but 2023 was boosted by buying First Republic). Bull 8%: 2026 revenue is running about 15% above 2025, and part of that continues.",
+        "margin": "DRAFT. FY2023-25 pretax margin averaged about 40%. Bear 36%: higher credit losses in a slowdown. Bull 43%: the 2026 level (about 43% so far) holds.",
+        "reinvestment": "DRAFT. Spending on technology and branches that the business needs to grow. Bear spends more to defend share; Bull spends less.",
+        "terminalGrowth": "DRAFT. Long-run growth after year 10, about nominal GDP. Bear is a bit lower because big banks are mature."
+      },
+      "about": "Same layout as the class template (and the PLTR reverse DCF): FCF = revenue x (margin x (1 - tax) - reinvestment), discounted at the cost of equity, then add cash and subtract debt.",
+      "ratesUp1": {
+        "discountRate": 0.11009999999999999,
+        "perShare": 264.2720657223423,
+        "change": -0.14769929928739756
+      }
+    },
+    "Bank": {
+      "file": "JPM_DCF_Bank.xlsx",
+      "excelSaved": false,
+      "inputs": {
+        "price": 322.96,
+        "shares": 2683,
+        "cash": 326271,
+        "debt": 460160,
+        "equity": 372368,
+        "taxRate": 0.22640668784954684,
+        "baseRevenue": 203153,
+        "discountRate": 0.1001
+      },
+      "scenarios": {
+        "Bear": {
+          "inputs": {
+            "growth": 0.01,
+            "margin": 0.28,
+            "reinvestment": 1.2,
+            "terminalGrowth": 0.025
+          },
+          "perShare": 226.59237455547006,
+          "upside": -0.29838873372717956,
+          "tvShare": 0.4565597711164406,
+          "reference": 226.59237455547006,
+          "referenceBy": "JPM_DCF_Bank.xlsx DCF!B61, recalculated by formulas engine (open + save in Excel to check against Excel itself)"
+        },
+        "Base": {
+          "inputs": {
+            "growth": 0.05,
+            "margin": 0.31,
+            "reinvestment": 1,
+            "terminalGrowth": 0.03
+          },
+          "perShare": 304.27800585164687,
+          "upside": -0.05784615478187116,
+          "tvShare": 0.5557887218485924,
+          "reference": 304.27800585164687,
+          "referenceBy": "JPM_DCF_Bank.xlsx DCF!C61, recalculated by formulas engine (open + save in Excel to check against Excel itself)"
+        },
+        "Bull": {
+          "inputs": {
+            "growth": 0.08,
+            "margin": 0.335,
+            "reinvestment": 0.8,
+            "terminalGrowth": 0.03
+          },
+          "perShare": 403.7081788337758,
+          "upside": 0.250025324602972,
+          "tvShare": 0.5909319824172781,
+          "reference": 403.7081788337758,
+          "referenceBy": "JPM_DCF_Bank.xlsx DCF!D61, recalculated by formulas engine (open + save in Excel to check against Excel itself)"
+        }
+      },
+      "labels": {
+        "growth": "Revenue growth, years 1-5",
+        "margin": "Net margin (net income / revenue)",
+        "reinvestment": "Reinvestment: equity growth per 1% revenue growth",
+        "terminalGrowth": "Terminal growth (after year 10)"
+      },
+      "reasons": {
+        "growth": "DRAFT. Bear 1%: rate cuts shrink net interest income and loan growth stalls. Base 5%: close to JPM's long-run pace (FY2023-25 averaged about 7%, but 2023 was boosted by buying First Republic). Bull 8%: 2026 revenue is running about 15% above 2025, and part of that continues.",
+        "margin": "DRAFT. FY2023-25 net margin averaged about 32%. Bear 28%: credit losses rise and rate cuts squeeze lending profits. Bull 33.5%: matches 2026 so far (33.7%).",
+        "reinvestment": "DRAFT. 1.0 = equity has to grow as fast as revenue. Bear 1.2: stricter capital rules force JPM to keep more. Bull 0.8: capital relief frees money for buybacks.",
+        "terminalGrowth": "DRAFT. Long-run growth after year 10, about nominal GDP. Bear is a bit lower because big banks are mature."
+      },
+      "about": "Bank version (cash flow to shareholders). A bank's 'debt' is its raw material, so there is no cash/debt step. Each year: net income minus the equity JPM must keep to grow (regulators require capital to grow with the balance sheet). What is left could be paid out as dividends and buybacks.",
+      "ratesUp1": {
+        "discountRate": 0.11009999999999999,
+        "perShare": 264.18870904902957,
+        "change": -0.1317522003945404
+      }
+    }
+  },
+  "comps": {
+    "rows": [
+      {
+        "ticker": "JPM",
+        "name": "JPMorgan Chase",
+        "pe": 13.6,
+        "fwdPe": 12.7,
+        "evEbitda": null,
+        "pb": 2.46,
+        "beta": 1.02
+      },
+      {
+        "ticker": "BAC",
+        "name": "Bank of America",
+        "pe": 11.63,
+        "fwdPe": 9.42,
+        "evEbitda": null,
+        "pb": 1.24,
+        "beta": 1.19
+      },
+      {
+        "ticker": "WFC",
+        "name": "Wells Fargo",
+        "pe": 11.41,
+        "fwdPe": 10.29,
+        "evEbitda": null,
+        "pb": 1.56,
+        "beta": 0.92
+      },
+      {
+        "ticker": "C",
+        "name": "Citigroup",
+        "pe": 11.45,
+        "fwdPe": 9.06,
+        "evEbitda": null,
+        "pb": 1.03,
+        "beta": 1.15
+      }
+    ],
+    "source": "Source: Yahoo Finance quote statistics (quoteSummary), retrieved Dec 2, 2026 (live values that day, not Nov 27).",
+    "note": "EV/EBITDA shows n/a for every bank on Yahoo: for a lender, interest is the cost of doing business, so EBITDA and EV aren't meaningful. Price/Book is the usual bank multiple instead."
+  }
+}
