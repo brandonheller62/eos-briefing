@@ -1492,7 +1492,7 @@
     "figure": "JPM Standard: taxRate",
     "site": 0.22640668784954684,
     "source": 0.22640668784954684,
-    "sourceRef": "JPM_DCF_Standard.xlsx Inputs!B10, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "sourceRef": "Excel result JPM_DCF_Standard.xlsx Inputs!B10",
     "tolerance": 1e-9,
     "status": "match"
   },
@@ -1501,7 +1501,7 @@
     "figure": "JPM Standard: baseRevenue",
     "site": 203153,
     "source": 203153,
-    "sourceRef": "JPM_DCF_Standard.xlsx Inputs!G21, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "sourceRef": "Excel result JPM_DCF_Standard.xlsx Inputs!G21",
     "tolerance": 1e-9,
     "status": "match"
   },
@@ -1510,7 +1510,7 @@
     "figure": "JPM Standard: discountRate",
     "site": 0.1001,
     "source": 0.1001,
-    "sourceRef": "JPM_DCF_Standard.xlsx Inputs!B16, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "sourceRef": "Excel result JPM_DCF_Standard.xlsx Inputs!B16",
     "tolerance": 1e-9,
     "status": "match"
   },
@@ -1518,8 +1518,8 @@
     "section": "6b/9",
     "figure": "JPM Standard Bear: value per share",
     "site": 186.41108099528137,
-    "source": 186.41108099528137,
-    "sourceRef": "JPM_DCF_Standard.xlsx DCF!B63, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "source": 186.4110809952813,
+    "sourceRef": "Excel result JPM_DCF_Standard.xlsx DCF!B63",
     "tolerance": 0.000001,
     "status": "match"
   },
@@ -1527,8 +1527,8 @@
     "section": "6b/9",
     "figure": "JPM Standard Base: value per share",
     "site": 310.0690466420904,
-    "source": 310.0690466420904,
-    "sourceRef": "JPM_DCF_Standard.xlsx DCF!C63, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "source": 310.06904664209037,
+    "sourceRef": "Excel result JPM_DCF_Standard.xlsx DCF!C63",
     "tolerance": 0.000001,
     "status": "match"
   },
@@ -1536,8 +1536,8 @@
     "section": "6b/9",
     "figure": "JPM Standard Bull: value per share",
     "site": 423.84379069279413,
-    "source": 423.84379069279413,
-    "sourceRef": "JPM_DCF_Standard.xlsx DCF!D63, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "source": 423.84379069279396,
+    "sourceRef": "Excel result JPM_DCF_Standard.xlsx DCF!D63",
     "tolerance": 0.000001,
     "status": "match"
   },
@@ -1650,7 +1650,7 @@
     "figure": "JPM Bank: taxRate",
     "site": 0.22640668784954684,
     "source": 0.22640668784954684,
-    "sourceRef": "JPM_DCF_Bank.xlsx Inputs!B10, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "sourceRef": "Excel result JPM_DCF_Bank.xlsx Inputs!B10",
     "tolerance": 1e-9,
     "status": "match"
   },
@@ -1659,7 +1659,7 @@
     "figure": "JPM Bank: baseRevenue",
     "site": 203153,
     "source": 203153,
-    "sourceRef": "JPM_DCF_Bank.xlsx Inputs!G21, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "sourceRef": "Excel result JPM_DCF_Bank.xlsx Inputs!G21",
     "tolerance": 1e-9,
     "status": "match"
   },
@@ -1668,7 +1668,7 @@
     "figure": "JPM Bank: discountRate",
     "site": 0.1001,
     "source": 0.1001,
-    "sourceRef": "JPM_DCF_Bank.xlsx Inputs!B16, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "sourceRef": "Excel result JPM_DCF_Bank.xlsx Inputs!B16",
     "tolerance": 1e-9,
     "status": "match"
   },
@@ -1677,7 +1677,7 @@
     "figure": "JPM Bank Bear: value per share",
     "site": 226.59237455547006,
     "source": 226.59237455547006,
-    "sourceRef": "JPM_DCF_Bank.xlsx DCF!B61, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "sourceRef": "Excel result JPM_DCF_Bank.xlsx DCF!B61",
     "tolerance": 0.000001,
     "status": "match"
   },
@@ -1685,8 +1685,8 @@
     "section": "6b/9",
     "figure": "JPM Bank Base: value per share",
     "site": 304.27800585164687,
-    "source": 304.27800585164687,
-    "sourceRef": "JPM_DCF_Bank.xlsx DCF!C61, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "source": 304.27800585164675,
+    "sourceRef": "Excel result JPM_DCF_Bank.xlsx DCF!C61",
     "tolerance": 0.000001,
     "status": "match"
   },
@@ -1694,8 +1694,8 @@
     "section": "6b/9",
     "figure": "JPM Bank Bull: value per share",
     "site": 403.7081788337758,
-    "source": 403.7081788337758,
-    "sourceRef": "JPM_DCF_Bank.xlsx DCF!D61, recalculated by formulas engine (open + save in Excel to check against Excel itself)",
+    "source": 403.7081788337756,
+    "sourceRef": "Excel result JPM_DCF_Bank.xlsx DCF!D61",
     "tolerance": 0.000001,
     "status": "match"
   },

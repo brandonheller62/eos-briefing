@@ -2,7 +2,7 @@
   "models": {
     "Standard": {
       "file": "JPM_DCF_Standard.xlsx",
-      "excelSaved": false,
+      "excelSaved": true,
       "inputs": {
         "price": 322.96,
         "shares": 2683,
@@ -24,8 +24,8 @@
           "perShare": 186.41108099528137,
           "upside": -0.42280443090388475,
           "tvShare": 0.612727377971138,
-          "reference": 186.41108099528137,
-          "referenceBy": "JPM_DCF_Standard.xlsx DCF!B63, recalculated by formulas engine (open + save in Excel to check against Excel itself)"
+          "reference": 186.4110809952813,
+          "referenceBy": "Excel result JPM_DCF_Standard.xlsx DCF!B63"
         },
         "Base": {
           "inputs": {
@@ -37,8 +37,8 @@
           "perShare": 310.0690466420904,
           "upside": -0.03991501535146624,
           "tvShare": 0.6151729981733053,
-          "reference": 310.0690466420904,
-          "referenceBy": "JPM_DCF_Standard.xlsx DCF!C63, recalculated by formulas engine (open + save in Excel to check against Excel itself)"
+          "reference": 310.06904664209037,
+          "referenceBy": "Excel result JPM_DCF_Standard.xlsx DCF!C63"
         },
         "Bull": {
           "inputs": {
@@ -50,8 +50,8 @@
           "perShare": 423.84379069279413,
           "upside": 0.31237240120384624,
           "tvShare": 0.6114876527177677,
-          "reference": 423.84379069279413,
-          "referenceBy": "JPM_DCF_Standard.xlsx DCF!D63, recalculated by formulas engine (open + save in Excel to check against Excel itself)"
+          "reference": 423.84379069279396,
+          "referenceBy": "Excel result JPM_DCF_Standard.xlsx DCF!D63"
         }
       },
       "labels": {
@@ -75,7 +75,7 @@
     },
     "Bank": {
       "file": "JPM_DCF_Bank.xlsx",
-      "excelSaved": false,
+      "excelSaved": true,
       "inputs": {
         "price": 322.96,
         "shares": 2683,
@@ -98,7 +98,7 @@
           "upside": -0.29838873372717956,
           "tvShare": 0.4565597711164406,
           "reference": 226.59237455547006,
-          "referenceBy": "JPM_DCF_Bank.xlsx DCF!B61, recalculated by formulas engine (open + save in Excel to check against Excel itself)"
+          "referenceBy": "Excel result JPM_DCF_Bank.xlsx DCF!B61"
         },
         "Base": {
           "inputs": {
@@ -110,8 +110,8 @@
           "perShare": 304.27800585164687,
           "upside": -0.05784615478187116,
           "tvShare": 0.5557887218485924,
-          "reference": 304.27800585164687,
-          "referenceBy": "JPM_DCF_Bank.xlsx DCF!C61, recalculated by formulas engine (open + save in Excel to check against Excel itself)"
+          "reference": 304.27800585164675,
+          "referenceBy": "Excel result JPM_DCF_Bank.xlsx DCF!C61"
         },
         "Bull": {
           "inputs": {
@@ -123,8 +123,8 @@
           "perShare": 403.7081788337758,
           "upside": 0.250025324602972,
           "tvShare": 0.5909319824172781,
-          "reference": 403.7081788337758,
-          "referenceBy": "JPM_DCF_Bank.xlsx DCF!D61, recalculated by formulas engine (open + save in Excel to check against Excel itself)"
+          "reference": 403.7081788337756,
+          "referenceBy": "Excel result JPM_DCF_Bank.xlsx DCF!D61"
         }
       },
       "labels": {
