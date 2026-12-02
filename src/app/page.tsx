@@ -1,0 +1,366 @@
+import prices from "@/data/prices.json";
+import risk from "@/data/risk.json";
+import dcf from "@/data/dcf.json";
+import jpm from "@/data/jpm.json";
+import portfolio from "@/data/portfolio.json";
+import manual from "@/data/manual.json";
+import optionalRaw from "@/data/optional.json";
+import { config, youtubeEmbed } from "@/config";
+import { Section, Src, Tex, Placeholder, Stat, Sub } from "@/components/ui";
+import { IndexChart, BarChart, Heatmap } from "@/components/charts";
+import { DcfExplorer } from "@/components/DcfExplorer";
+import { ModelCheck } from "@/components/ModelCheck";
+import { BorrowedFeature } from "@/components/BorrowedFeature";
+import { pct, usd, usdM, usdMx, num, tone, dateLabel } from "@/lib/format";
+import type { ReverseDcfInputs } from "@/lib/dcf";
+
+const PICK = prices.pick as "JPM";
+const S = risk.stats;
+const last = (t: keyof typeof prices.series) => prices.series[t][prices.series[t].length - 1];
+const first = (t: keyof typeof prices.series) => prices.series[t][0];
+const ASOF = dateLabel(prices.asOf);
+const PRICE_SRC = `As of ${ASOF} close. Source: Google Finance / Yahoo Finance daily closes (Google Finance class sheet Sep 3–Nov 25; Yahoo Finance for Nov 27 and all ${PICK} prices).`;
+const RISK_SRC = `${dateLabel(risk.window.start)} – ${ASOF}, ${risk.window.nReturns} daily returns. Computed from the price data above. Risk-free ${pct(risk.riskFree.value, 2, false)} (${risk.riskFree.source}, ${dateLabel(risk.riskFree.date)}).`;
+const dcfInputs = dcf.inputs as ReverseDcfInputs;
+const optional = optionalRaw as { statsWorkbook: { file: string } | null; jpmDcfWorkbook: { file: string } | null };
+
+const NAV = [
+  ["verdict", "Verdict"], ["video", "Video"], ["price", "Price"], ["risk", "Risk"], ["business", "Business"],
+  ["dcf", "DCF"], ["credit", "Credit"], ["portfolio", "Portfolio"], ["test", "Model test"], ["sources", "Sources"],
+] as const;
+
+export default function Page() {
+  const embed = youtubeEmbed(config.video.url);
+  const q3 = manual.q3;
+  const scen = portfolio.scenarios;
+  const annual = jpm.annual;
+
+  return (
+    <>
+      <nav className="sticky top-0 z-10 border-b border-line bg-ink/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-[1120px] items-center gap-5 overflow-x-auto px-6 py-3">
+          <span className="eyebrow whitespace-nowrap text-accent">EOS 2026</span>
+          {NAV.map(([id, label], k) => (
+            <a key={id} href={`#${id}`} className="eyebrow whitespace-nowrap transition-colors duration-150 hover:text-paper">
+              {k + 1}. {label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <main className="mx-auto max-w-[1120px] px-6">
+        {/* ---------------------------------------------------------------- masthead */}
+        <header className="pb-14 pt-16 md:pt-24">
+          <div className="eyebrow">{config.course} · {config.author} · Data as of {ASOF}</div>
+          <h1 className="display mt-5 text-[3.5rem] md:text-[6rem]">
+            PLTR: keep <span className="text-muted">or</span> sell?
+          </h1>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-4">
+            <Stat label="PLTR bought, Sep 4" value={usd(first("PLTR"))} note={PRICE_SRC} />
+            <Stat label={`PLTR, ${dateLabel(prices.asOf, false)}`} value={usd(last("PLTR"))} note={PRICE_SRC} />
+            <Stat label="PLTR return" value={pct(S.PLTR.totalReturn)} className={tone(S.PLTR.totalReturn)} note={PRICE_SRC} />
+            <Stat label="SPY return" value={pct(S.SPY.totalReturn)} className={tone(S.SPY.totalReturn)} note={PRICE_SRC} />
+          </div>
+          <Src>{PRICE_SRC}</Src>
+        </header>
+
+        {/* ---------------------------------------------------------------- 1 */}
+        <Section n={1} id="verdict" title="The verdict">
+          <div className="grid gap-6 md:grid-cols-3">
+            <div className="border-t border-accent pt-3">
+              <div className="eyebrow">PLTR decision</div>
+              <div className="mt-2"><Placeholder>{config.verdict.pltrDecision}</Placeholder></div>
+            </div>
+            <div className="border-t border-line pt-3">
+              <div className="eyebrow">PLTR 12-month target</div>
+              <div className="mt-2"><Placeholder>{config.verdict.pltrTarget}</Placeholder></div>
+              <div className="src mt-2">Now {usd(last("PLTR"))} ({ASOF})</div>
+            </div>
+            <div className="border-t border-line pt-3">
+              <div className="eyebrow">New pick: {PICK} 12-month target</div>
+              <div className="mt-2"><Placeholder>{config.verdict.pickTarget}</Placeholder></div>
+              <div className="src mt-2">Now {usd(last(PICK))} ({ASOF}, Yahoo Finance)</div>
+            </div>
+          </div>
+          <div className="brief mt-10 max-w-[68ch]">
+            {config.verdict.reasoning.map((p, k) => (
+              <p key={k}>{p.startsWith("[BRANDON") ? <Placeholder>{p}</Placeholder> : p}</p>
+            ))}
+          </div>
+        </Section>
+
+        {/* ---------------------------------------------------------------- 2 */}
+        <Section n={2} id="video" title="Related video">
+          {embed ? (
+            <div className="aspect-video w-full max-w-[860px] border border-line">
+              <iframe className="h-full w-full" src={embed} title="Related video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+            </div>
+          ) : (
+            <Placeholder>[BRANDON: paste a 1–3 minute YouTube link into src/config.ts → video.url]</Placeholder>
+          )}
+          <Src>{config.video.caption}</Src>
+        </Section>
+
+        {/* ---------------------------------------------------------------- 3 */}
+        <Section n={3} id="price" title="Price since purchase" kicker={`PLTR and ${PICK} against SPY, each indexed to 100 at the purchase-date close on ${dateLabel(prices.purchaseDate)}.`}>
+          <IndexChart
+            dates={prices.dates}
+            yLabel={`Index (${dateLabel(prices.purchaseDate, false)} close = 100)`}
+            series={[
+              { name: "PLTR", values: prices.series.PLTR.map((v) => (v / first("PLTR")) * 100), color: "var(--accent)" },
+              { name: PICK, values: prices.series[PICK].map((v) => (v / first(PICK)) * 100), color: "var(--paper)" },
+              { name: "SPY", values: prices.series.SPY.map((v) => (v / first("SPY")) * 100), color: "var(--muted)", dashed: true },
+            ]}
+          />
+          <Src>{PRICE_SRC} Prices are not dividend-adjusted.</Src>
+        </Section>
+
+        {/* ---------------------------------------------------------------- 4 */}
+        <Section n={4} id="risk" title="Risk and return">
+          <table className="tbl max-w-[760px]">
+            <thead>
+              <tr><th>Metric</th><th>PLTR</th><th>{PICK}</th><th>SPY</th></tr>
+            </thead>
+            <tbody>
+              {([
+                ["Return", (t: "PLTR" | "JPM" | "SPY") => <span className={tone(S[t].totalReturn)}>{pct(S[t].totalReturn)}</span>],
+                ["Volatility (annualized)", (t: "PLTR" | "JPM" | "SPY") => pct(S[t].vol, 1, false)],
+                ["Beta vs SPY", (t: "PLTR" | "JPM" | "SPY") => num(S[t].beta)],
+                ["Sharpe ratio", (t: "PLTR" | "JPM" | "SPY") => <span className={tone(S[t].sharpe)}>{num(S[t].sharpe)}</span>],
+                ["Max drawdown", (t: "PLTR" | "JPM" | "SPY") => <span className="down" title={`${dateLabel(S[t].peak.date)} ${usd(S[t].peak.price)} → ${dateLabel(S[t].trough.date)} ${usd(S[t].trough.price)}`}>{pct(S[t].mdd)}</span>],
+              ] as const).map(([label, f]) => (
+                <tr key={label}><td>{label}</td><td>{f("PLTR")}</td><td>{f(PICK)}</td><td>{f("SPY")}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <Src>
+            {RISK_SRC} PLTR drawdown: {usd(S.PLTR.peak.price)} on {dateLabel(S.PLTR.peak.date)} → {usd(S.PLTR.trough.price)} on {dateLabel(S.PLTR.trough.date)}. Hover a drawdown for its dates.
+          </Src>
+
+          <Sub>Formulas</Sub>
+          <div className="grid gap-x-10 gap-y-5 text-[0.95rem] md:grid-cols-2">
+            <div><div className="src mb-1">Daily return</div><Tex block math={String.raw`r_t = \frac{P_t}{P_{t-1}} - 1`} /></div>
+            <div><div className="src mb-1">Return over the period</div><Tex block math={String.raw`R = \frac{P_{\text{Nov 27}}}{P_{\text{Sep 4}}} - 1`} /></div>
+            <div><div className="src mb-1">Annualized volatility (sample st. dev.)</div><Tex block math={String.raw`\sigma = \sqrt{252}\cdot\sqrt{\tfrac{1}{n-1}\textstyle\sum_t (r_t-\bar r)^2}`} /></div>
+            <div><div className="src mb-1">Beta vs SPY</div><Tex block math={String.raw`\beta = \frac{\operatorname{Cov}(r_{\text{stock}},\, r_{\text{SPY}})}{\operatorname{Var}(r_{\text{SPY}})}`} /></div>
+            <div><div className="src mb-1">Sharpe ratio</div><Tex block math={String.raw`S = \frac{252\,\bar r - r_f}{\sigma}`} /></div>
+            <div><div className="src mb-1">Max drawdown</div><Tex block math={String.raw`\text{MDD} = \min_t \left( \frac{P_t}{\max_{s \le t} P_s} - 1 \right)`} /></div>
+          </div>
+
+          <Sub>Where PLTR&apos;s return came from</Sub>
+          <table className="tbl max-w-[560px]">
+            <tbody>
+              <tr><td>Market (β × SPY return)</td><td className={tone(risk.attribution.market)}>{pct(risk.attribution.market)}</td></tr>
+              <tr><td>Software sector (IGV − SPY)</td><td className={tone(risk.attribution.sector)}>{pct(risk.attribution.sector)}</td></tr>
+              <tr><td>Company-specific (the rest)</td><td className={tone(risk.attribution.company)}>{pct(risk.attribution.company)}</td></tr>
+              <tr><td>Total PLTR return</td><td className={tone(S.PLTR.totalReturn)}>{pct(S.PLTR.totalReturn)}</td></tr>
+            </tbody>
+          </table>
+          <Src>{RISK_SRC} IGV = iShares Expanded Tech-Software ETF.</Src>
+          <div className="mt-3 text-[0.95rem]"><Tex block math={String.raw`R_{\text{PLTR}} = \underbrace{\beta R_{\text{SPY}}}_{\text{market}} + \underbrace{(R_{\text{IGV}} - R_{\text{SPY}})}_{\text{sector}} + \underbrace{\varepsilon}_{\text{company}}`} /></div>
+
+          <Sub>Valuation vs. software peers</Sub>
+          <table className="tbl max-w-[760px]">
+            <thead><tr><th>Ticker</th><th>P/E</th><th>Fwd P/E</th><th>PEG</th><th>EV/EBITDA</th></tr></thead>
+            <tbody>
+              {manual.comps.rows.map((r) => (
+                <tr key={r.ticker}>
+                  <td className={r.ticker === "PLTR" ? "text-accent" : ""}>{r.ticker}</td>
+                  {(["pe", "fwdPe", "peg", "evEbitda"] as const).map((k) => <td key={k}>{r[k] === "n/m" ? <span className="text-muted">n/m</span> : r[k] == null ? <span className="text-muted">—</span> : num(r[k] as number)}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <Src>
+            {manual.comps.source}, {dateLabel(manual.comps.date)}. n/m = not meaningful (not profitable on that measure); — = not collected. PLTR trailing P/E fell from {manual.comps.pltrHistory.peAtPurchase} at purchase to {manual.comps.pltrHistory.peNow}; EV/EBITDA from {manual.comps.pltrHistory.evEbitdaAtPurchase} to {manual.comps.pltrHistory.evEbitdaNow}.
+          </Src>
+
+          <Sub>Correlation of daily returns: class holdings + {PICK}</Sub>
+          <Heatmap labels={risk.correlation.tickers} matrix={risk.correlation.matrix} highlight={["PLTR", PICK]} />
+          <Src>{RISK_SRC} Pearson correlation of daily returns. Hover a cell for its exact value.</Src>
+        </Section>
+
+        {/* ---------------------------------------------------------------- 5 */}
+        <Section n={5} id="business" title="How the companies make money">
+          <Sub>{PICK}: three years from the 10-Ks</Sub>
+          <div className="grid gap-8 md:grid-cols-3">
+            <div>
+              <div className="eyebrow mb-2">Revenue (net of interest expense)</div>
+              <BarChart labels={annual.map((r) => `FY${r.year}`)} values={annual.map((r) => r.revenue as number)} format={(v) => usdM(v)} yLabel="USD, fiscal year" />
+            </div>
+            <div>
+              <div className="eyebrow mb-2">Net profit margin</div>
+              <BarChart labels={annual.map((r) => `FY${r.year}`)} values={annual.map((r) => r.netMargin as number)} format={(v) => pct(v, 1, false)} yLabel="Net income ÷ revenue" />
+            </div>
+            <div>
+              <div className="eyebrow mb-2">Operating cash flow (bank: not FCF)</div>
+              <BarChart labels={annual.map((r) => `FY${r.year}`)} values={annual.map((r) => r.operatingCashFlow as number)} format={(v) => usdM(v, 0)} yLabel="USD, fiscal year" />
+            </div>
+          </div>
+          <p className="mt-6 max-w-[68ch] text-[1rem] leading-relaxed text-muted">
+            Free cash flow (operating cash flow minus capex) doesn&apos;t tell you much for a bank. {PICK}&apos;s operating cash flow swings with its trading assets and loans: it went from {usdM(annual[0].operatingCashFlow as number, 0)} in FY{annual[0].year} to {usdM(annual[2].operatingCashFlow as number, 0)} in FY{annual[2].year}. It was negative in FY2024 and FY2025 even though net income was {usdM(annual[1].netIncome as number)} and {usdM(annual[2].netIncome as number)}. Net income and margin are the better guide to its earnings power. 2026 so far (9 months to Sep 30): revenue {usdM(jpm.ytd2026.revenue)}, net income {usdM(jpm.ytd2026.netIncome)}, a net margin of {pct(jpm.ytd2026.netIncome / jpm.ytd2026.revenue, 1, false)}.
+          </p>
+          <Src>{jpm.source}. Retrieved {dateLabel(jpm.retrieved)}. XBRL tags: {Object.values(jpm.tags).slice(0, 4).join(", ")}.</Src>
+
+          <Sub>PLTR: Q3 2026 breakdown</Sub>
+          <div className="max-w-[760px]">
+            <div className="flex h-9 w-full overflow-hidden border border-line" role="img" aria-label="PLTR Q3 2026 revenue by segment">
+              {[
+                ["US commercial", q3.usCommercial, "var(--accent)"],
+                ["US government", q3.usGovernment, "var(--accent-deep)"],
+                ["International (derived)", q3.otherDerived, "var(--line)"],
+              ].map(([l, v, c]) => (
+                <div key={l as string} style={{ width: `${((v as number) / q3.revenue) * 100}%`, background: c as string }} title={`${l}: ${usdM(v as number)}`} />
+              ))}
+            </div>
+            <table className="tbl mt-4">
+              <tbody>
+                <tr><td>Total revenue</td><td>{usdMx(q3.revenue)}</td><td className="up">{pct(q3.revenueGrowthYoY, 0)} y/y</td></tr>
+                <tr><td><span className="mr-2 inline-block h-2 w-2 bg-accent" />US commercial</td><td>{usdMx(q3.usCommercial)}</td><td className="up">{pct(q3.usCommercialGrowthYoY, 0)} y/y</td></tr>
+                <tr><td><span className="mr-2 inline-block h-2 w-2" style={{ background: "var(--accent-deep)" }} />US government</td><td>{usdMx(q3.usGovernment)}</td><td className="text-muted">first quarter below US commercial</td></tr>
+                <tr><td><span className="mr-2 inline-block h-2 w-2 bg-line" />International (total − US)</td><td>{usdMx(q3.otherDerived)}</td><td className="text-muted">derived</td></tr>
+                <tr><td>GAAP operating margin / adjusted</td><td>{pct(q3.gaapOperatingMargin, 0, false)}</td><td>{pct(q3.adjustedOperatingMargin, 0, false)} adj.</td></tr>
+                <tr><td>Stock-based compensation</td><td>{usdMx(q3.stockBasedComp)}</td><td className="text-muted">gap between GAAP and adjusted margin</td></tr>
+                <tr><td>Total contract value (TCV)</td><td>{usdMx(q3.tcv)}</td><td className="up">{pct(q3.tcvGrowthYoY, 0)} y/y</td></tr>
+                <tr><td>US commercial remaining deal value</td><td>{usdMx(q3.usCommercialRDV)}</td><td className="up">{pct(q3.usCommercialRDVGrowthYoY, 0)} y/y</td></tr>
+                <tr><td>FY2026 revenue guidance</td><td></td><td className="up">raised to {pct(q3.fy2026GuidanceGrowth, 0)}</td></tr>
+                <tr><td>Stock the day after vs. options-implied move</td><td className={tone(q3.dayAfterMove)}>{pct(q3.dayAfterMove)}</td><td className="text-muted">±{pct(q3.optionsImpliedMove, 1, false)} implied</td></tr>
+              </tbody>
+            </table>
+            <Src>{q3.source}, {dateLabel(q3.date)}. International = total − US commercial − US government (derived).</Src>
+          </div>
+        </Section>
+
+        {/* ---------------------------------------------------------------- 6 */}
+        <Section n={6} id="dcf" title="Interactive DCF" kicker="Move a slider or type a number and the value per share updates instantly. The math is a line-for-line copy of the spreadsheet's formulas.">
+          <Sub>(a) PLTR reverse DCF: what growth is the price assuming?</Sub>
+          <DcfExplorer defaults={dcfInputs} excelPerShare={dcf.excel.perShare} file={dcf.file} />
+          <p className="mt-6 max-w-[68ch] text-[1.0625rem] leading-relaxed">
+            At {usd(dcfInputs.price)}, the price implies about{" "}
+            <span className="num text-accent">{pct(dcfInputs.growth, 1, false)}</span> revenue growth a year for five years, fading to {pct(dcfInputs.terminalGrowth, 0, false)} by year 10. That takes revenue from {usdM(dcfInputs.baseRevenue)} to {usdM(dcf.site.years[9].revenue, 0)}, about {num(dcf.site.years[9].revenue / dcfInputs.baseRevenue, 1)}× in ten years. The discount rate is {pct(dcf.site.discountRate, 2, false)}.
+          </p>
+          <Src>
+            {dcf.file}, sheet &ldquo;{dcf.sheet}&rdquo;. Price: {dcf.notes.price.note}. Base revenue: {dcf.notes.baseRevenue.note}. Margin: {dcf.notes.opMargin.note}. 10Y: {dcf.notes.riskFree.note}. Beta: {dcf.notes.beta.note}. Cash: {dcf.notes.cash.note}. Shares: {dcf.notes.shares.note}.
+          </Src>
+
+          <Sub>(b) {PICK}: Bear / Base / Bull DCF</Sub>
+          {optional.jpmDcfWorkbook ? (
+            <Placeholder>[{PICK} DCF workbook found ({optional.jpmDcfWorkbook.file}). Ask Claude to wire its formulas into the page.]</Placeholder>
+          ) : (
+            <Placeholder>[BRANDON: add your Part 2 DCF workbook as data/JPM_DCF.xlsx, then ask Claude to wire in its Bear / Base / Bull formulas]</Placeholder>
+          )}
+        </Section>
+
+        {/* ---------------------------------------------------------------- 7 */}
+        <Section n={7} id="credit" title="Credit and interest rates">
+          <table className="tbl max-w-[860px]">
+            <thead><tr><th></th><th>PLTR</th><th>{PICK}</th></tr></thead>
+            <tbody>
+              <tr><td>Credit rating</td><td className="text-accent">{manual.credit.PLTR.rating}</td><td className="text-accent">{manual.credit.JPM.rating}</td></tr>
+              <tr><td>Debt</td><td>{usdM(dcfInputs.debt)} (leases only)</td><td className="text-muted">large: banks fund with deposits and debt</td></tr>
+              <tr>
+                <td>Interest coverage, FY{annual[2].year}</td>
+                <td className="text-muted">n/m: no interest-bearing debt</td>
+                <td title="(pretax income + interest on long-term debt) ÷ interest on long-term debt">{num(annual[2].coverageLtd as number, 1)}× <span className="text-muted">long-term debt</span></td>
+              </tr>
+              <tr>
+                <td>Interest coverage, incl. deposit interest</td>
+                <td className="text-muted">n/m</td>
+                <td>{num(annual[2].coverageTotal as number, 2)}× <span className="text-muted">all interest</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div className="mt-3 text-[0.95rem]"><Tex block math={String.raw`\text{Interest coverage} = \frac{\text{Pretax income} + \text{Interest expense}}{\text{Interest expense}}`} /></div>
+          <Src>
+            PLTR debt: {dcf.notes.debt.note}. {PICK}: {jpm.source}; FY{annual[2].year} pretax income {usdM(annual[2].pretax as number)}, interest on long-term debt {usdM(annual[2].interestExpenseLongTermDebt as number)}, total interest expense {usdM(annual[2].interestExpenseTotal as number)}. Ratings: {manual.credit.PLTR.ratingSource}.
+          </Src>
+
+          <Sub>If rates rise 1 percentage point</Sub>
+          <div className="grid max-w-[860px] gap-6 md:grid-cols-3">
+            <Stat label="PLTR value / share, now" value={usd(dcf.excel.perShare)} note={`${dcf.file} C33`} />
+            <Stat label={`Discount rate ${pct(dcf.site.discountRate, 2, false)} → ${pct(dcf.ratesUp1.discountRate, 2, false)}`} value={usd(dcf.ratesUp1.perShare)} />
+            <Stat label="Change" value={pct(dcf.ratesUp1.change)} className={tone(dcf.ratesUp1.change)} />
+          </div>
+          <Src>
+            Same PLTR reverse DCF re-run with the discount rate +1 point and every other input unchanged ({dcf.file}). Most of PLTR&apos;s value comes from cash flows far in the future (terminal value {pct(dcf.excel.tvShare, 0, false)} of EV), so a higher rate hits it hard. {PICK} rate test: added once the Part 2 DCF workbook is in data/.
+          </Src>
+        </Section>
+
+        {/* ---------------------------------------------------------------- 8 */}
+        <Section n={8} id="portfolio" title="Portfolio impact">
+          <table className="tbl max-w-[860px]">
+            <thead><tr><th>Scenario</th><th>PLTR weight</th><th>{PICK} weight</th><th>Volatility</th><th>Beta</th></tr></thead>
+            <tbody>
+              {Object.entries(scen).map(([k, s]) => {
+                const w = s.weights as Record<string, number>;
+                return (
+                  <tr key={k}>
+                    <td>{s.label}</td>
+                    <td>{pct(w.PLTR ?? 0, 1, false)}</td>
+                    <td>{pct(w[PICK] ?? 0, 1, false)}</td>
+                    <td className={k !== "before" ? tone(scen.before.vol - s.vol) : ""}>{pct(s.vol, 1, false)}</td>
+                    <td className={k !== "before" ? tone(scen.before.beta - s.beta) : ""}>{num(s.beta)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <Src>
+            Daily portfolio returns = Σ weight × stock return, {dateLabel(portfolio.window.start)} – {dateLabel(portfolio.window.end)}; volatility and beta use the formulas in section 4. Green = lower risk than before. Mix: {portfolio.assumption}
+          </Src>
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+            {Object.entries(scen.before.weights).map(([t, w]) => (
+              <span key={t} className="num text-[0.8125rem]"><span className={t === "PLTR" ? "text-accent" : "text-muted"}>{t}</span> {pct(w as number, 2, false)}</span>
+            ))}
+          </div>
+          <Src>Class portfolio mix before the trade.</Src>
+        </Section>
+
+        {/* ---------------------------------------------------------------- 9 */}
+        <Section n={9} id="test" title="Model test">
+          <Sub>(a) My beta vs. Yahoo&apos;s</Sub>
+          <div className="grid max-w-[860px] gap-6 md:grid-cols-2">
+            <Stat label={`Mine: daily, ${risk.window.nReturns} returns vs SPY`} value={num(S.PLTR.beta)} note={RISK_SRC} />
+            <Stat label="Yahoo: 5Y monthly" value={num(risk.yahooBeta.PLTR)} note={`${risk.yahooBeta.source}, ${risk.yahooBeta.date}`} />
+          </div>
+          <div className="brief mt-6 max-w-[68ch]">{config.betaExplanation.map((p, k) => <p key={k}>{p}</p>)}</div>
+          <Src>{RISK_SRC} Yahoo: {risk.yahooBeta.source}, {dateLabel(risk.yahooBeta.date)}.</Src>
+
+          <Sub>(b) Does the site&apos;s DCF equal the spreadsheet?</Sub>
+          <div className="max-w-[860px]">
+            <ModelCheck inputs={dcfInputs} excel={dcf.excel.perShare} cell="C33" file={dcf.file} />
+          </div>
+          <Src>The spreadsheet value is the result Excel saved in cell C33. The site value is recalculated in your browser from the same inputs each time the page loads. ✓ means they agree to the cent.</Src>
+        </Section>
+
+        {/* ---------------------------------------------------------------- 10 */}
+        <Section n={10} id="sources" title="Sources and build log">
+          <Sub>Data sources</Sub>
+          <ul className="brief max-w-[80ch]">
+            <li>Daily closes, Sep 3 – Nov 25, 2026: Google Finance via GOOGLEFINANCE, class price sheet (PLTR_EOS_Prices.xlsx). Not dividend-adjusted.</li>
+            <li>Daily closes, Nov 27, 2026, and all {PICK} prices: Yahoo Finance chart data, retrieved Dec 2, 2026. Cross-check: Yahoo and the class sheet disagreed on {prices.sheetVsYahooDisagreements} of {prices.sheetVsYahooOverlap.toLocaleString("en-US")} overlapping closes, by at most {usd(prices.sheetVsYahooMaxDiff)}.</li>
+            <li>Risk-free rate: {risk.riskFree.source}, {dateLabel(risk.riskFree.date)}. 10-year Treasury: {dcf.notes.riskFree.note}.</li>
+            <li>PLTR beta (Yahoo): {risk.yahooBeta.source}, {dateLabel(risk.yahooBeta.date)}.</li>
+            <li>PLTR Q3 2026 figures: {q3.source}, {dateLabel(q3.date)}. Balance sheet and share count: Q3 2026 10-Q (via {dcf.file}).</li>
+            <li>Valuation comps: {manual.comps.source}, {dateLabel(manual.comps.date)}.</li>
+            <li>{PICK} financials: {jpm.source}. Retrieved {dateLabel(jpm.retrieved)}.</li>
+            <li>Reverse DCF: {dcf.file} (my own workbook).</li>
+            <li>Credit ratings: <span className="text-accent">{manual.credit.JPM.ratingSource}</span></li>
+          </ul>
+
+          <Sub>Borrowed feature</Sub>
+          <BorrowedFeature />
+          <p className="mt-4 text-[1rem]">
+            Shout-out: thanks to <span className="text-accent">{config.borrowed.classmate}</span> for the idea behind <span className="text-accent">{config.borrowed.feature}</span>.
+          </p>
+        </Section>
+
+        <footer className="section-rule py-10">
+          <p className="src">
+            Built with Next.js as a static site: no server, no login, no live data. Every number comes from a file in data/ through scripts/build-data.ts. Not investment advice. {config.author}, {config.course}.
+          </p>
+        </footer>
+      </main>
+    </>
+  );
+}

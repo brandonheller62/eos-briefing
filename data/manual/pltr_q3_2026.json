@@ -1,0 +1,22 @@
+{
+  "source": "Palantir Q3 2026 earnings press release",
+  "date": "2026-11-02",
+  "unit": "USD millions unless noted",
+  "revenue": 2313.4,
+  "revenueGrowthYoY": 0.96,
+  "usCommercial": 984,
+  "usCommercialGrowthYoY": 1.48,
+  "usGovernment": 953,
+  "gaapOperatingIncome": 1084.8,
+  "gaapOperatingMargin": 0.47,
+  "adjustedOperatingMargin": 0.62,
+  "stockBasedComp": 318.9,
+  "tcv": 2918,
+  "tcvGrowthYoY": 0.06,
+  "usCommercialRDV": 6517,
+  "usCommercialRDVGrowthYoY": 0.79,
+  "fy2026GuidanceGrowth": 0.91,
+  "dayAfterMove": -0.016,
+  "optionsImpliedMove": 0.121,
+  "optionsImpliedMoveSource": "Options-implied move before earnings (Part 1 write-up)"
+}

@@ -1,0 +1,63 @@
+{
+  "source": "SEC EDGAR XBRL company facts (JPMorgan Chase & Co., CIK 0000019617): 10-K FY2023-FY2025 and 10-Q for 9 months to Sep 30, 2026",
+  "retrieved": "2026-12-02",
+  "tags": {
+    "revenue": "RevenuesNetOfInterestExpense",
+    "netIncome": "NetIncomeLoss",
+    "pretax": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+    "operatingCashFlow": "NetCashProvidedByUsedInOperatingActivities",
+    "interestExpenseTotal": "InterestExpenseOperating",
+    "interestExpenseLongTermDebt": "InterestExpenseLongTermDebt"
+  },
+  "annual": [
+    {
+      "year": "2023",
+      "revenue": 158104,
+      "accn": "0001628280-26-008131",
+      "filed": "2026-02-13",
+      "netIncome": 49552,
+      "pretax": 61612,
+      "operatingCashFlow": 12974,
+      "interestExpenseTotal": 81321,
+      "interestExpenseLongTermDebt": 15803,
+      "netMargin": 0.3134139553711481,
+      "coverageLtd": 4.898753401252927,
+      "coverageTotal": 1.7576394781175835
+    },
+    {
+      "year": "2024",
+      "revenue": 177556,
+      "accn": "0001628280-26-008131",
+      "filed": "2026-02-13",
+      "netIncome": 58471,
+      "pretax": 75081,
+      "operatingCashFlow": -42012,
+      "interestExpenseTotal": 101350,
+      "interestExpenseLongTermDebt": 18920,
+      "netMargin": 0.32931018946135304,
+      "coverageLtd": 4.968340380549683,
+      "coverageTotal": 1.740809077454366
+    },
+    {
+      "year": "2025",
+      "revenue": 182447,
+      "accn": "0001628280-26-008131",
+      "filed": "2026-02-13",
+      "netIncome": 57048,
+      "pretax": 72595,
+      "operatingCashFlow": -147782,
+      "interestExpenseTotal": 97898,
+      "interestExpenseLongTermDebt": 17894,
+      "netMargin": 0.31268258727192005,
+      "coverageLtd": 5.056946462501397,
+      "coverageTotal": 1.7415371100533208
+    }
+  ],
+  "ytd2026": {
+    "revenue": 157355,
+    "netIncome": 52954,
+    "operatingCashFlow": -203883,
+    "filed": "2026-11-03",
+    "accn": "0001628280-26-069523"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "eos-briefing",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "data": "tsx scripts/build-data.ts",
+    "check": "tsx scripts/check-numbers.ts",
+    "dev": "npm run data && next dev",
+    "build": "npm run data && next build && npm run check"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "katex": "^0.19.1",
+    "next": "^16.3.4",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "assumption": "Equal weights across the class holdings in the price sheet (SPY and IGV are benchmarks, not holdings). Replace with the real class weights if the class portfolio is not equal-weighted.",
+  "window": {
+    "start": "2026-09-04",
+    "end": "2026-11-27"
+  },
+  "scenarios": {
+    "before": {
+      "label": "Before: class portfolio today",
+      "weights": {
+        "PLTR": 0.0625,
+        "ORCL": 0.0625,
+        "SOFI": 0.0625,
+        "CEG": 0.0625,
+        "NVDA": 0.0625,
+        "ELF": 0.0625,
+        "CROX": 0.0625,
+        "JNJ": 0.0625,
+        "WMT": 0.0625,
+        "GILD": 0.0625,
+        "NBIX": 0.0625,
+        "LLY": 0.0625,
+        "TTWO": 0.0625,
+        "CVX": 0.0625,
+        "AAPL": 0.0625,
+        "AVGO": 0.0625
+      },
+      "vol": 0.24122166217586535,
+      "beta": 1.057900195319211,
+      "annReturn": 0.02722858747904372
+    },
+    "sell": {
+      "label": "After: sell PLTR, buy JPM (same weight)",
+      "weights": {
+        "ORCL": 0.0625,
+        "SOFI": 0.0625,
+        "CEG": 0.0625,
+        "NVDA": 0.0625,
+        "ELF": 0.0625,
+        "CROX": 0.0625,
+        "JNJ": 0.0625,
+        "WMT": 0.0625,
+        "GILD": 0.0625,
+        "NBIX": 0.0625,
+        "LLY": 0.0625,
+        "TTWO": 0.0625,
+        "CVX": 0.0625,
+        "AAPL": 0.0625,
+        "AVGO": 0.0625,
+        "JPM": 0.0625
+      },
+      "vol": 0.22625953869902385,
+      "beta": 0.9756165901905012,
+      "annReturn": -0.00489366404557242
+    },
+    "keep": {
+      "label": "After: keep PLTR, add JPM (all equal)",
+      "weights": {
+        "PLTR": 0.058823529411764705,
+        "ORCL": 0.058823529411764705,
+        "SOFI": 0.058823529411764705,
+        "CEG": 0.058823529411764705,
+        "NVDA": 0.058823529411764705,
+        "ELF": 0.058823529411764705,
+        "CROX": 0.058823529411764705,
+        "JNJ": 0.058823529411764705,
+        "WMT": 0.058823529411764705,
+        "GILD": 0.058823529411764705,
+        "NBIX": 0.058823529411764705,
+        "LLY": 0.058823529411764705,
+        "TTWO": 0.058823529411764705,
+        "CVX": 0.058823529411764705,
+        "AAPL": 0.058823529411764705,
+        "AVGO": 0.058823529411764705,
+        "JPM": 0.058823529411764705
+      },
+      "vol": 0.23517582425761369,
+      "beta": 1.0389541489233944,
+      "annReturn": 0.00041307885452236226
+    }
+  }
+}

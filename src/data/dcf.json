@@ -1,0 +1,191 @@
+{
+  "file": "PLTR_Reverse_DCF.xlsx",
+  "sheet": "Reverse DCF",
+  "inputs": {
+    "price": 172.17,
+    "baseRevenue": 8530,
+    "opMargin": 0.47,
+    "taxRate": 0.21,
+    "reinvestment": 0.02,
+    "riskFree": 0.0491,
+    "beta": 1.61,
+    "erp": 0.05,
+    "terminalGrowth": 0.03,
+    "cash": 10561.5,
+    "debt": 0,
+    "shares": 2573.926,
+    "growth": 0.5771
+  },
+  "notes": {
+    "price": {
+      "cell": "C4",
+      "label": "Share price ($)",
+      "note": "Yahoo Finance, Nov 27, 2026 close"
+    },
+    "baseRevenue": {
+      "cell": "C5",
+      "label": "Base revenue: FY2026 guidance",
+      "note": "CONFIRM in Outlook section, Q3 2026 press release (news reports about $8.53B)"
+    },
+    "opMargin": {
+      "cell": "C6",
+      "label": "Operating margin (GAAP)",
+      "note": "Q3 2026 GAAP income from operations / revenue = 1,084.8 / 2,313.4; stock comp counted as a cost"
+    },
+    "taxRate": {
+      "cell": "C7",
+      "label": "Tax rate (normalized)",
+      "note": "US federal rate. Actual Q3 rate was 1.2% (loss carryforwards, stock-comp deductions)"
+    },
+    "reinvestment": {
+      "cell": "C8",
+      "label": "Reinvestment (% of revenue)",
+      "note": "Assumption: Q3 capex was 0.3% of revenue, plus working capital as receivables grow"
+    },
+    "riskFree": {
+      "cell": "C9",
+      "label": "10-year Treasury",
+      "note": "FRED DGS10, 2026-11-24"
+    },
+    "beta": {
+      "cell": "C10",
+      "label": "Beta",
+      "note": "Yahoo Finance 5Y monthly. Own 3-month daily beta (2.05) is too short a window"
+    },
+    "erp": {
+      "cell": "C11",
+      "label": "Equity risk premium",
+      "note": "CONFIRM with class template or Mr. Jaffee"
+    },
+    "terminalGrowth": {
+      "cell": "C12",
+      "label": "Terminal growth",
+      "note": "Long-run growth after year 10"
+    },
+    "cash": {
+      "cell": "C13",
+      "label": "Cash + marketable securities",
+      "note": "Balance sheet 9/30/2026: 3,619.4 + 6,942.1"
+    },
+    "debt": {
+      "cell": "C14",
+      "label": "Debt",
+      "note": "Balance sheet 9/30/2026: no debt (leases only)"
+    },
+    "shares": {
+      "cell": "C15",
+      "label": "Diluted shares (millions)",
+      "note": "Q3 2026 weighted-average diluted shares"
+    },
+    "growth": {
+      "cell": "C17",
+      "label": "Revenue growth, years 1 to 5 (the unknown)",
+      "note": "Goal Seek this cell. Years 6 to 10 fade evenly down to terminal growth."
+    }
+  },
+  "excel": {
+    "discountRate": 0.1296,
+    "sumPv": 171356.651692735,
+    "terminalValue": 883371.486201032,
+    "pvTerminal": 261153.914368662,
+    "ev": 432510.566061397,
+    "equity": 443072.066061397,
+    "perShare": 172.138618616618,
+    "tvShare": 0.603809328282606,
+    "gap": -0.031381383382012,
+    "year10Revenue": 243157.315893596
+  },
+  "site": {
+    "perShare": 172.13861861661795,
+    "discountRate": 0.12960000000000002,
+    "ev": 432510.56606139697,
+    "years": [
+      {
+        "year": 1,
+        "growth": 0.5771,
+        "revenue": 13452.662999999999,
+        "fcf": 4725.9205119,
+        "df": 0.8852691218130312,
+        "pv": 4183.7115013279035
+      },
+      {
+        "year": 2,
+        "growth": 0.5771,
+        "revenue": 21216.1948173,
+        "fcf": 7453.24923931749,
+        "df": 0.7837014180356155,
+        "pv": 5841.12199782599
+      },
+      {
+        "year": 3,
+        "growth": 0.5771,
+        "revenue": 33460.06084636383,
+        "fcf": 11754.519375327613,
+        "df": 0.6937866661080165,
+        "pv": 8155.12880911063
+      },
+      {
+        "year": 4,
+        "growth": 0.5771,
+        "revenue": 52769.861960800394,
+        "fcf": 18538.05250682918,
+        "df": 0.6141879126310346,
+        "pv": 11385.84777341393
+      },
+      {
+        "year": 5,
+        "growth": 0.5771,
+        "revenue": 83223.34929837829,
+        "fcf": 29236.362608520296,
+        "df": 0.5437215940430546,
+        "pv": 15896.441681525415
+      },
+      {
+        "year": 6,
+        "growth": 0.46768,
+        "revenue": 122145.24529824386,
+        "fcf": 42909.624673273065,
+        "df": 0.4813399380692765,
+        "pv": 20654.116082809156
+      },
+      {
+        "year": 7,
+        "growth": 0.35825999999999997,
+        "revenue": 165905.0008787927,
+        "fcf": 58282.42680871987,
+        "df": 0.42611538426812723,
+        "pv": 24835.038695676667
+      },
+      {
+        "year": 8,
+        "growth": 0.24884,
+        "revenue": 207188.80129747145,
+        "fcf": 72785.42589580172,
+        "df": 0.3772267920220673,
+        "pv": 27456.612716633186
+      },
+      {
+        "year": 9,
+        "growth": 0.13942,
+        "revenue": 236075.0639743649,
+        "fcf": 82933.16997419439,
+        "df": 0.3339472308977225,
+        "pv": 27695.30246245236
+      },
+      {
+        "year": 10,
+        "growth": 0.030000000000000027,
+        "revenue": 243157.31589359583,
+        "fcf": 85421.16507342021,
+        "df": 0.2956331718287204,
+        "pv": 25253.329971959927
+      }
+    ]
+  },
+  "exactGoalSeekGrowth": 0.5771432069796623,
+  "ratesUp1": {
+    "discountRate": 0.13960000000000003,
+    "perShare": 151.18122011925848,
+    "change": -0.12174722131374349
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "source": "Brandon's Part 1 write-up (values the site recomputes and must agree with)",
+  "riskFree": { "value": 0.0436, "source": "FRED DGS3MO (3-month Treasury)", "date": "2026-11-24" },
+  "yahooBeta": { "PLTR": 1.61, "source": "Yahoo Finance, Beta (5Y monthly)", "date": "2026-11-27" },
+  "pltr": { "purchase": 174.33, "current": 172.17, "return": -0.012, "vol": 0.532, "beta": 2.05, "sharpe": 0.08, "mdd": -0.314, "mddPeak": 209.05, "mddTrough": 143.49 },
+  "spy": { "return": -0.054, "sharpe": -1.30 },
+  "attribution": { "market": -0.112, "sector": -0.013, "company": 0.112 },
+  "reverseDcfImpliedGrowth": 0.58
+}

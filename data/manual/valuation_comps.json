@@ -1,0 +1,12 @@
+{
+  "source": "Yahoo Finance statistics pages",
+  "date": "2026-11-27",
+  "note": "\"n/m\" = not meaningful (company not profitable on that measure); null = not collected",
+  "pltrHistory": { "peAtPurchase": 150.7, "peNow": 115.25, "evEbitdaAtPurchase": 145.0, "evEbitdaNow": 116.51 },
+  "rows": [
+    { "ticker": "PLTR", "pe": 115.25, "fwdPe": null, "peg": 1.11, "evEbitda": 116.51 },
+    { "ticker": "NOW",  "pe": 66.11,  "fwdPe": 19.29, "peg": 1.47, "evEbitda": 32.14 },
+    { "ticker": "SNOW", "pe": "n/m",  "fwdPe": 90.88, "peg": null, "evEbitda": "n/m" },
+    { "ticker": "DDOG", "pe": 219.79, "fwdPe": 52.20, "peg": 4.99, "evEbitda": 315.37 }
+  ]
+}

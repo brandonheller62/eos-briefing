@@ -1,0 +1,594 @@
+[
+  {
+    "section": "1/3",
+    "figure": "PLTR purchase price (Sep 4)",
+    "site": 174.33,
+    "source": 174.33,
+    "sourceRef": "Part 1 write-up; price sheet row 2026-09-04",
+    "status": "match"
+  },
+  {
+    "section": "1/3",
+    "figure": "PLTR current price (Nov 27)",
+    "site": 172.17,
+    "source": 172.17,
+    "sourceRef": "Part 1 write-up; Yahoo Nov 27 close",
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "PLTR return",
+    "site": -1.2,
+    "source": -1.2,
+    "sourceRef": "Part 1 write-up",
+    "tolerance": 0.05,
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "PLTR volatility (ann.)",
+    "site": 53.2,
+    "source": 53.2,
+    "sourceRef": "Part 1 write-up",
+    "tolerance": 0.05,
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "PLTR beta (own, daily)",
+    "site": 2.05,
+    "source": 2.05,
+    "sourceRef": "Part 1 write-up",
+    "tolerance": 0.005,
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "PLTR Sharpe",
+    "site": 0.08,
+    "source": 0.08,
+    "sourceRef": "Part 1 write-up",
+    "tolerance": 0.005,
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "PLTR max drawdown",
+    "site": -31.4,
+    "source": -31.4,
+    "sourceRef": "Part 1 write-up",
+    "tolerance": 0.05,
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "PLTR drawdown peak (Oct 9)",
+    "site": 209.05,
+    "source": 209.05,
+    "sourceRef": "Part 1 write-up; sheet 2026-10-09",
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "PLTR drawdown trough (Nov 20)",
+    "site": 143.49,
+    "source": 143.49,
+    "sourceRef": "Part 1 write-up; sheet 2026-11-20",
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "SPY return",
+    "site": -5.4,
+    "source": -5.4,
+    "sourceRef": "Part 1 write-up",
+    "tolerance": 0.05,
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "SPY Sharpe",
+    "site": -1.3,
+    "source": -1.3,
+    "sourceRef": "Part 1 write-up",
+    "tolerance": 0.005,
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "Attribution: market",
+    "site": -11.2,
+    "source": -11.200000000000001,
+    "sourceRef": "Part 1 write-up",
+    "tolerance": 0.05,
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "Attribution: sector (IGV-SPY)",
+    "site": -1.3,
+    "source": -1.3,
+    "sourceRef": "Part 1 write-up",
+    "tolerance": 0.05,
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "Attribution: company-specific",
+    "site": 11.2,
+    "source": 11.200000000000001,
+    "sourceRef": "Part 1 write-up",
+    "tolerance": 0.05,
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "Risk-free rate",
+    "site": 0.0436,
+    "source": 0.0436,
+    "sourceRef": "FRED DGS3MO 2026-11-24",
+    "status": "manual"
+  },
+  {
+    "section": "9",
+    "figure": "PLTR Yahoo beta (5Y monthly)",
+    "site": 1.61,
+    "source": 1.61,
+    "sourceRef": "Yahoo Finance statistics page",
+    "status": "manual"
+  },
+  {
+    "section": "3",
+    "figure": "JPM purchase-date close (Sep 4)",
+    "site": 358.64,
+    "source": 358.64,
+    "sourceRef": "data/raw/yahoo_JPM.json",
+    "status": "match"
+  },
+  {
+    "section": "3",
+    "figure": "JPM Nov 27 close",
+    "site": 322.96,
+    "source": 322.96,
+    "sourceRef": "data/raw/yahoo_JPM.json",
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "JPM return",
+    "site": -0.09948695070265445,
+    "source": "-",
+    "sourceRef": "computed from prices; no spreadsheet value to compare",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "JPM volatility",
+    "site": 0.23066423665614275,
+    "source": "-",
+    "sourceRef": "computed from prices; no spreadsheet value to compare",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "JPM beta",
+    "site": 0.7358174065903295,
+    "source": "-",
+    "sourceRef": "computed from prices; no spreadsheet value to compare",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "JPM Sharpe",
+    "site": -2.0472833846444627,
+    "source": "-",
+    "sourceRef": "computed from prices; no spreadsheet value to compare",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "JPM max drawdown",
+    "site": -0.13414566138746375,
+    "source": "-",
+    "sourceRef": "computed from prices; no spreadsheet value to compare",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "SPY return",
+    "site": -0.054363209078279406,
+    "source": "-",
+    "sourceRef": "computed from prices; no spreadsheet value to compare",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "SPY volatility",
+    "site": 0.20504764181486507,
+    "source": "-",
+    "sourceRef": "computed from prices; no spreadsheet value to compare",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "SPY beta",
+    "site": 1,
+    "source": "-",
+    "sourceRef": "computed from prices; no spreadsheet value to compare",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "SPY Sharpe",
+    "site": -1.2955786337947308,
+    "source": "-",
+    "sourceRef": "computed from prices; no spreadsheet value to compare",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "SPY max drawdown",
+    "site": -0.1145952328999218,
+    "source": "-",
+    "sourceRef": "computed from prices; no spreadsheet value to compare",
+    "status": "computed"
+  },
+  {
+    "section": "6/9",
+    "figure": "Reverse DCF value per share",
+    "site": 172.13861861661795,
+    "source": 172.138618616618,
+    "sourceRef": "PLTR_Reverse_DCF.xlsx C33",
+    "tolerance": 0.000001,
+    "status": "match"
+  },
+  {
+    "section": "6",
+    "figure": "Discount rate",
+    "site": 0.12960000000000002,
+    "source": 0.1296,
+    "sourceRef": "PLTR_Reverse_DCF.xlsx C18",
+    "tolerance": 1e-12,
+    "status": "match"
+  },
+  {
+    "section": "6",
+    "figure": "Enterprise value ($M)",
+    "site": 432510.56606139697,
+    "source": 432510.566061397,
+    "sourceRef": "PLTR_Reverse_DCF.xlsx C30",
+    "tolerance": 0.000001,
+    "status": "match"
+  },
+  {
+    "section": "6",
+    "figure": "PV of terminal value ($M)",
+    "site": 261153.91436866185,
+    "source": 261153.914368662,
+    "sourceRef": "PLTR_Reverse_DCF.xlsx C29",
+    "tolerance": 0.000001,
+    "status": "match"
+  },
+  {
+    "section": "6",
+    "figure": "Terminal value share of EV",
+    "site": 0.6038093282826061,
+    "source": 0.603809328282606,
+    "sourceRef": "PLTR_Reverse_DCF.xlsx C35",
+    "tolerance": 1e-12,
+    "status": "match"
+  },
+  {
+    "section": "6",
+    "figure": "Implied growth (C17, as saved)",
+    "site": 0.5771,
+    "source": 0.58,
+    "sourceRef": "PLTR_Reverse_DCF.xlsx C17 vs Part 1 '~58%'",
+    "tolerance": 0.005,
+    "status": "match"
+  },
+  {
+    "section": "6",
+    "figure": "Price in DCF (C4)",
+    "site": 172.17,
+    "source": 172.17,
+    "sourceRef": "PLTR_Reverse_DCF.xlsx C4 vs Yahoo Nov 27",
+    "status": "match"
+  },
+  {
+    "section": "7",
+    "figure": "PLTR value/share at discount rate +1pt",
+    "site": 151.18122011925848,
+    "source": "-",
+    "sourceRef": "PLTR_Reverse_DCF.xlsx formulas with C18 + 0.01 (recalc in Excel to confirm)",
+    "status": "computed"
+  },
+  {
+    "section": "7",
+    "figure": "JPM FY2023 interest coverage (LTD)",
+    "site": 4.898753401252927,
+    "source": "-",
+    "sourceRef": "computed from SEC XBRL pretax + InterestExpenseLongTermDebt",
+    "status": "computed"
+  },
+  {
+    "section": "7",
+    "figure": "JPM FY2024 interest coverage (LTD)",
+    "site": 4.968340380549683,
+    "source": "-",
+    "sourceRef": "computed from SEC XBRL pretax + InterestExpenseLongTermDebt",
+    "status": "computed"
+  },
+  {
+    "section": "7",
+    "figure": "JPM FY2025 interest coverage (LTD)",
+    "site": 5.056946462501397,
+    "source": "-",
+    "sourceRef": "computed from SEC XBRL pretax + InterestExpenseLongTermDebt",
+    "status": "computed"
+  },
+  {
+    "section": "5",
+    "figure": "JPM FY2023 revenue, net of interest exp ($M)",
+    "site": 158104,
+    "source": 158104,
+    "sourceRef": "SEC 10-K XBRL RevenuesNetOfInterestExpense, accn 0001628280-26-008131",
+    "status": "manual"
+  },
+  {
+    "section": "5",
+    "figure": "JPM FY2023 net income ($M)",
+    "site": 49552,
+    "source": 49552,
+    "sourceRef": "SEC 10-K XBRL NetIncomeLoss",
+    "status": "manual"
+  },
+  {
+    "section": "5",
+    "figure": "JPM FY2024 revenue, net of interest exp ($M)",
+    "site": 177556,
+    "source": 177556,
+    "sourceRef": "SEC 10-K XBRL RevenuesNetOfInterestExpense, accn 0001628280-26-008131",
+    "status": "manual"
+  },
+  {
+    "section": "5",
+    "figure": "JPM FY2024 net income ($M)",
+    "site": 58471,
+    "source": 58471,
+    "sourceRef": "SEC 10-K XBRL NetIncomeLoss",
+    "status": "manual"
+  },
+  {
+    "section": "5",
+    "figure": "JPM FY2025 revenue, net of interest exp ($M)",
+    "site": 182447,
+    "source": 182447,
+    "sourceRef": "SEC 10-K XBRL RevenuesNetOfInterestExpense, accn 0001628280-26-008131",
+    "status": "manual"
+  },
+  {
+    "section": "5",
+    "figure": "JPM FY2025 net income ($M)",
+    "site": 57048,
+    "source": 57048,
+    "sourceRef": "SEC 10-K XBRL NetIncomeLoss",
+    "status": "manual"
+  },
+  {
+    "section": "8",
+    "figure": "Portfolio before: volatility",
+    "site": 0.24122166217586535,
+    "source": "-",
+    "sourceRef": "computed; weights are an ASSUMPTION",
+    "status": "computed"
+  },
+  {
+    "section": "8",
+    "figure": "Portfolio before: beta",
+    "site": 1.057900195319211,
+    "source": "-",
+    "sourceRef": "computed; weights are an ASSUMPTION",
+    "status": "computed"
+  },
+  {
+    "section": "8",
+    "figure": "Portfolio sell: volatility",
+    "site": 0.22625953869902385,
+    "source": "-",
+    "sourceRef": "computed; weights are an ASSUMPTION",
+    "status": "computed"
+  },
+  {
+    "section": "8",
+    "figure": "Portfolio sell: beta",
+    "site": 0.9756165901905012,
+    "source": "-",
+    "sourceRef": "computed; weights are an ASSUMPTION",
+    "status": "computed"
+  },
+  {
+    "section": "8",
+    "figure": "Portfolio keep: volatility",
+    "site": 0.23517582425761369,
+    "source": "-",
+    "sourceRef": "computed; weights are an ASSUMPTION",
+    "status": "computed"
+  },
+  {
+    "section": "8",
+    "figure": "Portfolio keep: beta",
+    "site": 1.0389541489233944,
+    "source": "-",
+    "sourceRef": "computed; weights are an ASSUMPTION",
+    "status": "computed"
+  },
+  {
+    "section": "5",
+    "figure": "PLTR Q3 revenue ($M)",
+    "site": 2313.4,
+    "source": 2313.4,
+    "sourceRef": "Q3 2026 press release (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "5",
+    "figure": "PLTR Q3 usCommercial ($M)",
+    "site": 984,
+    "source": 984,
+    "sourceRef": "Q3 2026 press release (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "5",
+    "figure": "PLTR Q3 usGovernment ($M)",
+    "site": 953,
+    "source": 953,
+    "sourceRef": "Q3 2026 press release (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "5",
+    "figure": "PLTR Q3 gaapOperatingIncome ($M)",
+    "site": 1084.8,
+    "source": 1084.8,
+    "sourceRef": "Q3 2026 press release (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "5",
+    "figure": "PLTR Q3 stockBasedComp ($M)",
+    "site": 318.9,
+    "source": 318.9,
+    "sourceRef": "Q3 2026 press release (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "5",
+    "figure": "PLTR Q3 tcv ($M)",
+    "site": 2918,
+    "source": 2918,
+    "sourceRef": "Q3 2026 press release (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "5",
+    "figure": "PLTR Q3 usCommercialRDV ($M)",
+    "site": 6517,
+    "source": 6517,
+    "sourceRef": "Q3 2026 press release (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "PLTR pe",
+    "site": 115.25,
+    "source": 115.25,
+    "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "PLTR peg",
+    "site": 1.11,
+    "source": 1.11,
+    "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "PLTR evEbitda",
+    "site": 116.51,
+    "source": 116.51,
+    "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "NOW pe",
+    "site": 66.11,
+    "source": 66.11,
+    "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "NOW fwdPe",
+    "site": 19.29,
+    "source": 19.29,
+    "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "NOW peg",
+    "site": 1.47,
+    "source": 1.47,
+    "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "NOW evEbitda",
+    "site": 32.14,
+    "source": 32.14,
+    "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "SNOW fwdPe",
+    "site": 90.88,
+    "source": 90.88,
+    "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "DDOG pe",
+    "site": 219.79,
+    "source": 219.79,
+    "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "DDOG fwdPe",
+    "site": 52.2,
+    "source": 52.2,
+    "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "DDOG peg",
+    "site": 4.99,
+    "source": 4.99,
+    "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "DDOG evEbitda",
+    "site": 315.37,
+    "source": 315.37,
+    "sourceRef": "Yahoo statistics, Nov 27 (hand-entered)",
+    "status": "manual"
+  },
+  {
+    "section": "4",
+    "figure": "PLTR_EOS_Stats.xlsx cross-check",
+    "site": "-",
+    "source": null,
+    "sourceRef": "data/PLTR_EOS_Stats.xlsx not found",
+    "status": "missing"
+  },
+  {
+    "section": "6b/7",
+    "figure": "JPM Bear/Base/Bull DCF",
+    "site": "-",
+    "source": null,
+    "sourceRef": "data/JPM_DCF.xlsx not found (add later)",
+    "status": "missing"
+  }
+]
