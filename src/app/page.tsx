@@ -256,7 +256,7 @@ export default function Page() {
           <table className="tbl max-w-[860px]">
             <thead><tr><th></th><th>PLTR</th><th>{PICK}</th></tr></thead>
             <tbody>
-              <tr><td>Credit rating</td><td className="text-accent">{manual.credit.PLTR.rating}</td><td className="text-accent">{manual.credit.JPM.rating}</td></tr>
+              <tr><td>Credit rating</td><td>{manual.credit.PLTR.rating}</td><td>{manual.credit.JPM.rating}</td></tr>
               <tr><td>Debt</td><td>{usdM(dcfInputs.debt)} (leases only)</td><td className="text-muted">large: banks fund with deposits and debt</td></tr>
               <tr>
                 <td>Interest coverage, FY{annual[2].year}</td>
@@ -272,7 +272,7 @@ export default function Page() {
           </table>
           <div className="mt-3 text-[0.95rem]"><Tex block math={String.raw`\text{Interest coverage} = \frac{\text{Pretax income} + \text{Interest expense}}{\text{Interest expense}}`} /></div>
           <Src>
-            PLTR debt: {dcf.notes.debt.note}. {PICK}: {jpm.source}; FY{annual[2].year} pretax income {usdM(annual[2].pretax as number)}, interest on long-term debt {usdM(annual[2].interestExpenseLongTermDebt as number)}, total interest expense {usdM(annual[2].interestExpenseTotal as number)}. Ratings: {manual.credit.PLTR.ratingSource}.
+            PLTR debt: {dcf.notes.debt.note}. {PICK}: {jpm.source}; FY{annual[2].year} pretax income {usdM(annual[2].pretax as number)}, interest on long-term debt {usdM(annual[2].interestExpenseLongTermDebt as number)}, total interest expense {usdM(annual[2].interestExpenseTotal as number)}. Ratings: {manual.credit.PLTR.ratingSource}. {manual.credit.JPM.ratingSource}.
           </Src>
 
           <Sub>If rates rise 1 percentage point</Sub>
@@ -345,7 +345,8 @@ export default function Page() {
             <li>Valuation comps: {manual.comps.source}, {dateLabel(manual.comps.date)}.</li>
             <li>{PICK} financials: {jpm.source}. Retrieved {dateLabel(jpm.retrieved)}.</li>
             <li>Reverse DCF: {dcf.file} (my own workbook).</li>
-            <li>Credit ratings: <span className="text-accent">{manual.credit.JPM.ratingSource}</span></li>
+            <li>Credit ratings: {manual.credit.JPM.ratingSource}. {manual.credit.PLTR.ratingSource}.</li>
+            <li>Video: {config.video.caption}</li>
           </ul>
 
           <Sub>Borrowed feature</Sub>

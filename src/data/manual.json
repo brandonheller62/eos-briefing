@@ -64,14 +64,14 @@
     ]
   },
   "credit": {
-    "note": "Credit ratings are NOT in any data file. Brandon must look these up (S&P / Moody's sites or the company's investor-relations 'credit ratings' page) and fill them in.",
+    "note": "Hand-entered. JPM = parent holding company JPMorgan Chase & Co. (the listed stock), not the bank subsidiary JPMorgan Chase Bank, N.A. (Aa2 / AA- / AA).",
     "PLTR": {
-      "rating": "[BRANDON: confirm rating, e.g. S&P site]",
-      "ratingSource": "[source + date]"
+      "rating": "Not rated (no debt outstanding)",
+      "ratingSource": "PLTR: no S&P, Moody's or Fitch rating found (search, Dec 2, 2026); no debt on the Sep 30, 2026 balance sheet (Q3 2026 10-Q)"
     },
     "JPM": {
-      "rating": "[BRANDON: confirm S&P / Moody's long-term issuer rating]",
-      "ratingSource": "[source + date]"
+      "rating": "A1 (Moody's) · A (S&P) · AA− (Fitch), all Stable",
+      "ratingSource": "JPM: JPMorgan Chase investor relations, Fixed Income › Credit Ratings, long-term issuer rating, JPMorgan Chase & Co. (page undated; retrieved Dec 2, 2026)"
     }
   }
 }

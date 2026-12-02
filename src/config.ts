@@ -19,8 +19,8 @@ export const config = {
 
   /* 2. Related video, 1 to 3 minutes. Paste the normal YouTube link (watch?v=... or youtu.be/...). */
   video: {
-    url: "", // [BRANDON: paste YouTube URL]
-    caption: "[BRANDON: one line on why this video matters to the decision]",
+    url: "https://www.youtube.com/watch?v=S6S4gFtl1VU",
+    caption: "CNBC Television, Nov 3, 2026 (2:00): Palantir CEO Alex Karp on Q3 results and the boom in its US commercial business. Alternative (1:14): youtube.com/watch?v=-Ctu4BHBKTo, analysts on the slowdown in total contract value.",
   },
 
   /* 9a. Beta comparison. This draft states the facts; edit it into your own words if your teacher wants that. */
