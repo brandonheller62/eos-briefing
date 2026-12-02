@@ -38,23 +38,20 @@ function check(c: Omit<Check, "status"> & { status?: Check["status"] }) {
   checks.push({ ...c, status });
 }
 
-// ---------------------------------------------------------------- prices
+// ---------------------------------------------------------------- prices + risk (from PLTR_EOS_Stats.xlsx)
 const PURCHASE = "2026-09-04";
 const END = "2026-11-27";
 const PICK = "JPM";
+const STATS_FILE = "PLTR_EOS_Stats.xlsx";
 
-const csvText = fs.readFileSync(path.join(DATA, "PLTR_EOS_Prices.csv"), "utf8");
-const csvRows = csvText.trim().split(/\r?\n/).map((l) => l.split(","));
-const hdrIdx = csvRows.findIndex((r) => r[0] === "Date");
-const header = csvRows[hdrIdx].slice(1).filter(Boolean);
-const sheet: Record<string, Record<string, number>> = {};
-for (const r of csvRows.slice(hdrIdx + 1)) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(r[0])) continue; // skips the undated partial last row
-  sheet[r[0]] = {};
-  header.forEach((t, k) => {
-    if (r[k + 1]) sheet[r[0]][t] = Number(r[k + 1]);
-  });
-}
+const part1 = readJson("manual/part1_reported.json");
+const holdingsFile = readJson("manual/portfolio_weights.json");
+const holdings: string[] = holdingsFile.holdings;
+
+// Filled by buildPricesAndRisk(), used by the later steps.
+let series: Record<string, number[]> = {};
+let rets: Record<string, number[]> = {};
+let statsClassEW: { vol: number; beta: number } | null = null;
 
 function yahoo(t: string): Record<string, number> {
   const j = JSON.parse(fs.readFileSync(path.join(DATA, "raw", `yahoo_${t}.json`), "utf8")).chart.result[0];
@@ -66,102 +63,139 @@ function yahoo(t: string): Record<string, number> {
   return out;
 }
 
-const tickers = [...header, PICK];
-const yh: Record<string, Record<string, number>> = Object.fromEntries(tickers.map((t) => [t, yahoo(t)]));
-const sheetDates = Object.keys(sheet).sort();
-const dates = [...sheetDates.filter((d) => d >= PURCHASE && d <= END)];
-if (!dates.includes(END)) dates.push(END);
-
-const sourceOf = (t: string, d: string) =>
-  sheet[d]?.[t] != null && t !== PICK ? "sheet" : "yahoo";
-const px = (t: string, d: string): number => {
-  const v = sourceOf(t, d) === "sheet" ? sheet[d][t] : yh[t][d];
-  if (v == null) throw new Error(`No price for ${t} on ${d}`);
-  return v;
-};
-const series: Record<string, number[]> = Object.fromEntries(tickers.map((t) => [t, dates.map((d) => px(t, d))]));
-const patched = tickers.flatMap((t) => dates.filter((d) => sourceOf(t, d) === "yahoo" && t !== PICK).map((d) => `${t} ${d}`));
-
-// Cross-check: every sheet close vs Yahoo close for the same day.
-let disagreements = 0;
-let overlap = 0;
-let maxDiff = 0;
-for (const d of sheetDates) for (const t of header) {
-  if (sheet[d][t] == null || yh[t][d] == null) continue;
-  overlap++;
-  const diff = Math.abs(sheet[d][t] - yh[t][d]);
-  if (diff > 0.005) { disagreements++; maxDiff = Math.max(maxDiff, diff); }
+/** Cached value of a cell: a plain number, or the saved result of a formula. */
+function val(v: unknown): unknown {
+  return v && typeof v === "object" && "result" in (v as object) ? (v as { result: unknown }).result : v;
 }
 
-const SRC_PRICES = "Google Finance daily closes (class price sheet) Sep 3 - Nov 25; Yahoo Finance daily closes for Nov 27 and for JPM";
-write("prices.json", {
-  purchaseDate: PURCHASE,
-  asOf: END,
-  pick: PICK,
-  source: SRC_PRICES,
-  dates,
-  series,
-  patchedFromYahoo: patched,
-  sheetVsYahooDisagreements: disagreements,
-  sheetVsYahooOverlap: overlap,
-  sheetVsYahooMaxDiff: Math.round(maxDiff * 100) / 100,
-});
+async function buildPricesAndRisk() {
+  const wb = await readWorkbook(STATS_FILE);
+  const pws = wb.getWorksheet("Prices");
+  const sws = wb.getWorksheet("Stats");
+  const cws = wb.getWorksheet("Correlation");
+  if (!pws || !sws || !cws) throw new Error(`${STATS_FILE}: expected tabs Prices, Stats, Correlation`);
 
-// ---------------------------------------------------------------- risk
-const part1 = readJson("manual/part1_reported.json");
-const rf: number = part1.riskFree.value;
-const stats = Object.fromEntries(
-  tickers.map((t) => [t, riskStats(series[t], series.SPY, dates, rf)]),
-);
+  // Prices tab: row 1 = tickers, column A = dates, a "Source:" note under the table.
+  const header: string[] = [];
+  for (let c = 2; c <= pws.columnCount; c++) {
+    const h = val(pws.getCell(1, c).value);
+    if (typeof h === "string" && h) header.push(h);
+  }
+  const sheet: Record<string, Record<string, number>> = {};
+  let priceNote = "";
+  pws.eachRow((row, r) => {
+    if (r === 1) return;
+    const a = val(row.getCell(1).value);
+    if (typeof a === "string" && a.startsWith("Source")) priceNote = a;
+    if (!(a instanceof Date)) return;
+    const d = a.toISOString().slice(0, 10);
+    sheet[d] = {};
+    header.forEach((t, k) => {
+      const v = val(row.getCell(k + 2).value);
+      if (typeof v === "number") sheet[d][t] = v;
+    });
+  });
 
-const holdingsFile = readJson("manual/portfolio_weights.json");
-const holdings: string[] = holdingsFile.holdings;
-const corrTickers = [...holdings, PICK, "SPY"];
-const rets = Object.fromEntries(tickers.map((t) => [t, dailyReturns(series[t])]));
-const corr = corrTickers.map((a) => corrTickers.map((b) => correlation(rets[a], rets[b])));
+  const tickers = [...header, PICK];
+  const yh: Record<string, Record<string, number>> = Object.fromEntries(tickers.map((t) => [t, yahoo(t)]));
+  const dates = Object.keys(sheet).sort().filter((d) => d >= PURCHASE && d <= END);
+  const px = (t: string, d: string): number => {
+    const v = t === PICK ? yh[t][d] : sheet[d][t];
+    if (v == null) throw new Error(`No price for ${t} on ${d}`);
+    return v;
+  };
+  series = Object.fromEntries(tickers.map((t) => [t, dates.map((d) => px(t, d))]));
+  rets = Object.fromEntries(tickers.map((t) => [t, dailyReturns(series[t])]));
 
-const spyRet = stats.SPY.totalReturn;
-const attribution = {
-  market: stats.PLTR.beta * spyRet,
-  sector: stats.IGV.totalReturn - spyRet,
-  company: stats.PLTR.totalReturn - stats.PLTR.beta * spyRet - (stats.IGV.totalReturn - spyRet),
-};
+  // Cross-check: every workbook close vs Yahoo's close for the same day.
+  let disagreements = 0, overlap = 0, maxDiff = 0;
+  for (const d of Object.keys(sheet)) for (const t of header) {
+    if (sheet[d][t] == null || yh[t][d] == null) continue;
+    overlap++;
+    const diff = Math.abs(sheet[d][t] - yh[t][d]);
+    if (diff > 0.005) { disagreements++; maxDiff = Math.max(maxDiff, diff); }
+  }
 
-write("risk.json", {
-  window: { start: PURCHASE, end: END, nReturns: stats.PLTR.nReturns },
-  riskFree: part1.riskFree,
-  yahooBeta: part1.yahooBeta,
-  stats,
-  correlation: { tickers: corrTickers, matrix: corr },
-  attribution,
-  source: SRC_PRICES,
-});
+  const SRC_PRICES = `${STATS_FILE}, Prices tab. ${priceNote} JPM: Yahoo Finance daily closes.`;
+  write("prices.json", {
+    purchaseDate: PURCHASE, asOf: END, pick: PICK, source: SRC_PRICES, priceNote, file: STATS_FILE,
+    dates, series,
+    sheetVsYahooDisagreements: disagreements, sheetVsYahooOverlap: overlap, sheetVsYahooMaxDiff: Math.round(maxDiff * 100) / 100,
+  });
 
-const P = stats.PLTR;
-const ref = "Part 1 write-up";
-check({ section: "1/3", figure: "PLTR purchase price (Sep 4)", site: series.PLTR[0], source: part1.pltr.purchase, sourceRef: `${ref}; price sheet row 2026-09-04` });
-check({ section: "1/3", figure: "PLTR current price (Nov 27)", site: series.PLTR.at(-1)!, source: part1.pltr.current, sourceRef: `${ref}; Yahoo Nov 27 close` });
-check({ section: "4", figure: "PLTR return", site: +(P.totalReturn * 100).toFixed(1), source: part1.pltr.return * 100, sourceRef: ref, tolerance: 0.05 });
-check({ section: "4", figure: "PLTR volatility (ann.)", site: +(P.vol * 100).toFixed(1), source: part1.pltr.vol * 100, sourceRef: ref, tolerance: 0.05 });
-check({ section: "4", figure: "PLTR beta (own, daily)", site: +P.beta.toFixed(2), source: part1.pltr.beta, sourceRef: ref, tolerance: 0.005 });
-check({ section: "4", figure: "PLTR Sharpe", site: +P.sharpe.toFixed(2), source: part1.pltr.sharpe, sourceRef: ref, tolerance: 0.005 });
-check({ section: "4", figure: "PLTR max drawdown", site: +(P.mdd * 100).toFixed(1), source: part1.pltr.mdd * 100, sourceRef: ref, tolerance: 0.05 });
-check({ section: "4", figure: "PLTR drawdown peak (Oct 9)", site: P.peak.price, source: part1.pltr.mddPeak, sourceRef: `${ref}; sheet ${P.peak.date}` });
-check({ section: "4", figure: "PLTR drawdown trough (Nov 20)", site: P.trough.price, source: part1.pltr.mddTrough, sourceRef: `${ref}; sheet ${P.trough.date}` });
-check({ section: "4", figure: "SPY return", site: +(stats.SPY.totalReturn * 100).toFixed(1), source: part1.spy.return * 100, sourceRef: ref, tolerance: 0.05 });
-check({ section: "4", figure: "SPY Sharpe", site: +stats.SPY.sharpe.toFixed(2), source: part1.spy.sharpe, sourceRef: ref, tolerance: 0.005 });
-check({ section: "4", figure: "Attribution: market", site: +(attribution.market * 100).toFixed(1), source: part1.attribution.market * 100, sourceRef: ref, tolerance: 0.05 });
-check({ section: "4", figure: "Attribution: sector (IGV-SPY)", site: +(attribution.sector * 100).toFixed(1), source: part1.attribution.sector * 100, sourceRef: ref, tolerance: 0.05 });
-check({ section: "4", figure: "Attribution: company-specific", site: +(attribution.company * 100).toFixed(1), source: part1.attribution.company * 100, sourceRef: ref, tolerance: 0.05 });
-check({ section: "4", figure: "Risk-free rate", site: rf, source: rf, sourceRef: "FRED DGS3MO 2026-11-24", status: "manual" });
-check({ section: "9", figure: "PLTR Yahoo beta (5Y monthly)", site: part1.yahooBeta.PLTR, source: part1.yahooBeta.PLTR, sourceRef: "Yahoo Finance statistics page", status: "manual" });
-check({ section: "3", figure: "JPM purchase-date close (Sep 4)", site: series.JPM[0], source: yh.JPM[PURCHASE], sourceRef: "data/raw/yahoo_JPM.json" });
-check({ section: "3", figure: "JPM Nov 27 close", site: series.JPM.at(-1)!, source: yh.JPM[END], sourceRef: "data/raw/yahoo_JPM.json" });
+  // Stats tab inputs.
+  const rf = cellNum(sws, "B4");
+  const yahooBeta = cellNum(sws, "B36");
+  check({ section: "4", figure: "Risk-free rate (Stats B4)", site: rf, source: part1.riskFree.value, sourceRef: `${STATS_FILE} Stats!B4 vs Part 1` });
+  check({ section: "9", figure: "Yahoo beta (Stats B36)", site: yahooBeta, source: part1.yahooBeta.PLTR, sourceRef: `${STATS_FILE} Stats!B36 vs Part 1` });
 
-for (const t of ["JPM", "SPY"] as const) {
-  const x = stats[t];
-  for (const [k, v] of [["return", x.totalReturn], ["volatility", x.vol], ["beta", x.beta], ["Sharpe", x.sharpe], ["max drawdown", x.mdd]] as const)
-    check({ section: "4", figure: `${t} ${k}`, site: v, source: "-", sourceRef: "computed from prices; no spreadsheet value to compare", status: "computed" });
+  const stats = Object.fromEntries(tickers.map((t) => [t, riskStats(series[t], series.SPY, dates, rf)]));
+  const spyRet = stats.SPY.totalReturn;
+  const attribution = {
+    market: stats.PLTR.beta * spyRet,
+    sector: stats.IGV.totalReturn - spyRet,
+    company: stats.PLTR.totalReturn - stats.PLTR.beta * spyRet - (stats.IGV.totalReturn - spyRet),
+  };
+  const corrTickers = [...holdings, PICK, "SPY"];
+  const corr = corrTickers.map((a) => corrTickers.map((b) => correlation(rets[a], rets[b])));
+
+  write("risk.json", {
+    window: { start: PURCHASE, end: END, nReturns: stats.PLTR.nReturns },
+    riskFree: { ...part1.riskFree, value: rf, cell: `${STATS_FILE} Stats!B4` },
+    yahooBeta: { ...part1.yahooBeta, PLTR: yahooBeta, cell: `${STATS_FILE} Stats!B36` },
+    stats,
+    correlation: { tickers: corrTickers, matrix: corr },
+    attribution,
+    source: SRC_PRICES,
+  });
+
+  // Every number in the Stats tab table (rows 8-25) vs the site, to 1e-9.
+  const cols: [string, string, (t: string) => number][] = [
+    ["B", "return", (t) => stats[t].totalReturn],
+    ["C", "volatility", (t) => stats[t].vol],
+    ["D", "beta", (t) => stats[t].beta],
+    ["E", "corr with PLTR", (t) => correlation(rets[t], rets.PLTR)],
+    ["F", "corr with SPY", (t) => correlation(rets[t], rets.SPY)],
+    ["G", "Sharpe", (t) => stats[t].sharpe],
+    ["H", "max drawdown", (t) => stats[t].mdd],
+  ];
+  for (let r = 8; r <= 25; r++) {
+    const t = val(sws.getCell(`A${r}`).value);
+    if (typeof t !== "string" || !series[t]) continue;
+    for (const [col, label, f] of cols)
+      check({ section: "4", figure: `${t} ${label}`, site: f(t), source: cellNum(sws, `${col}${r}`), sourceRef: `${STATS_FILE} Stats!${col}${r}`, tolerance: 1e-9 });
+    check({ section: "4", figure: `${t} trading days`, site: stats[t].nReturns, source: cellNum(sws, `I${r}`), sourceRef: `${STATS_FILE} Stats!I${r}` });
+  }
+  statsClassEW = { vol: cellNum(sws, "C26"), beta: cellNum(sws, "D26") };
+  check({ section: "4", figure: "Attribution: market", site: attribution.market, source: cellNum(sws, "B30"), sourceRef: `${STATS_FILE} Stats!B30`, tolerance: 1e-9 });
+  check({ section: "4", figure: "Attribution: sector (IGV-SPY)", site: attribution.sector, source: cellNum(sws, "B31"), sourceRef: `${STATS_FILE} Stats!B31`, tolerance: 1e-9 });
+  check({ section: "4", figure: "Attribution: company-specific", site: attribution.company, source: cellNum(sws, "B32"), sourceRef: `${STATS_FILE} Stats!B32`, tolerance: 1e-9 });
+
+  // Correlation tab: every cell.
+  const cHead: string[] = [];
+  for (let c = 2; c <= cws.columnCount; c++) {
+    const h = val(cws.getCell(2, c).value);
+    if (typeof h === "string") cHead.push(h);
+  }
+  let worst = 0, cells = 0;
+  cHead.forEach((a, i) => cHead.forEach((b, j) => {
+    const x = cellNum(cws, `${String.fromCharCode(66 + j)}${3 + i}`);
+    worst = Math.max(worst, Math.abs(x - correlation(rets[a], rets[b])));
+    cells++;
+  }));
+  check({ section: "4", figure: `Correlation heatmap (${cells} cells), largest gap`, site: worst, source: 0, sourceRef: `${STATS_FILE} Correlation!B3:Q18`, tolerance: 1e-9 });
+
+  // Part 1 write-up numbers (rounded as written).
+  const P = stats.PLTR;
+  const ref = "Part 1 write-up";
+  check({ section: "1/3", figure: "PLTR purchase price (Sep 4)", site: series.PLTR[0], source: part1.pltr.purchase, sourceRef: `${ref}; Prices tab 2026-09-04` });
+  check({ section: "1/3", figure: "PLTR current price (Nov 27)", site: series.PLTR.at(-1)!, source: part1.pltr.current, sourceRef: `${ref}; Prices tab 2026-11-27` });
+  check({ section: "4", figure: "PLTR drawdown peak (Oct 9)", site: P.peak.price, source: part1.pltr.mddPeak, sourceRef: `${ref}; ${P.peak.date}` });
+  check({ section: "4", figure: "PLTR drawdown trough (Nov 20)", site: P.trough.price, source: part1.pltr.mddTrough, sourceRef: `${ref}; ${P.trough.date}` });
+  check({ section: "3", figure: "JPM purchase-date close (Sep 4)", site: series.JPM[0], source: yh.JPM[PURCHASE], sourceRef: "data/raw/yahoo_JPM.json" });
+  check({ section: "3", figure: "JPM Nov 27 close", site: series.JPM.at(-1)!, source: yh.JPM[END], sourceRef: "data/raw/yahoo_JPM.json" });
+  for (const [k, v] of [["return", stats.JPM.totalReturn], ["volatility", stats.JPM.vol], ["beta", stats.JPM.beta], ["Sharpe", stats.JPM.sharpe], ["max drawdown", stats.JPM.mdd]] as const)
+    check({ section: "4", figure: `JPM ${k}`, site: v, source: "-", sourceRef: "computed from Yahoo prices; JPM is not in the Stats workbook", status: "computed" });
 }
 
 // ---------------------------------------------------------------- reverse DCF (Excel)
@@ -208,7 +242,7 @@ async function buildDcf() {
   check({ section: "6", figure: "PV of terminal value ($M)", site: site.pvTerminal, source: excel.pvTerminal, sourceRef: `${f} C29`, tolerance: 1e-6 });
   check({ section: "6", figure: "Terminal value share of EV", site: site.tvShare, source: excel.tvShare, sourceRef: `${f} C35`, tolerance: 1e-12 });
   check({ section: "6", figure: "Implied growth (C17, as saved)", site: inputs.growth, source: part1.reverseDcfImpliedGrowth, sourceRef: `${f} C17 vs Part 1 '~58%'`, tolerance: 0.005 });
-  check({ section: "6", figure: "Price in DCF (C4)", site: inputs.price, source: series.PLTR.at(-1)!, sourceRef: `${f} C4 vs Yahoo Nov 27` });
+  check({ section: "6", figure: "Price in DCF (C4)", site: inputs.price, source: series.PLTR.at(-1)!, sourceRef: `${f} C4 vs Stats Prices tab Nov 27` });
 
   check({ section: "7", figure: "PLTR value/share at discount rate +1pt", site: plus1.perShare, source: "-", sourceRef: `${f} formulas with C18 + 0.01 (recalc in Excel to confirm)`, status: "computed" });
   write("dcf.json", {
@@ -301,7 +335,12 @@ function buildPortfolio() {
     };
   };
   const sc = { before: port(w0), sell: port(sell), keep: port(keep) };
+  if (statsClassEW) {
+    check({ section: "8", figure: "Class EW portfolio volatility", site: sc.before.vol, source: statsClassEW.vol, sourceRef: `${STATS_FILE} Stats!C26`, tolerance: 1e-9 });
+    check({ section: "8", figure: "Class EW portfolio beta", site: sc.before.beta, source: statsClassEW.beta, sourceRef: `${STATS_FILE} Stats!D26`, tolerance: 1e-9 });
+  }
   for (const [k, v] of Object.entries(sc)) {
+    if (k === "before") continue;
     check({ section: "8", figure: `Portfolio ${k}: volatility`, site: v.vol, source: "-", sourceRef: "computed; equal weights", status: "computed" });
     check({ section: "8", figure: `Portfolio ${k}: beta`, site: v.beta, source: "-", sourceRef: "computed; equal weights", status: "computed" });
   }
@@ -333,7 +372,6 @@ function buildManual() {
 
 async function buildOptional() {
   // Stats workbook (Part 1). Not required to build; when present, its raw values are dumped for checking.
-  const stats = fs.readdirSync(DATA).find((f) => /^PLTR_EOS_Stats.*\.xlsx$/i.test(f));
   const jpmDcf = fs.readdirSync(DATA).find((f) => /JPM.*DCF.*\.xlsx$/i.test(f));
   const dump = async (file: string) => {
     const wb = await readWorkbook(file);
@@ -348,14 +386,14 @@ async function buildOptional() {
     return out;
   };
   write("optional.json", {
-    statsWorkbook: stats ? { file: stats, sheets: await dump(stats) } : null,
+    statsWorkbook: { file: STATS_FILE },
     jpmDcfWorkbook: jpmDcf ? { file: jpmDcf, sheets: await dump(jpmDcf) } : null,
   });
-  if (!stats) check({ section: "4", figure: "PLTR_EOS_Stats.xlsx cross-check", site: "-", source: null, sourceRef: "data/PLTR_EOS_Stats.xlsx not found" });
   if (!jpmDcf) check({ section: "6b/7", figure: "JPM Bear/Base/Bull DCF", site: "-", source: null, sourceRef: "data/JPM_DCF.xlsx not found (add later)" });
 }
 
 (async () => {
+  await buildPricesAndRisk();
   await buildDcf();
   buildJpm();
   buildPortfolio();

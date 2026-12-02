@@ -1,4 +1,6 @@
 {
-  "statsWorkbook": null,
+  "statsWorkbook": {
+    "file": "PLTR_EOS_Stats.xlsx"
+  },
   "jpmDcfWorkbook": null
 }

@@ -19,7 +19,7 @@ const S = risk.stats;
 const last = (t: keyof typeof prices.series) => prices.series[t][prices.series[t].length - 1];
 const first = (t: keyof typeof prices.series) => prices.series[t][0];
 const ASOF = dateLabel(prices.asOf);
-const PRICE_SRC = `As of ${ASOF} close. Source: Google Finance / Yahoo Finance daily closes (Google Finance class sheet Sep 3–Nov 25; Yahoo Finance for Nov 27 and all ${PICK} prices).`;
+const PRICE_SRC = `As of ${ASOF} close. Source: Google Finance / Yahoo Finance daily closes (class price sheet in ${prices.file}; ${PICK} from Yahoo Finance).`;
 const RISK_SRC = `${dateLabel(risk.window.start)} – ${ASOF}, ${risk.window.nReturns} daily returns. Computed from the price data above. Risk-free ${pct(risk.riskFree.value, 2, false)} (${risk.riskFree.source}, ${dateLabel(risk.riskFree.date)}).`;
 const dcfInputs = dcf.inputs as ReverseDcfInputs;
 const optional = optionalRaw as { statsWorkbook: { file: string } | null; jpmDcfWorkbook: { file: string } | null };
@@ -340,8 +340,8 @@ export default function Page() {
         <Section n={10} id="sources" title="Sources and build log">
           <Sub>Data sources</Sub>
           <ul className="brief max-w-[80ch]">
-            <li>Daily closes, Sep 3 – Nov 25, 2026: Google Finance via GOOGLEFINANCE, class price sheet (PLTR_EOS_Prices.xlsx). Not dividend-adjusted.</li>
-            <li>Daily closes, Nov 27, 2026, and all {PICK} prices: Yahoo Finance chart data, retrieved Dec 2, 2026. Cross-check: Yahoo and the class sheet disagreed on {prices.sheetVsYahooDisagreements} of {prices.sheetVsYahooOverlap.toLocaleString("en-US")} overlapping closes, by at most {usd(prices.sheetVsYahooMaxDiff)}.</li>
+            <li>Daily closes, Sep 3 – Nov 27, 2026: {prices.file}, Prices tab. {prices.priceNote}</li>
+            <li>{PICK} daily closes: Yahoo Finance chart data, retrieved Dec 2, 2026. Cross-check of the class sheet against Yahoo: Yahoo and the class sheet disagreed on {prices.sheetVsYahooDisagreements} of {prices.sheetVsYahooOverlap.toLocaleString("en-US")} overlapping closes, by at most {usd(prices.sheetVsYahooMaxDiff)}.</li>
             <li>Risk-free rate: {risk.riskFree.source}, {dateLabel(risk.riskFree.date)}. 10-year Treasury: {dcf.notes.riskFree.note}.</li>
             <li>PLTR beta (Yahoo): {risk.yahooBeta.source}, {dateLabel(risk.yahooBeta.date)}.</li>
             <li>PLTR Q3 2026 figures: {q3.source}, {dateLabel(q3.date)}. Balance sheet and share count: Q3 2026 10-Q (via {dcf.file}).</li>

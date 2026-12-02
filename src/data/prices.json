@@ -2,7 +2,9 @@
   "purchaseDate": "2026-09-04",
   "asOf": "2026-11-27",
   "pick": "JPM",
-  "source": "Google Finance daily closes (class price sheet) Sep 3 - Nov 25; Yahoo Finance daily closes for Nov 27 and for JPM",
+  "source": "PLTR_EOS_Stats.xlsx, Prices tab. Source: Google Finance daily closes (GOOGLEFINANCE), pulled Nov 30, 2026, not dividend-adjusted. Green cells on Nov 27 (SPY, PLTR, CEG, ELF, CROX, JNJ, GILD, LLY, AAPL) are Yahoo Finance closes, Nov 27, 2026 (half-day session), because Google returned no value or, for PLTR, to match the Yahoo price used for valuation. JPM: Yahoo Finance daily closes.",
+  "priceNote": "Source: Google Finance daily closes (GOOGLEFINANCE), pulled Nov 30, 2026, not dividend-adjusted. Green cells on Nov 27 (SPY, PLTR, CEG, ELF, CROX, JNJ, GILD, LLY, AAPL) are Yahoo Finance closes, Nov 27, 2026 (half-day session), because Google returned no value or, for PLTR, to match the Yahoo price used for valuation.",
+  "file": "PLTR_EOS_Stats.xlsx",
   "dates": [
     "2026-09-04",
     "2026-09-08",
@@ -368,7 +370,7 @@
       13.09,
       12.86,
       13.07,
-      13.37
+      13.38
     ],
     "CEG": [
       298.96,
@@ -490,7 +492,7 @@
       165.05,
       155.38,
       149.3,
-      150.49
+      150.72
     ],
     "ELF": [
       109.67,
@@ -734,7 +736,7 @@
       129.58,
       132.31,
       131.94,
-      133.13
+      133.16
     ],
     "GILD": [
       151,
@@ -1161,7 +1163,7 @@
       313.55,
       301.08,
       300.86,
-      312.34
+      312.24
     ],
     "JPM": [
       358.64,
@@ -1225,27 +1227,7 @@
       322.96
     ]
   },
-  "patchedFromYahoo": [
-    "SPY 2026-11-27",
-    "PLTR 2026-11-27",
-    "IGV 2026-11-27",
-    "ORCL 2026-11-27",
-    "SOFI 2026-11-27",
-    "CEG 2026-11-27",
-    "NVDA 2026-11-27",
-    "ELF 2026-11-27",
-    "CROX 2026-11-27",
-    "JNJ 2026-11-27",
-    "WMT 2026-11-27",
-    "GILD 2026-11-27",
-    "NBIX 2026-11-27",
-    "LLY 2026-11-27",
-    "TTWO 2026-11-27",
-    "CVX 2026-11-27",
-    "AAPL 2026-11-27",
-    "AVGO 2026-11-27"
-  ],
-  "sheetVsYahooDisagreements": 1,
-  "sheetVsYahooOverlap": 1062,
-  "sheetVsYahooMaxDiff": 0.01
+  "sheetVsYahooDisagreements": 5,
+  "sheetVsYahooOverlap": 1080,
+  "sheetVsYahooMaxDiff": 0.23
 }
