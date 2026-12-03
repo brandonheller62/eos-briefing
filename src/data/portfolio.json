@@ -2,7 +2,7 @@
   "assumption": "Equal weights across the class holdings in the price sheet (per Brandon, Dec 2, 2026). SPY and IGV are benchmarks, not holdings.",
   "window": {
     "start": "2026-09-04",
-    "end": "2026-11-27"
+    "end": "2026-12-02"
   },
   "scenarios": {
     "before": {
@@ -25,9 +25,9 @@
         "AAPL": 0.0625,
         "AVGO": 0.0625
       },
-      "vol": 0.2412616608893912,
-      "beta": 1.0581474224345166,
-      "annReturn": 0.027826172064593348
+      "vol": 0.23712905411009738,
+      "beta": 1.0597403519676154,
+      "annReturn": 0.12012540846606558
     },
     "sell": {
       "label": "After: sell PLTR, buy JPM (same weight)",
@@ -49,9 +49,9 @@
         "AVGO": 0.0625,
         "JPM": 0.0625
       },
-      "vol": 0.2262970143311897,
-      "beta": 0.9758638173058068,
-      "annReturn": -0.004296079460022791
+      "vol": 0.22185178543374134,
+      "beta": 0.9757937806048078,
+      "annReturn": 0.07361249193243359
     },
     "keep": {
       "label": "After: keep PLTR, add JPM (all equal)",
@@ -74,9 +74,9 @@
         "AVGO": 0.058823529411764705,
         "JPM": 0.058823529411764705
       },
-      "vol": 0.23521522075699827,
-      "beta": 1.0391868332672118,
-      "annReturn": 0.000975511405627904
+      "vol": 0.2311724172536233,
+      "beta": 1.0404848848747754,
+      "annReturn": 0.09069571948757077
     }
   }
 }

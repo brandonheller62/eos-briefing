@@ -20,7 +20,8 @@ const S = risk.stats;
 const last = (t: keyof typeof prices.series) => prices.series[t][prices.series[t].length - 1];
 const first = (t: keyof typeof prices.series) => prices.series[t][0];
 const ASOF = dateLabel(prices.asOf);
-const PRICE_SRC = `As of ${ASOF} close. Source: Google Finance / Yahoo Finance daily closes (class price sheet in ${prices.file}; ${PICK} from Yahoo Finance).`;
+const PRICE_SRC = `As of ${ASOF} close. Source: Nasdaq daily closes (api.nasdaq.com historical quotes), not dividend-adjusted.`;
+const END_LABEL = dateLabel(prices.asOf, false);
 const RISK_SRC = `${dateLabel(risk.window.start)} – ${ASOF}, ${risk.window.nReturns} daily returns. Computed from the price data above. Risk-free ${pct(risk.riskFree.value, 2, false)} (${risk.riskFree.source}, ${dateLabel(risk.riskFree.date)}).`;
 const dcfInputs = dcf.inputs as ReverseDcfInputs;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -137,12 +138,13 @@ export default function Page() {
           </table>
           <Src>
             {RISK_SRC} PLTR drawdown: {usd(S.PLTR.peak.price)} on {dateLabel(S.PLTR.peak.date)} → {usd(S.PLTR.trough.price)} on {dateLabel(S.PLTR.trough.date)}. Hover a drawdown for its dates.
+            {" "}Method check: run on the prices in {prices.file} (Sep 4 – {dateLabel(prices.workbookEnd, false)}), the same code reproduces every number in its Stats and Correlation tabs (PLTR {pct(risk.verified.pltrReturn, 2)} to {dateLabel(prices.workbookEnd, false)}; see the build check table).
           </Src>
 
           <Sub>Formulas</Sub>
           <div className="grid gap-x-10 gap-y-5 text-[0.95rem] md:grid-cols-2">
             <div><div className="src mb-1">Daily return</div><Tex block math={String.raw`r_t = \frac{P_t}{P_{t-1}} - 1`} /></div>
-            <div><div className="src mb-1">Return over the period</div><Tex block math={String.raw`R = \frac{P_{\text{Nov 27}}}{P_{\text{Sep 4}}} - 1`} /></div>
+            <div><div className="src mb-1">Return over the period</div><Tex block math={String.raw`R = \frac{P_{\text{${END_LABEL}}}}{P_{\text{Sep 4}}} - 1`} /></div>
             <div><div className="src mb-1">Annualized volatility (sample st. dev.)</div><Tex block math={String.raw`\sigma = \sqrt{252}\cdot\sqrt{\tfrac{1}{n-1}\textstyle\sum_t (r_t-\bar r)^2}`} /></div>
             <div><div className="src mb-1">Beta vs SPY</div><Tex block math={String.raw`\beta = \frac{\operatorname{Cov}(r_{\text{stock}},\, r_{\text{SPY}})}{\operatorname{Var}(r_{\text{SPY}})}`} /></div>
             <div><div className="src mb-1">Sharpe ratio</div><Tex block math={String.raw`S = \frac{252\,\bar r - r_f}{\sigma}`} /></div>
@@ -367,8 +369,8 @@ export default function Page() {
         <Section n={10} id="sources" title="Sources and build log">
           <Sub>Data sources</Sub>
           <ul className="brief max-w-[80ch]">
-            <li>Daily closes, Sep 3 – Nov 27, 2026: {prices.file}, Prices tab. {prices.priceNote}</li>
-            <li>{PICK} daily closes: Yahoo Finance chart data, retrieved Dec 2, 2026. Cross-check of the class sheet against Yahoo: Yahoo and the class sheet disagreed on {prices.sheetVsYahooDisagreements} of {prices.sheetVsYahooOverlap.toLocaleString("en-US")} overlapping closes, by at most {usd(prices.sheetVsYahooMaxDiff)}.</li>
+            <li>Daily closes, Sep 4 – {dateLabel(prices.asOf)}, all tickers: Nasdaq historical quotes API (api.nasdaq.com), pulled Dec 3, 2026. Not dividend-adjusted.</li>
+            <li>Cross-check against my class price sheet ({prices.file}, Sep 3 – {dateLabel(prices.workbookEnd)}): Nasdaq and the sheet agree on {(prices.workbookVsNasdaq.overlap - prices.workbookVsNasdaq.disagreements).toLocaleString("en-US")} of {prices.workbookVsNasdaq.overlap.toLocaleString("en-US")} closes; the {prices.workbookVsNasdaq.disagreements} differences (at most {usd(prices.workbookVsNasdaq.maxDiff)}) are Nov 27 half-day values the sheet took from Google Finance.</li>
             <li>Risk-free rate: {risk.riskFree.source}, {dateLabel(risk.riskFree.date)}. 10-year Treasury: {dcf.notes.riskFree.note}.</li>
             <li>PLTR beta (Yahoo): {risk.yahooBeta.source}, {dateLabel(risk.yahooBeta.date)}.</li>
             <li>PLTR Q3 2026 figures: {q3.source}, {dateLabel(q3.date)}. Balance sheet and share count: Q3 2026 10-Q (via {dcf.file}).</li>

@@ -17,7 +17,7 @@
   },
   {
     "section": "4",
-    "figure": "SPY return",
+    "figure": "SPY return (Nov 27 check run)",
     "site": -0.054363209078279406,
     "source": -0.0543632090782794,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B8",
@@ -26,7 +26,7 @@
   },
   {
     "section": "4",
-    "figure": "SPY volatility",
+    "figure": "SPY volatility (Nov 27 check run)",
     "site": 0.20504764181486507,
     "source": 0.205047641814865,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C8",
@@ -35,7 +35,7 @@
   },
   {
     "section": "4",
-    "figure": "SPY beta",
+    "figure": "SPY beta (Nov 27 check run)",
     "site": 1,
     "source": 1,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D8",
@@ -44,7 +44,7 @@
   },
   {
     "section": "4",
-    "figure": "SPY corr with PLTR",
+    "figure": "SPY corr with PLTR (Nov 27 check run)",
     "site": 0.7905511610694652,
     "source": 0.790551161069465,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E8",
@@ -53,7 +53,7 @@
   },
   {
     "section": "4",
-    "figure": "SPY corr with SPY",
+    "figure": "SPY corr with SPY (Nov 27 check run)",
     "site": 1.0000000000000002,
     "source": 1,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F8",
@@ -62,7 +62,7 @@
   },
   {
     "section": "4",
-    "figure": "SPY Sharpe",
+    "figure": "SPY Sharpe (Nov 27 check run)",
     "site": -1.2955786337947308,
     "source": -1.29557863379473,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G8",
@@ -71,7 +71,7 @@
   },
   {
     "section": "4",
-    "figure": "SPY max drawdown",
+    "figure": "SPY max drawdown (Nov 27 check run)",
     "site": -0.1145952328999218,
     "source": -0.114595232899922,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H8",
@@ -80,7 +80,7 @@
   },
   {
     "section": "4",
-    "figure": "SPY trading days",
+    "figure": "SPY trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I8",
@@ -88,7 +88,7 @@
   },
   {
     "section": "4",
-    "figure": "PLTR return",
+    "figure": "PLTR return (Nov 27 check run)",
     "site": -0.01239029426948901,
     "source": -0.012390294269489,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B9",
@@ -97,7 +97,7 @@
   },
   {
     "section": "4",
-    "figure": "PLTR volatility",
+    "figure": "PLTR volatility (Nov 27 check run)",
     "site": 0.5323255366863967,
     "source": 0.532325536686397,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C9",
@@ -106,7 +106,7 @@
   },
   {
     "section": "4",
-    "figure": "PLTR beta",
+    "figure": "PLTR beta (Nov 27 check run)",
     "site": 2.0523550886496893,
     "source": 2.05235508864969,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D9",
@@ -115,7 +115,7 @@
   },
   {
     "section": "4",
-    "figure": "PLTR corr with PLTR",
+    "figure": "PLTR corr with PLTR (Nov 27 check run)",
     "site": 1,
     "source": 1,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E9",
@@ -124,7 +124,7 @@
   },
   {
     "section": "4",
-    "figure": "PLTR corr with SPY",
+    "figure": "PLTR corr with SPY (Nov 27 check run)",
     "site": 0.7905511610694652,
     "source": 0.790551161069465,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F9",
@@ -133,7 +133,7 @@
   },
   {
     "section": "4",
-    "figure": "PLTR Sharpe",
+    "figure": "PLTR Sharpe (Nov 27 check run)",
     "site": 0.07837490854889814,
     "source": 0.0783749085488981,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G9",
@@ -142,7 +142,7 @@
   },
   {
     "section": "4",
-    "figure": "PLTR max drawdown",
+    "figure": "PLTR max drawdown (Nov 27 check run)",
     "site": -0.31360918440564456,
     "source": -0.313609184405645,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H9",
@@ -151,7 +151,7 @@
   },
   {
     "section": "4",
-    "figure": "PLTR trading days",
+    "figure": "PLTR trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I9",
@@ -159,7 +159,7 @@
   },
   {
     "section": "4",
-    "figure": "IGV return",
+    "figure": "IGV return (Nov 27 check run)",
     "site": -0.06732332408912678,
     "source": -0.0673233240891268,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B10",
@@ -168,7 +168,7 @@
   },
   {
     "section": "4",
-    "figure": "IGV volatility",
+    "figure": "IGV volatility (Nov 27 check run)",
     "site": 0.32007381480676106,
     "source": 0.320073814806761,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C10",
@@ -177,7 +177,7 @@
   },
   {
     "section": "4",
-    "figure": "IGV beta",
+    "figure": "IGV beta (Nov 27 check run)",
     "site": 1.1181613605173801,
     "source": 1.11816136051738,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D10",
@@ -186,7 +186,7 @@
   },
   {
     "section": "4",
-    "figure": "IGV corr with PLTR",
+    "figure": "IGV corr with PLTR (Nov 27 check run)",
     "site": 0.8107699116710536,
     "source": 0.810769911671054,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E10",
@@ -195,7 +195,7 @@
   },
   {
     "section": "4",
-    "figure": "IGV corr with SPY",
+    "figure": "IGV corr with SPY (Nov 27 check run)",
     "site": 0.7163233589758398,
     "source": 0.71632335897584,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F10",
@@ -204,7 +204,7 @@
   },
   {
     "section": "4",
-    "figure": "IGV Sharpe",
+    "figure": "IGV Sharpe (Nov 27 check run)",
     "site": -0.9237638790576677,
     "source": -0.923763879057668,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G10",
@@ -213,7 +213,7 @@
   },
   {
     "section": "4",
-    "figure": "IGV max drawdown",
+    "figure": "IGV max drawdown (Nov 27 check run)",
     "site": -0.18647377296529688,
     "source": -0.186473772965297,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H10",
@@ -222,7 +222,7 @@
   },
   {
     "section": "4",
-    "figure": "IGV trading days",
+    "figure": "IGV trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I10",
@@ -230,7 +230,7 @@
   },
   {
     "section": "4",
-    "figure": "ORCL return",
+    "figure": "ORCL return (Nov 27 check run)",
     "site": -0.3252928580425747,
     "source": -0.325292858042575,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B11",
@@ -239,7 +239,7 @@
   },
   {
     "section": "4",
-    "figure": "ORCL volatility",
+    "figure": "ORCL volatility (Nov 27 check run)",
     "site": 0.6948862782326225,
     "source": 0.694886278232623,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C11",
@@ -248,7 +248,7 @@
   },
   {
     "section": "4",
-    "figure": "ORCL beta",
+    "figure": "ORCL beta (Nov 27 check run)",
     "site": 2.378237835151799,
     "source": 2.3782378351518,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D11",
@@ -257,7 +257,7 @@
   },
   {
     "section": "4",
-    "figure": "ORCL corr with PLTR",
+    "figure": "ORCL corr with PLTR (Nov 27 check run)",
     "site": 0.5601022783254462,
     "source": 0.560102278325446,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E11",
@@ -266,7 +266,7 @@
   },
   {
     "section": "4",
-    "figure": "ORCL corr with SPY",
+    "figure": "ORCL corr with SPY (Nov 27 check run)",
     "site": 0.7017724698968919,
     "source": 0.701772469896892,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F11",
@@ -275,7 +275,7 @@
   },
   {
     "section": "4",
-    "figure": "ORCL Sharpe",
+    "figure": "ORCL Sharpe (Nov 27 check run)",
     "site": -2.176111057073227,
     "source": -2.17611105707323,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G11",
@@ -284,7 +284,7 @@
   },
   {
     "section": "4",
-    "figure": "ORCL max drawdown",
+    "figure": "ORCL max drawdown (Nov 27 check run)",
     "site": -0.37736893920748216,
     "source": -0.377368939207482,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H11",
@@ -293,7 +293,7 @@
   },
   {
     "section": "4",
-    "figure": "ORCL trading days",
+    "figure": "ORCL trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I11",
@@ -301,7 +301,7 @@
   },
   {
     "section": "4",
-    "figure": "SOFI return",
+    "figure": "SOFI return (Nov 27 check run)",
     "site": -0.26564215148188797,
     "source": -0.265642151481888,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B12",
@@ -310,7 +310,7 @@
   },
   {
     "section": "4",
-    "figure": "SOFI volatility",
+    "figure": "SOFI volatility (Nov 27 check run)",
     "site": 0.5433233910772893,
     "source": 0.543323391077289,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C12",
@@ -319,7 +319,7 @@
   },
   {
     "section": "4",
-    "figure": "SOFI beta",
+    "figure": "SOFI beta (Nov 27 check run)",
     "site": 1.7288743281861771,
     "source": 1.72887432818618,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D12",
@@ -328,7 +328,7 @@
   },
   {
     "section": "4",
-    "figure": "SOFI corr with PLTR",
+    "figure": "SOFI corr with PLTR (Nov 27 check run)",
     "site": 0.5107670717066226,
     "source": 0.510767071706623,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E12",
@@ -337,7 +337,7 @@
   },
   {
     "section": "4",
-    "figure": "SOFI corr with SPY",
+    "figure": "SOFI corr with SPY (Nov 27 check run)",
     "site": 0.6524688791438503,
     "source": 0.65246887914385,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F12",
@@ -346,7 +346,7 @@
   },
   {
     "section": "4",
-    "figure": "SOFI Sharpe",
+    "figure": "SOFI Sharpe (Nov 27 check run)",
     "site": -2.279211016570846,
     "source": -2.27921101657085,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G12",
@@ -355,7 +355,7 @@
   },
   {
     "section": "4",
-    "figure": "SOFI max drawdown",
+    "figure": "SOFI max drawdown (Nov 27 check run)",
     "site": -0.3150384193194291,
     "source": -0.315038419319429,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H12",
@@ -364,7 +364,7 @@
   },
   {
     "section": "4",
-    "figure": "SOFI trading days",
+    "figure": "SOFI trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I12",
@@ -372,7 +372,7 @@
   },
   {
     "section": "4",
-    "figure": "CEG return",
+    "figure": "CEG return (Nov 27 check run)",
     "site": -0.20357238426545354,
     "source": -0.203572384265454,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B13",
@@ -381,7 +381,7 @@
   },
   {
     "section": "4",
-    "figure": "CEG volatility",
+    "figure": "CEG volatility (Nov 27 check run)",
     "site": 0.5833961744750042,
     "source": 0.583396174475004,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C13",
@@ -390,7 +390,7 @@
   },
   {
     "section": "4",
-    "figure": "CEG beta",
+    "figure": "CEG beta (Nov 27 check run)",
     "site": 1.4918126726731542,
     "source": 1.49181267267315,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D13",
@@ -399,7 +399,7 @@
   },
   {
     "section": "4",
-    "figure": "CEG corr with PLTR",
+    "figure": "CEG corr with PLTR (Nov 27 check run)",
     "site": 0.4632892568875502,
     "source": 0.46328925688755,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E13",
@@ -408,7 +408,7 @@
   },
   {
     "section": "4",
-    "figure": "CEG corr with SPY",
+    "figure": "CEG corr with SPY (Nov 27 check run)",
     "site": 0.5243309502953684,
     "source": 0.524330950295369,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F13",
@@ -417,7 +417,7 @@
   },
   {
     "section": "4",
-    "figure": "CEG Sharpe",
+    "figure": "CEG Sharpe (Nov 27 check run)",
     "site": -1.4848858014692408,
     "source": -1.48488580146924,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G13",
@@ -426,7 +426,7 @@
   },
   {
     "section": "4",
-    "figure": "CEG max drawdown",
+    "figure": "CEG max drawdown (Nov 27 check run)",
     "site": -0.2167776298268974,
     "source": -0.216777629826897,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H13",
@@ -435,7 +435,7 @@
   },
   {
     "section": "4",
-    "figure": "CEG trading days",
+    "figure": "CEG trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I13",
@@ -443,7 +443,7 @@
   },
   {
     "section": "4",
-    "figure": "NVDA return",
+    "figure": "NVDA return (Nov 27 check run)",
     "site": -0.34571974301093944,
     "source": -0.345719743010939,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B14",
@@ -452,7 +452,7 @@
   },
   {
     "section": "4",
-    "figure": "NVDA volatility",
+    "figure": "NVDA volatility (Nov 27 check run)",
     "site": 0.83443207824161,
     "source": 0.83443207824161,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C14",
@@ -461,7 +461,7 @@
   },
   {
     "section": "4",
-    "figure": "NVDA beta",
+    "figure": "NVDA beta (Nov 27 check run)",
     "site": 3.0319525649235723,
     "source": 3.03195256492357,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D14",
@@ -470,7 +470,7 @@
   },
   {
     "section": "4",
-    "figure": "NVDA corr with PLTR",
+    "figure": "NVDA corr with PLTR (Nov 27 check run)",
     "site": 0.6306320135126214,
     "source": 0.630632013512622,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E14",
@@ -479,7 +479,7 @@
   },
   {
     "section": "4",
-    "figure": "NVDA corr with SPY",
+    "figure": "NVDA corr with SPY (Nov 27 check run)",
     "site": 0.7450513226219693,
     "source": 0.745051322621969,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F14",
@@ -488,7 +488,7 @@
   },
   {
     "section": "4",
-    "figure": "NVDA Sharpe",
+    "figure": "NVDA Sharpe (Nov 27 check run)",
     "site": -1.8810327953693922,
     "source": -1.88103279536939,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G14",
@@ -497,7 +497,7 @@
   },
   {
     "section": "4",
-    "figure": "NVDA max drawdown",
+    "figure": "NVDA max drawdown (Nov 27 check run)",
     "site": -0.47529677311486374,
     "source": -0.475296773114864,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H14",
@@ -506,7 +506,7 @@
   },
   {
     "section": "4",
-    "figure": "NVDA trading days",
+    "figure": "NVDA trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I14",
@@ -514,7 +514,7 @@
   },
   {
     "section": "4",
-    "figure": "ELF return",
+    "figure": "ELF return (Nov 27 check run)",
     "site": 0.030181453451262996,
     "source": 0.030181453451263,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B15",
@@ -523,7 +523,7 @@
   },
   {
     "section": "4",
-    "figure": "ELF volatility",
+    "figure": "ELF volatility (Nov 27 check run)",
     "site": 0.4207593046887492,
     "source": 0.420759304688749,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C15",
@@ -532,7 +532,7 @@
   },
   {
     "section": "4",
-    "figure": "ELF beta",
+    "figure": "ELF beta (Nov 27 check run)",
     "site": 1.0831340352031105,
     "source": 1.08313403520311,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D15",
@@ -541,7 +541,7 @@
   },
   {
     "section": "4",
-    "figure": "ELF corr with PLTR",
+    "figure": "ELF corr with PLTR (Nov 27 check run)",
     "site": 0.48295839294242304,
     "source": 0.482958392942423,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E15",
@@ -550,7 +550,7 @@
   },
   {
     "section": "4",
-    "figure": "ELF corr with SPY",
+    "figure": "ELF corr with SPY (Nov 27 check run)",
     "site": 0.5278411605231353,
     "source": 0.527841160523135,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F15",
@@ -559,7 +559,7 @@
   },
   {
     "section": "4",
-    "figure": "ELF Sharpe",
+    "figure": "ELF Sharpe (Nov 27 check run)",
     "site": 0.4094613804488979,
     "source": 0.409461380448898,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G15",
@@ -568,7 +568,7 @@
   },
   {
     "section": "4",
-    "figure": "ELF max drawdown",
+    "figure": "ELF max drawdown (Nov 27 check run)",
     "site": -0.14908361447980312,
     "source": -0.149083614479803,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H15",
@@ -577,7 +577,7 @@
   },
   {
     "section": "4",
-    "figure": "ELF trading days",
+    "figure": "ELF trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I15",
@@ -585,7 +585,7 @@
   },
   {
     "section": "4",
-    "figure": "CROX return",
+    "figure": "CROX return (Nov 27 check run)",
     "site": 0.3785416489406961,
     "source": 0.378541648940696,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B16",
@@ -594,7 +594,7 @@
   },
   {
     "section": "4",
-    "figure": "CROX volatility",
+    "figure": "CROX volatility (Nov 27 check run)",
     "site": 0.6541589906175983,
     "source": 0.654158990617598,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C16",
@@ -603,7 +603,7 @@
   },
   {
     "section": "4",
-    "figure": "CROX beta",
+    "figure": "CROX beta (Nov 27 check run)",
     "site": 0.8153941681586181,
     "source": 0.815394168158618,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D16",
@@ -612,7 +612,7 @@
   },
   {
     "section": "4",
-    "figure": "CROX corr with PLTR",
+    "figure": "CROX corr with PLTR (Nov 27 check run)",
     "site": 0.12928828147886157,
     "source": 0.129288281478862,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E16",
@@ -621,7 +621,7 @@
   },
   {
     "section": "4",
-    "figure": "CROX corr with SPY",
+    "figure": "CROX corr with SPY (Nov 27 check run)",
     "site": 0.2555871794602532,
     "source": 0.255587179460253,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F16",
@@ -630,7 +630,7 @@
   },
   {
     "section": "4",
-    "figure": "CROX Sharpe",
+    "figure": "CROX Sharpe (Nov 27 check run)",
     "site": 2.3624821048053537,
     "source": 2.36248210480535,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G16",
@@ -639,7 +639,7 @@
   },
   {
     "section": "4",
-    "figure": "CROX max drawdown",
+    "figure": "CROX max drawdown (Nov 27 check run)",
     "site": -0.08847312509909622,
     "source": -0.0884731250990962,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H16",
@@ -648,7 +648,7 @@
   },
   {
     "section": "4",
-    "figure": "CROX trading days",
+    "figure": "CROX trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I16",
@@ -656,7 +656,7 @@
   },
   {
     "section": "4",
-    "figure": "JNJ return",
+    "figure": "JNJ return (Nov 27 check run)",
     "site": 0.0010173309595609137,
     "source": 0.00101733095956091,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B17",
@@ -665,7 +665,7 @@
   },
   {
     "section": "4",
-    "figure": "JNJ volatility",
+    "figure": "JNJ volatility (Nov 27 check run)",
     "site": 0.25032394129226254,
     "source": 0.250323941292263,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C17",
@@ -674,7 +674,7 @@
   },
   {
     "section": "4",
-    "figure": "JNJ beta",
+    "figure": "JNJ beta (Nov 27 check run)",
     "site": 0.1870101661029308,
     "source": 0.187010166102931,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D17",
@@ -683,7 +683,7 @@
   },
   {
     "section": "4",
-    "figure": "JNJ corr with PLTR",
+    "figure": "JNJ corr with PLTR (Nov 27 check run)",
     "site": 0.06444002962555596,
     "source": 0.0644400296255559,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E17",
@@ -692,7 +692,7 @@
   },
   {
     "section": "4",
-    "figure": "JNJ corr with SPY",
+    "figure": "JNJ corr with SPY (Nov 27 check run)",
     "site": 0.15318548180751837,
     "source": 0.153185481807518,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F17",
@@ -701,7 +701,7 @@
   },
   {
     "section": "4",
-    "figure": "JNJ Sharpe",
+    "figure": "JNJ Sharpe (Nov 27 check run)",
     "site": -0.032997941429224756,
     "source": -0.0329979414292248,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G17",
@@ -710,7 +710,7 @@
   },
   {
     "section": "4",
-    "figure": "JNJ max drawdown",
+    "figure": "JNJ max drawdown (Nov 27 check run)",
     "site": -0.09671910765541547,
     "source": -0.0967191076554155,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H17",
@@ -719,7 +719,7 @@
   },
   {
     "section": "4",
-    "figure": "JNJ trading days",
+    "figure": "JNJ trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I17",
@@ -727,7 +727,7 @@
   },
   {
     "section": "4",
-    "figure": "WMT return",
+    "figure": "WMT return (Nov 27 check run)",
     "site": 0.2428598095949226,
     "source": 0.242859809594923,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B18",
@@ -736,7 +736,7 @@
   },
   {
     "section": "4",
-    "figure": "WMT volatility",
+    "figure": "WMT volatility (Nov 27 check run)",
     "site": 0.22734535406103512,
     "source": 0.227345354061035,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C18",
@@ -745,7 +745,7 @@
   },
   {
     "section": "4",
-    "figure": "WMT beta",
+    "figure": "WMT beta (Nov 27 check run)",
     "site": 0.046766579881447556,
     "source": 0.0467665798814475,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D18",
@@ -754,7 +754,7 @@
   },
   {
     "section": "4",
-    "figure": "WMT corr with PLTR",
+    "figure": "WMT corr with PLTR (Nov 27 check run)",
     "site": -0.037888692620879544,
     "source": -0.0378886926208795,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E18",
@@ -763,7 +763,7 @@
   },
   {
     "section": "4",
-    "figure": "WMT corr with SPY",
+    "figure": "WMT corr with SPY (Nov 27 check run)",
     "site": 0.042179779569468945,
     "source": 0.0421797795694689,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F18",
@@ -772,7 +772,7 @@
   },
   {
     "section": "4",
-    "figure": "WMT Sharpe",
+    "figure": "WMT Sharpe (Nov 27 check run)",
     "site": 4.082217252151428,
     "source": 4.08221725215143,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G18",
@@ -781,7 +781,7 @@
   },
   {
     "section": "4",
-    "figure": "WMT max drawdown",
+    "figure": "WMT max drawdown (Nov 27 check run)",
     "site": -0.059802768479145896,
     "source": -0.0598027684791459,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H18",
@@ -790,7 +790,7 @@
   },
   {
     "section": "4",
-    "figure": "WMT trading days",
+    "figure": "WMT trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I18",
@@ -798,7 +798,7 @@
   },
   {
     "section": "4",
-    "figure": "GILD return",
+    "figure": "GILD return (Nov 27 check run)",
     "site": 0.17218543046357615,
     "source": 0.172185430463576,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B19",
@@ -807,7 +807,7 @@
   },
   {
     "section": "4",
-    "figure": "GILD volatility",
+    "figure": "GILD volatility (Nov 27 check run)",
     "site": 0.2842165628467244,
     "source": 0.284216562846724,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C19",
@@ -816,7 +816,7 @@
   },
   {
     "section": "4",
-    "figure": "GILD beta",
+    "figure": "GILD beta (Nov 27 check run)",
     "site": 0.3394645821238437,
     "source": 0.339464582123844,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D19",
@@ -825,7 +825,7 @@
   },
   {
     "section": "4",
-    "figure": "GILD corr with PLTR",
+    "figure": "GILD corr with PLTR (Nov 27 check run)",
     "site": 0.13843239421167405,
     "source": 0.138432394211674,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E19",
@@ -834,7 +834,7 @@
   },
   {
     "section": "4",
-    "figure": "GILD corr with SPY",
+    "figure": "GILD corr with SPY (Nov 27 check run)",
     "site": 0.24490624806303388,
     "source": 0.244906248063034,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F19",
@@ -843,7 +843,7 @@
   },
   {
     "section": "4",
-    "figure": "GILD Sharpe",
+    "figure": "GILD Sharpe (Nov 27 check run)",
     "site": 2.4171711885571283,
     "source": 2.41717118855713,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G19",
@@ -852,7 +852,7 @@
   },
   {
     "section": "4",
-    "figure": "GILD max drawdown",
+    "figure": "GILD max drawdown (Nov 27 check run)",
     "site": -0.055282635750311115,
     "source": -0.0552826357503111,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H19",
@@ -861,7 +861,7 @@
   },
   {
     "section": "4",
-    "figure": "GILD trading days",
+    "figure": "GILD trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I19",
@@ -869,7 +869,7 @@
   },
   {
     "section": "4",
-    "figure": "NBIX return",
+    "figure": "NBIX return (Nov 27 check run)",
     "site": 0.06129529683885915,
     "source": 0.0612952968388592,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B20",
@@ -878,7 +878,7 @@
   },
   {
     "section": "4",
-    "figure": "NBIX volatility",
+    "figure": "NBIX volatility (Nov 27 check run)",
     "site": 0.42799641972293007,
     "source": 0.42799641972293,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C20",
@@ -887,7 +887,7 @@
   },
   {
     "section": "4",
-    "figure": "NBIX beta",
+    "figure": "NBIX beta (Nov 27 check run)",
     "site": 0.9157035690477568,
     "source": 0.915703569047757,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D20",
@@ -896,7 +896,7 @@
   },
   {
     "section": "4",
-    "figure": "NBIX corr with PLTR",
+    "figure": "NBIX corr with PLTR (Nov 27 check run)",
     "site": 0.2622264602120158,
     "source": 0.262226460212016,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E20",
@@ -905,7 +905,7 @@
   },
   {
     "section": "4",
-    "figure": "NBIX corr with SPY",
+    "figure": "NBIX corr with SPY (Nov 27 check run)",
     "site": 0.438701934834523,
     "source": 0.438701934834523,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F20",
@@ -914,7 +914,7 @@
   },
   {
     "section": "4",
-    "figure": "NBIX Sharpe",
+    "figure": "NBIX Sharpe (Nov 27 check run)",
     "site": 0.7059640956027436,
     "source": 0.705964095602744,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G20",
@@ -923,7 +923,7 @@
   },
   {
     "section": "4",
-    "figure": "NBIX max drawdown",
+    "figure": "NBIX max drawdown (Nov 27 check run)",
     "site": -0.14050375270321847,
     "source": -0.140503752703218,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H20",
@@ -932,7 +932,7 @@
   },
   {
     "section": "4",
-    "figure": "NBIX trading days",
+    "figure": "NBIX trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I20",
@@ -940,7 +940,7 @@
   },
   {
     "section": "4",
-    "figure": "LLY return",
+    "figure": "LLY return (Nov 27 check run)",
     "site": 0.21143940975847442,
     "source": 0.211439409758474,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B21",
@@ -949,7 +949,7 @@
   },
   {
     "section": "4",
-    "figure": "LLY volatility",
+    "figure": "LLY volatility (Nov 27 check run)",
     "site": 0.3036057097157253,
     "source": 0.303605709715725,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C21",
@@ -958,7 +958,7 @@
   },
   {
     "section": "4",
-    "figure": "LLY beta",
+    "figure": "LLY beta (Nov 27 check run)",
     "site": 0.3699616021781718,
     "source": 0.369961602178172,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D21",
@@ -967,7 +967,7 @@
   },
   {
     "section": "4",
-    "figure": "LLY corr with PLTR",
+    "figure": "LLY corr with PLTR (Nov 27 check run)",
     "site": 0.11139611735575806,
     "source": 0.111396117355758,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E21",
@@ -976,7 +976,7 @@
   },
   {
     "section": "4",
-    "figure": "LLY corr with SPY",
+    "figure": "LLY corr with SPY (Nov 27 check run)",
     "site": 0.24986273861487332,
     "source": 0.249862738614873,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F21",
@@ -985,7 +985,7 @@
   },
   {
     "section": "4",
-    "figure": "LLY Sharpe",
+    "figure": "LLY Sharpe (Nov 27 check run)",
     "site": 2.7532366107912076,
     "source": 2.75323661079121,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G21",
@@ -994,7 +994,7 @@
   },
   {
     "section": "4",
-    "figure": "LLY max drawdown",
+    "figure": "LLY max drawdown (Nov 27 check run)",
     "site": -0.06677519916868724,
     "source": -0.0667751991686872,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H21",
@@ -1003,7 +1003,7 @@
   },
   {
     "section": "4",
-    "figure": "LLY trading days",
+    "figure": "LLY trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I21",
@@ -1011,7 +1011,7 @@
   },
   {
     "section": "4",
-    "figure": "TTWO return",
+    "figure": "TTWO return (Nov 27 check run)",
     "site": 0.07233685779496013,
     "source": 0.0723368577949601,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B22",
@@ -1020,7 +1020,7 @@
   },
   {
     "section": "4",
-    "figure": "TTWO volatility",
+    "figure": "TTWO volatility (Nov 27 check run)",
     "site": 0.4457377380100552,
     "source": 0.445737738010055,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C22",
@@ -1029,7 +1029,7 @@
   },
   {
     "section": "4",
-    "figure": "TTWO beta",
+    "figure": "TTWO beta (Nov 27 check run)",
     "site": 0.19119156427436404,
     "source": 0.191191564274364,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D22",
@@ -1038,7 +1038,7 @@
   },
   {
     "section": "4",
-    "figure": "TTWO corr with PLTR",
+    "figure": "TTWO corr with PLTR (Nov 27 check run)",
     "site": 0.09291067549968286,
     "source": 0.0929106754996829,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E22",
@@ -1047,7 +1047,7 @@
   },
   {
     "section": "4",
-    "figure": "TTWO corr with SPY",
+    "figure": "TTWO corr with SPY (Nov 27 check run)",
     "site": 0.08795167212983251,
     "source": 0.0879516721298325,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F22",
@@ -1056,7 +1056,7 @@
   },
   {
     "section": "4",
-    "figure": "TTWO Sharpe",
+    "figure": "TTWO Sharpe (Nov 27 check run)",
     "site": 0.8002338774372664,
     "source": 0.800233877437266,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G22",
@@ -1065,7 +1065,7 @@
   },
   {
     "section": "4",
-    "figure": "TTWO max drawdown",
+    "figure": "TTWO max drawdown (Nov 27 check run)",
     "site": -0.1468754205733256,
     "source": -0.146875420573326,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H22",
@@ -1074,7 +1074,7 @@
   },
   {
     "section": "4",
-    "figure": "TTWO trading days",
+    "figure": "TTWO trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I22",
@@ -1082,7 +1082,7 @@
   },
   {
     "section": "4",
-    "figure": "CVX return",
+    "figure": "CVX return (Nov 27 check run)",
     "site": 0.01845637583892623,
     "source": 0.0184563758389262,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B23",
@@ -1091,7 +1091,7 @@
   },
   {
     "section": "4",
-    "figure": "CVX volatility",
+    "figure": "CVX volatility (Nov 27 check run)",
     "site": 0.2526996935744024,
     "source": 0.252699693574402,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C23",
@@ -1100,7 +1100,7 @@
   },
   {
     "section": "4",
-    "figure": "CVX beta",
+    "figure": "CVX beta (Nov 27 check run)",
     "site": -0.21601489212842917,
     "source": -0.216014892128429,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D23",
@@ -1109,7 +1109,7 @@
   },
   {
     "section": "4",
-    "figure": "CVX corr with PLTR",
+    "figure": "CVX corr with PLTR (Nov 27 check run)",
     "site": -0.0418911429372739,
     "source": -0.0418911429372739,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E23",
@@ -1118,7 +1118,7 @@
   },
   {
     "section": "4",
-    "figure": "CVX corr with SPY",
+    "figure": "CVX corr with SPY (Nov 27 check run)",
     "site": -0.17528056168689246,
     "source": -0.175280561686892,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F23",
@@ -1127,7 +1127,7 @@
   },
   {
     "section": "4",
-    "figure": "CVX Sharpe",
+    "figure": "CVX Sharpe (Nov 27 check run)",
     "site": 0.26693506920065263,
     "source": 0.266935069200653,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G23",
@@ -1136,7 +1136,7 @@
   },
   {
     "section": "4",
-    "figure": "CVX max drawdown",
+    "figure": "CVX max drawdown (Nov 27 check run)",
     "site": -0.12584918478260876,
     "source": -0.125849184782609,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H23",
@@ -1145,7 +1145,7 @@
   },
   {
     "section": "4",
-    "figure": "CVX trading days",
+    "figure": "CVX trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I23",
@@ -1153,7 +1153,7 @@
   },
   {
     "section": "4",
-    "figure": "AAPL return",
+    "figure": "AAPL return (Nov 27 check run)",
     "site": 0.12054255086414356,
     "source": 0.120542550864144,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B24",
@@ -1162,7 +1162,7 @@
   },
   {
     "section": "4",
-    "figure": "AAPL volatility",
+    "figure": "AAPL volatility (Nov 27 check run)",
     "site": 0.21908263009161116,
     "source": 0.219082630091611,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C24",
@@ -1171,7 +1171,7 @@
   },
   {
     "section": "4",
-    "figure": "AAPL beta",
+    "figure": "AAPL beta (Nov 27 check run)",
     "site": 0.514261174422402,
     "source": 0.514261174422402,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D24",
@@ -1180,7 +1180,7 @@
   },
   {
     "section": "4",
-    "figure": "AAPL corr with PLTR",
+    "figure": "AAPL corr with PLTR (Nov 27 check run)",
     "site": 0.28162265183461455,
     "source": 0.281622651834615,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E24",
@@ -1189,7 +1189,7 @@
   },
   {
     "section": "4",
-    "figure": "AAPL corr with SPY",
+    "figure": "AAPL corr with SPY (Nov 27 check run)",
     "site": 0.481316300832077,
     "source": 0.481316300832077,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F24",
@@ -1198,7 +1198,7 @@
   },
   {
     "section": "4",
-    "figure": "AAPL Sharpe",
+    "figure": "AAPL Sharpe (Nov 27 check run)",
     "site": 2.1669303235089137,
     "source": 2.16693032350891,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G24",
@@ -1207,7 +1207,7 @@
   },
   {
     "section": "4",
-    "figure": "AAPL max drawdown",
+    "figure": "AAPL max drawdown (Nov 27 check run)",
     "site": -0.048751827118741375,
     "source": -0.0487518271187414,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H24",
@@ -1216,7 +1216,7 @@
   },
   {
     "section": "4",
-    "figure": "AAPL trading days",
+    "figure": "AAPL trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I24",
@@ -1224,7 +1224,7 @@
   },
   {
     "section": "4",
-    "figure": "AVGO return",
+    "figure": "AVGO return (Nov 27 check run)",
     "site": -0.12757753562447605,
     "source": -0.127577535624476,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B25",
@@ -1233,7 +1233,7 @@
   },
   {
     "section": "4",
-    "figure": "AVGO volatility",
+    "figure": "AVGO volatility (Nov 27 check run)",
     "site": 0.5760007505320686,
     "source": 0.576000750532069,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C25",
@@ -1242,7 +1242,7 @@
   },
   {
     "section": "4",
-    "figure": "AVGO beta",
+    "figure": "AVGO beta (Nov 27 check run)",
     "site": 2.0002537201036605,
     "source": 2.00025372010366,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D25",
@@ -1251,7 +1251,7 @@
   },
   {
     "section": "4",
-    "figure": "AVGO corr with PLTR",
+    "figure": "AVGO corr with PLTR (Nov 27 check run)",
     "site": 0.5609346121941102,
     "source": 0.56093461219411,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!E25",
@@ -1260,7 +1260,7 @@
   },
   {
     "section": "4",
-    "figure": "AVGO corr with SPY",
+    "figure": "AVGO corr with SPY (Nov 27 check run)",
     "site": 0.7120603713793807,
     "source": 0.712060371379381,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!F25",
@@ -1269,7 +1269,7 @@
   },
   {
     "section": "4",
-    "figure": "AVGO Sharpe",
+    "figure": "AVGO Sharpe (Nov 27 check run)",
     "site": -0.8145888287648502,
     "source": -0.81458882876485,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!G25",
@@ -1278,7 +1278,7 @@
   },
   {
     "section": "4",
-    "figure": "AVGO max drawdown",
+    "figure": "AVGO max drawdown (Nov 27 check run)",
     "site": -0.2257044965605164,
     "source": -0.225704496560516,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!H25",
@@ -1287,15 +1287,33 @@
   },
   {
     "section": "4",
-    "figure": "AVGO trading days",
+    "figure": "AVGO trading days (Nov 27 check run)",
     "site": 58,
     "source": 58,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!I25",
     "status": "match"
   },
   {
+    "section": "8",
+    "figure": "Class EW portfolio volatility (Nov 27 check run)",
+    "site": 0.2412616608893912,
+    "source": 0.241261660889391,
+    "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C26",
+    "tolerance": 1e-9,
+    "status": "match"
+  },
+  {
+    "section": "8",
+    "figure": "Class EW portfolio beta (Nov 27 check run)",
+    "site": 1.0581474224345166,
+    "source": 1.05814742243452,
+    "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D26",
+    "tolerance": 1e-9,
+    "status": "match"
+  },
+  {
     "section": "4",
-    "figure": "Attribution: market",
+    "figure": "Attribution: market (Nov 27 check run)",
     "site": -0.11157260878713372,
     "source": -0.111572608787134,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B30",
@@ -1304,7 +1322,7 @@
   },
   {
     "section": "4",
-    "figure": "Attribution: sector (IGV-SPY)",
+    "figure": "Attribution: sector (Nov 27 check run)",
     "site": -0.012960115010847373,
     "source": -0.0129601150108474,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B31",
@@ -1313,7 +1331,7 @@
   },
   {
     "section": "4",
-    "figure": "Attribution: company-specific",
+    "figure": "Attribution: company (Nov 27 check run)",
     "site": 0.11214242952849209,
     "source": 0.112142429528492,
     "sourceRef": "PLTR_EOS_Stats.xlsx Stats!B32",
@@ -1322,7 +1340,7 @@
   },
   {
     "section": "4",
-    "figure": "Correlation heatmap (256 cells), largest gap",
+    "figure": "Correlation (256 cells), largest gap (Nov 27 check run)",
     "site": 6.661338147750939e-16,
     "source": 0,
     "sourceRef": "PLTR_EOS_Stats.xlsx Correlation!B3:Q18",
@@ -1334,87 +1352,151 @@
     "figure": "PLTR purchase price (Sep 4)",
     "site": 174.33,
     "source": 174.33,
-    "sourceRef": "Part 1 write-up; Prices tab 2026-09-04",
+    "sourceRef": "Part 1 write-up; workbook Prices tab",
+    "status": "match"
+  },
+  {
+    "section": "4",
+    "figure": "PLTR Nov 27 close (Part 1 'current')",
+    "site": 172.17,
+    "source": 172.17,
+    "sourceRef": "Part 1 write-up; workbook Prices tab",
     "status": "match"
   },
   {
     "section": "1/3",
-    "figure": "PLTR current price (Nov 27)",
-    "site": 172.17,
-    "source": 172.17,
-    "sourceRef": "Part 1 write-up; Prices tab 2026-11-27",
-    "status": "match"
-  },
-  {
-    "section": "4",
-    "figure": "PLTR drawdown peak (Oct 9)",
-    "site": 209.05,
-    "source": 209.05,
-    "sourceRef": "Part 1 write-up; 2026-10-09",
-    "status": "match"
-  },
-  {
-    "section": "4",
-    "figure": "PLTR drawdown trough (Nov 20)",
-    "site": 143.49,
-    "source": 143.49,
-    "sourceRef": "Part 1 write-up; 2026-11-20",
+    "figure": "PLTR purchase price, Nasdaq vs workbook",
+    "site": 174.33,
+    "source": 174.33,
+    "sourceRef": "data/raw/nasdaq_PLTR.json vs workbook",
     "status": "match"
   },
   {
     "section": "3",
-    "figure": "JPM purchase-date close (Sep 4)",
-    "site": 358.64,
-    "source": 358.64,
-    "sourceRef": "data/raw/yahoo_JPM.json",
-    "status": "match"
-  },
-  {
-    "section": "3",
-    "figure": "JPM Nov 27 close",
-    "site": 322.96,
-    "source": 322.96,
-    "sourceRef": "data/raw/yahoo_JPM.json",
-    "status": "match"
+    "figure": "PLTR latest close (2026-12-02)",
+    "site": 183.84,
+    "source": 183.84,
+    "sourceRef": "Nasdaq historical API",
+    "status": "manual"
   },
   {
     "section": "4",
-    "figure": "JPM return",
-    "site": -0.09948695070265445,
+    "figure": "PLTR return (to 2026-12-02)",
+    "site": 0.05455171226983291,
     "source": "-",
-    "sourceRef": "computed from Yahoo prices; JPM is not in the Stats workbook",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "JPM volatility",
-    "site": 0.23066423665614275,
+    "figure": "PLTR volatility (to 2026-12-02)",
+    "site": 0.5422327448535764,
     "source": "-",
-    "sourceRef": "computed from Yahoo prices; JPM is not in the Stats workbook",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "JPM beta",
-    "site": 0.7358174065903295,
+    "figure": "PLTR beta (to 2026-12-02)",
+    "site": 2.075542553194258,
     "source": "-",
-    "sourceRef": "computed from Yahoo prices; JPM is not in the Stats workbook",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "JPM Sharpe",
-    "site": -2.0472833846444627,
+    "figure": "PLTR Sharpe (to 2026-12-02)",
+    "site": 0.5909406309578269,
     "source": "-",
-    "sourceRef": "computed from Yahoo prices; JPM is not in the Stats workbook",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "JPM max drawdown",
+    "figure": "PLTR max drawdown (to 2026-12-02)",
+    "site": -0.31360918440564456,
+    "source": "-",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "JPM return (to 2026-12-02)",
+    "site": -0.09351996430961396,
+    "source": "-",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "JPM volatility (to 2026-12-02)",
+    "site": 0.22550951898739025,
+    "source": "-",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "JPM beta (to 2026-12-02)",
+    "site": 0.7323974113893367,
+    "source": "-",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "JPM Sharpe (to 2026-12-02)",
+    "site": -1.8792080532620048,
+    "source": "-",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "JPM max drawdown (to 2026-12-02)",
     "site": -0.13414566138746375,
     "source": "-",
-    "sourceRef": "computed from Yahoo prices; JPM is not in the Stats workbook",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "SPY return (to 2026-12-02)",
+    "site": -0.040678274192082475,
+    "source": "-",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "SPY volatility (to 2026-12-02)",
+    "site": 0.20124714794877874,
+    "source": "-",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "SPY beta (to 2026-12-02)",
+    "site": 1,
+    "source": "-",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "SPY Sharpe (to 2026-12-02)",
+    "site": -0.9697161229010525,
+    "source": "-",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
+    "status": "computed"
+  },
+  {
+    "section": "4",
+    "figure": "SPY max drawdown (to 2026-12-02)",
+    "site": -0.1145952328999218,
+    "source": "-",
+    "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
@@ -1781,26 +1863,8 @@
   },
   {
     "section": "8",
-    "figure": "Class EW portfolio volatility",
-    "site": 0.2412616608893912,
-    "source": 0.241261660889391,
-    "sourceRef": "PLTR_EOS_Stats.xlsx Stats!C26",
-    "tolerance": 1e-9,
-    "status": "match"
-  },
-  {
-    "section": "8",
-    "figure": "Class EW portfolio beta",
-    "site": 1.0581474224345166,
-    "source": 1.05814742243452,
-    "sourceRef": "PLTR_EOS_Stats.xlsx Stats!D26",
-    "tolerance": 1e-9,
-    "status": "match"
-  },
-  {
-    "section": "8",
     "figure": "Portfolio sell: volatility",
-    "site": 0.2262970143311897,
+    "site": 0.22185178543374134,
     "source": "-",
     "sourceRef": "computed; equal weights",
     "status": "computed"
@@ -1808,7 +1872,7 @@
   {
     "section": "8",
     "figure": "Portfolio sell: beta",
-    "site": 0.9758638173058068,
+    "site": 0.9757937806048078,
     "source": "-",
     "sourceRef": "computed; equal weights",
     "status": "computed"
@@ -1816,7 +1880,7 @@
   {
     "section": "8",
     "figure": "Portfolio keep: volatility",
-    "site": 0.23521522075699827,
+    "site": 0.2311724172536233,
     "source": "-",
     "sourceRef": "computed; equal weights",
     "status": "computed"
@@ -1824,7 +1888,7 @@
   {
     "section": "8",
     "figure": "Portfolio keep: beta",
-    "site": 1.0391868332672118,
+    "site": 1.0404848848747754,
     "source": "-",
     "sourceRef": "computed; equal weights",
     "status": "computed"
