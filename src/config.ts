@@ -10,12 +10,14 @@ export const config = {
   /* 1. The verdict. Rubric: you must write the decision and the reasoning yourself. */
   verdict: {
     pltrDecision: "Keep",
-    pltrTarget: "[BRANDON WRITES THIS: 12-month price target, e.g. $___]",
+    pltrTarget: "$200",
     /** Which section-8 scenario is the trade: "keep" (keep PLTR, add JPM) or "sell" (sell PLTR, buy JPM). */
     trade: "keep" as "keep" | "sell",
-    pickTarget: "[BRANDON WRITES THIS: JPM 12-month price target, e.g. $___]",
+    pickTarget: "$355",
+    // Brandon's own words (Dec 3, 2026). Prices quoted here are Dec 3 closes, later than the site's Nov 27 data.
     reasoning: [
-      "[BRANDON WRITES THIS: your decision and reasoning, in your own words. Add as many paragraphs as you like.]",
+      "JPMorgan (JPM): $355 target. JPM trades around $321.75 as of dec 3rd, so $355 is about 10% upside, or about 12% with the dividend. The bank is very profitable: it earned a 21% return on tangible common equity last quarter once you strip out a one-time securities loss, and its forward P/E of 13.08 implies about $25 in next-year EPS. If earnings grow about 6% to $26.50 and the stock keeps its 13.5x multiple, you get roughly $355. I'm below the $374 analyst consensus because costs are outpacing revenue: expenses rose 12% while revenue rose 8%. Bottom line: JPM is a best-in-class bank that's already priced fairly, so expect steady gains, not a big jump.",
+      "Palantir (PLTR): $200 target. PLTR closed at $183.84 as of december 3rd, so $200 is about 9% upside, with a very wide range around it. The business is booming: revenue rose 96% last quarter to $2.3 billion, and management raised full-year guidance to roughly 91% growth. The problem is the price. At a forward P/E of 80.10, investors are paying about 80 times next year's EPS of roughly $2.30. If earnings grow about 45% to $3.35 and the multiple cools to 60x as growth slows, the stock lands near $200. That's the base case. A stumble could send it toward $120, and if growth stays above 70% it could reach $270. Bottom line: the company is great, but the stock already prices in years of great results.",
     ],
   },
 
