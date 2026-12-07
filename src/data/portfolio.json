@@ -1,4 +1,46 @@
 {
+  "candidates": [
+    {
+      "ticker": "JPM",
+      "avgCorrHoldings": 0.3132705147823114,
+      "corrPltr": 0.3533039765999714,
+      "corrSpy": 0.6508354156264854,
+      "vol": 0.23108577145588047,
+      "beta": 1.0463204454992026,
+      "volChange": -0.005982878466667035,
+      "betaChange": -0.01994433895059755
+    },
+    {
+      "ticker": "BAC",
+      "avgCorrHoldings": 0.2810379813151696,
+      "corrPltr": 0.38625173214001024,
+      "corrSpy": 0.6330861940152396,
+      "vol": 0.23192599853932275,
+      "beta": 1.049146916755037,
+      "volChange": -0.005142651383224756,
+      "betaChange": -0.0171178676947632
+    },
+    {
+      "ticker": "WFC",
+      "avgCorrHoldings": 0.24648653779711763,
+      "corrPltr": 0.237744192613327,
+      "corrSpy": 0.44969245577397,
+      "vol": 0.22979046453002921,
+      "beta": 1.0360465889327752,
+      "volChange": -0.007278185392518288,
+      "betaChange": -0.03021819551702487
+    },
+    {
+      "ticker": "C",
+      "avgCorrHoldings": 0.3272784045375138,
+      "corrPltr": 0.49406974946012155,
+      "corrSpy": 0.7205303829394266,
+      "vol": 0.2343787248167155,
+      "beta": 1.0614463072069138,
+      "volChange": -0.0026899251058319917,
+      "betaChange": -0.00481847724288631
+    }
+  ],
   "assumption": "Equal weights across the class holdings in the price sheet (per Brandon, Dec 2, 2026). SPY and IGV are benchmarks, not holdings.",
   "window": {
     "start": "2026-09-04",

@@ -1500,6 +1500,14 @@
     "status": "computed"
   },
   {
+    "section": "6",
+    "figure": "PLTR base revenue = FY2026 guidance low end ($M)",
+    "site": 8530,
+    "source": 8530,
+    "sourceRef": "Palantir 8-K Nov 2, 2026, ex. 99.1 Outlook: $8.530-8.534B",
+    "status": "match"
+  },
+  {
     "section": "6/9",
     "figure": "Reverse DCF value per share",
     "site": 172.13861861661795,
@@ -1630,6 +1638,15 @@
     "source": "-",
     "sourceRef": "JPM_DCF_Standard.xlsx formulas with discount rate + 0.01",
     "status": "computed"
+  },
+  {
+    "section": "6b",
+    "figure": "JPM Standard sensitivity centre = Base",
+    "site": 310.0690466420904,
+    "source": 310.0690466420904,
+    "sourceRef": "grid at base rate and base g",
+    "tolerance": 1e-9,
+    "status": "match"
   },
   {
     "section": "6b",
@@ -1790,6 +1807,15 @@
     "status": "computed"
   },
   {
+    "section": "6b",
+    "figure": "JPM Bank sensitivity centre = Base",
+    "site": 304.27800585164687,
+    "source": 304.27800585164687,
+    "sourceRef": "grid at base rate and base g",
+    "tolerance": 1e-9,
+    "status": "match"
+  },
+  {
     "section": "7",
     "figure": "JPM FY2023 interest coverage (LTD)",
     "site": 4.898753401252927,
@@ -1862,6 +1888,32 @@
     "status": "manual"
   },
   {
+    "section": "5",
+    "figure": "JPM FY2025 NII + noninterest income = revenue",
+    "site": 182447,
+    "source": 182447,
+    "sourceRef": "SEC XBRL InterestIncomeExpenseNet + NoninterestIncome vs RevenuesNetOfInterestExpense",
+    "tolerance": 1,
+    "status": "match"
+  },
+  {
+    "section": "5",
+    "figure": "JPM FY2025 revenue - expense - provision = pretax",
+    "site": 72595,
+    "source": 72595,
+    "sourceRef": "SEC XBRL",
+    "tolerance": 1,
+    "status": "match"
+  },
+  {
+    "section": "5",
+    "figure": "JPM ROE FY2025",
+    "site": 0.16133575416150545,
+    "source": "-",
+    "sourceRef": "NetIncomeLoss / avg StockholdersEquity",
+    "status": "computed"
+  },
+  {
     "section": "8",
     "figure": "Portfolio sell: volatility",
     "site": 0.22196219375417706,
@@ -1889,6 +1941,38 @@
     "section": "8",
     "figure": "Portfolio keep: beta",
     "site": 1.0463204454992026,
+    "source": "-",
+    "sourceRef": "computed; equal weights",
+    "status": "computed"
+  },
+  {
+    "section": "8",
+    "figure": "Candidate JPM: portfolio vol after adding",
+    "site": 0.23108577145588047,
+    "source": "-",
+    "sourceRef": "computed; equal weights",
+    "status": "computed"
+  },
+  {
+    "section": "8",
+    "figure": "Candidate BAC: portfolio vol after adding",
+    "site": 0.23192599853932275,
+    "source": "-",
+    "sourceRef": "computed; equal weights",
+    "status": "computed"
+  },
+  {
+    "section": "8",
+    "figure": "Candidate WFC: portfolio vol after adding",
+    "site": 0.22979046453002921,
+    "source": "-",
+    "sourceRef": "computed; equal weights",
+    "status": "computed"
+  },
+  {
+    "section": "8",
+    "figure": "Candidate C: portfolio vol after adding",
+    "site": 0.2343787248167155,
     "source": "-",
     "sourceRef": "computed; equal weights",
     "status": "computed"

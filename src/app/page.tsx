@@ -26,6 +26,10 @@ const RISK_SRC = `${dateLabel(risk.window.start)} – ${ASOF}, ${risk.window.nRe
 const dcfInputs = dcf.inputs as ReverseDcfInputs;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const jd = jpmdcfRaw as any;
+const D = config.analysis;
+const F = jpm.fundamentals;
+const Target = ({ v }: { v: string }) => (v.startsWith("[BRANDON") ? <Placeholder>{v}</Placeholder> : <span className="display text-[2.5rem]">{v}</span>);
+const share = (a: number, b: number) => pct(a / b, 0, false);
 
 const NAV = [
   ["verdict", "Verdict"], ["video", "Video"], ["price", "Price"], ["risk", "Risk"], ["business", "Business"],
@@ -76,13 +80,13 @@ export default function Page() {
             </div>
             <div className="border-t border-line pt-3">
               <div className="eyebrow">PLTR 12-month target</div>
-              <div className="mt-2"><Placeholder>{config.verdict.pltrTarget}</Placeholder></div>
+              <div className="mt-2"><Target v={config.verdict.pltrTarget} /></div>
               <div className="src mt-2">Now {usd(last("PLTR"))} ({ASOF})</div>
             </div>
             <div className="border-t border-line pt-3">
               <div className="eyebrow">New pick: {PICK} 12-month target</div>
-              <div className="mt-2"><Placeholder>{config.verdict.pickTarget}</Placeholder></div>
-              <div className="src mt-2">Now {usd(last(PICK))} ({ASOF}, Yahoo Finance)</div>
+              <div className="mt-2"><Target v={config.verdict.pickTarget} /></div>
+              <div className="src mt-2">Now {usd(last(PICK))} ({ASOF}, Nasdaq close)</div>
             </div>
           </div>
           <div className="brief mt-10 max-w-[68ch]">
@@ -90,6 +94,11 @@ export default function Page() {
               <p key={k}>{p.startsWith("[BRANDON") ? <Placeholder>{p}</Placeholder> : p}</p>
             ))}
           </div>
+          <>
+              <Sub>PLTR: the economy, competition, and my trigger</Sub>
+              <div className="mt-6 max-w-[68ch]"><div className="brief"><p><span className="text-accent">The economy. </span>{D.pltrEconomy}</p><p><span className="text-accent">Competition. </span>{D.pltrCompetition}</p></div></div>
+              <div className="mt-6 max-w-[68ch]"><div className="brief"><p><span className="text-accent">Trigger. </span>{D.pltrTrigger}</p></div></div>
+            </>
         </Section>
 
         {/* ---------------------------------------------------------------- 2 */}
@@ -186,6 +195,13 @@ export default function Page() {
 
         {/* ---------------------------------------------------------------- 5 */}
         <Section n={5} id="business" title="How the companies make money">
+          <>
+              <Sub>The sector: big US banks</Sub>
+              <div className="mt-6 max-w-[68ch]">
+                <ol className="brief">{D.sectorForces.map((t, k) => <li key={k}>{t}</li>)}</ol>
+                <div className="brief mt-4"><p>{D.sectorRates}</p></div>
+              </div>
+            </>
           <Sub>{PICK}: three years from the 10-Ks</Sub>
           <div className="grid gap-8 md:grid-cols-3">
             <div>
@@ -205,6 +221,41 @@ export default function Page() {
             Free cash flow (operating cash flow minus capex) doesn&apos;t tell you much for a bank. {PICK}&apos;s operating cash flow swings with its trading assets and loans: it went from {usdM(annual[0].operatingCashFlow as number, 0)} in FY{annual[0].year} to {usdM(annual[2].operatingCashFlow as number, 0)} in FY{annual[2].year}. It was negative in FY2024 and FY2025 even though net income was {usdM(annual[1].netIncome as number)} and {usdM(annual[2].netIncome as number)}. Net income and margin are the better guide to its earnings power. 2026 so far (9 months to Sep 30): revenue {usdM(jpm.ytd2026.revenue)}, net income {usdM(jpm.ytd2026.netIncome)}, a net margin of {pct(jpm.ytd2026.netIncome / jpm.ytd2026.revenue, 1, false)}.
           </p>
           <Src>{jpm.source}. Retrieved {dateLabel(jpm.retrieved)}. XBRL tags: {Object.values(jpm.tags).slice(0, 4).join(", ")}.</Src>
+
+          <Sub>{PICK}: where revenue comes from, costs, returns and funding</Sub>
+          <table className="tbl max-w-[860px]">
+            <thead><tr><th></th><th>FY2025</th><th>9 mo. 2025</th><th>9 mo. 2026</th><th>Change</th></tr></thead>
+            <tbody>
+              {([
+                ["Net interest income (lending)", "nii"],
+                ["Noninterest income (fees, trading)", "fees"],
+                ["Revenue, net of interest expense", "revenue"],
+                ["Noninterest expense (costs)", "expense"],
+                ["  of which compensation", "comp"],
+                ["Provision for credit losses", "provision"],
+                ["Net income", "netIncome"],
+              ] as const).map(([l, k]) => (
+                <tr key={k}>
+                  <td className={l.startsWith("  ") ? "pl-6 text-muted" : ""}>{l.trim()}</td>
+                  <td>{usdM(F.fy2025[k])}</td><td>{usdM(F.ytd2025[k])}</td><td>{usdM(F.ytd2026[k])}</td>
+                  <td>{pct(F.ytd2026[k] / F.ytd2025[k] - 1, 0)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <table className="tbl mt-6 max-w-[860px]">
+            <tbody>
+              <tr><td>Revenue mix, FY2025</td><td>{share(F.fy2025.nii, F.fy2025.revenue)} lending · {share(F.fy2025.fees, F.fy2025.revenue)} fees</td></tr>
+              <tr><td>If revenue rises 10% (FY2025 base)</td><td>pretax profit {pct(F.leverage.costsFlat, 0)} with costs flat · {pct(F.leverage.costsUp5, 0)} if costs rise 5%</td></tr>
+              <tr><td>Return on equity vs. cost of equity</td><td>{pct(F.roe2025, 1, false)} FY2025 · {pct(F.roe2026Annualized, 1, false)} 2026 annualized vs. {pct(jd.models.Standard.inputs.discountRate, 1, false)}</td></tr>
+              <tr><td>Funding, Sep 30, 2026</td><td>deposits {usdM(F.balance["2026-09-30"].deposits, 0)} ({share(F.balance["2026-09-30"].deposits, F.balance["2026-09-30"].assets)} of assets) · long-term debt {usdM(F.balance["2026-09-30"].longDebt, 0)} · equity {usdM(F.balance["2026-09-30"].equity, 0)}</td></tr>
+              <tr><td>Paid to shareholders, FY2025</td><td>buybacks {usdM(F.fy2025.buybacks)} + dividends {usdM(F.fy2025.dividends)} = {share(F.fy2025.buybacks + F.fy2025.dividends, F.fy2025.netIncome)} of net income</td></tr>
+            </tbody>
+          </table>
+          <Src>{jpm.source}. Tags: {Object.values(F.tags).join(", ")}; StockholdersEquity, Deposits, LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities, Assets. ROE = net income ÷ average equity; 2026 = nine months × 4/3. Cost of equity = the DCF discount rate (section 6).</Src>
+          <div className="mt-6 max-w-[68ch]">
+              <div className="brief"><p><span className="text-accent">Costs. </span>{D.costs}</p><p><span className="text-accent">Returns. </span>{D.returns}</p><p><span className="text-accent">Funding. </span>{D.funding}</p></div>
+            </div>
 
           <Sub>PLTR: Q3 2026 breakdown</Sub>
           <div className="max-w-[760px]">
@@ -250,8 +301,36 @@ export default function Page() {
           <Sub>(b) {PICK}: Bear / Base / Bull DCF</Sub>
           <JpmDcfExplorer models={jd.models} />
           <Src>
-            {jd.models.Standard.file} and {jd.models.Bank.file} (Inputs, DCF and Comps tabs). Inputs: SEC 10-K / 10-Q XBRL (FY2023–FY2025, 9 months to Sep 30, 2026); price: Yahoo Finance Nov 27, 2026 close; discount rate {pct(jd.models.Standard.inputs.discountRate, 2, false)} = 10Y Treasury 4.91% (FRED DGS10, Nov 24) + Yahoo beta × 5% ERP. Scenario reasons are drafts.
+            {jd.models.Standard.file} and {jd.models.Bank.file} (Inputs, DCF and Comps tabs). Inputs: SEC 10-K / 10-Q XBRL (FY2023–FY2025, 9 months to Sep 30, 2026); price: Yahoo Finance Nov 27, 2026 close; discount rate {pct(jd.models.Standard.inputs.discountRate, 2, false)} = 10Y Treasury 4.91% (FRED DGS10, Nov 24) + Yahoo beta × 5% ERP.
           </Src>
+
+          <Sub>{PICK} sensitivity: Base case value per share</Sub>
+          <div className="grid gap-8 md:grid-cols-2">
+            {(["Standard", "Bank"] as const).map((m) => {
+              const sv = jd.models[m].sensitivity as { rates: number[]; terminalGrowth: number[]; perShare: number[][] };
+              const price = jd.models[m].inputs.price as number;
+              return (
+                <div key={m}>
+                  <div className="eyebrow mb-2">{m} version</div>
+                  <table className="tbl">
+                    <thead><tr><th className="text-muted">Discount ↓ / g →</th>{sv.terminalGrowth.map((g) => <th key={g}>{pct(g, 1, false)}</th>)}</tr></thead>
+                    <tbody>
+                      {sv.rates.map((r, i) => (
+                        <tr key={r}>
+                          <td>{pct(r, 2, false)}</td>
+                          {sv.perShare[i].map((v, j) => (
+                            <td key={j} className={i === 2 && j === 2 ? "text-accent" : v >= price ? "up" : "down"}>{usd(v)}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            })}
+          </div>
+          <Src>Base-case growth, margin and reinvestment held fixed; only the discount rate (rows) and long-term growth after year 10 (columns) change. Orange = Base case. Green = above the {usd(jd.models.Standard.inputs.price)} Nov 27 price used in the model, red = below. Same formulas as the workbooks (src/lib/jpmDcf.ts, checked to the cent in section 9).</Src>
+          <div className="mt-6 max-w-[68ch]"><div className="brief"><p>{D.targetVsDcf}</p></div></div>
 
           <Sub>{PICK} vs. competitors</Sub>
           <table className="tbl max-w-[860px]">
@@ -345,6 +424,31 @@ export default function Page() {
             ))}
           </div>
           <Src>Class portfolio mix before the trade.</Src>
+
+          <Sub>Why {PICK}: three other banks I tested</Sub>
+          <table className="tbl max-w-[860px]">
+            <thead><tr><th>Added at 1/17</th><th>Avg. correlation with our 16 holdings</th><th>Correlation with PLTR</th><th>Portfolio volatility</th><th>Portfolio beta</th></tr></thead>
+            <tbody>
+              {portfolio.candidates.map((c) => (
+                <tr key={c.ticker} className={c.ticker === PICK ? "bg-ink-2" : ""}>
+                  <td className={c.ticker === PICK ? "text-accent" : ""}>{c.ticker}</td>
+                  <td>{num(c.avgCorrHoldings)}</td><td>{num(c.corrPltr)}</td>
+                  <td className={tone(-c.volChange)}>{pct(c.vol, 1, false)} <span className="text-muted">({pct(c.volChange, 1)})</span></td>
+                  <td className={tone(-c.betaChange)}>{num(c.beta)} <span className="text-muted">({c.betaChange > 0 ? "+" : ""}{num(c.betaChange)})</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <Src>{RISK_SRC} Each row keeps PLTR and adds that bank at an equal 1/17 weight; change is vs. the class portfolio today ({pct(scen.before.vol, 1, false)}, beta {num(scen.before.beta)}). Lower correlation = better diversifier.</Src>
+          <>
+              <div className="mt-6 max-w-[68ch]"><div className="brief"><p>{D.candidates}</p></div></div>
+              <Sub>The pitch: risks, the bear case, and how much to buy</Sub>
+              <div className="mt-6 max-w-[68ch]">
+                <div className="eyebrow mb-2">Three biggest risks, most serious first</div>
+                <ol className="brief">{D.risks.map((t, k) => <li key={k}>{t}</li>)}</ol>
+                <div className="brief mt-4"><p>{D.bearCase}</p><p>{D.allocation}</p><p className="text-accent">{D.closing}</p></div>
+              </div>
+            </>
         </Section>
 
         {/* ---------------------------------------------------------------- 9 */}
@@ -354,7 +458,7 @@ export default function Page() {
             <Stat label={`Mine: daily, ${risk.window.nReturns} returns vs SPY`} value={num(S.PLTR.beta)} note={RISK_SRC} />
             <Stat label="Yahoo: 5Y monthly" value={num(risk.yahooBeta.PLTR)} note={`${risk.yahooBeta.source}, ${risk.yahooBeta.date}`} />
           </div>
-          <div className="brief mt-6 max-w-[68ch]">{config.betaExplanation.map((p, k) => <p key={k}>{p}</p>)}</div>
+          <div className="brief mt-6 max-w-[68ch]">{config.betaExplanation.map((p, k) => <p key={k}>{p.replace("{N}", String(risk.window.nReturns)).replace("{END}", ASOF)}</p>)}</div>
           <Src>{RISK_SRC} Yahoo: {risk.yahooBeta.source}, {dateLabel(risk.yahooBeta.date)}.</Src>
 
           <Sub>(b) Does the site&apos;s DCF equal the spreadsheet?</Sub>

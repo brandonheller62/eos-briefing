@@ -46,6 +46,7 @@ function check(c: Omit<Check, "status"> & { status?: Check["status"] }) {
 const PURCHASE = "2026-09-04";
 const WORKBOOK_END = "2026-11-27";
 const PICK = "JPM";
+const CANDIDATES = ["JPM", "BAC", "WFC", "C"]; // banks tested for Part 2 step 2
 const STATS_FILE = "PLTR_EOS_Stats.xlsx";
 let END = WORKBOOK_END; // replaced by the latest Nasdaq close
 
@@ -201,6 +202,11 @@ async function buildPricesAndRisk() {
   const D = analyze(nq, tickers, END, rf);
   series = D.series;
   rets = D.rets;
+  // Part 2 step 2: other banks considered before picking JPM (same dates as the displayed run).
+  for (const t of CANDIDATES.filter((c) => c !== PICK)) {
+    const book = nasdaq(t);
+    rets[t] = dailyReturns(D.dates.map((d) => { const v = book[d]; if (v == null) throw new Error(`No price for ${t} on ${d}`); return v; }));
+  }
   check({ section: "1/3", figure: "PLTR purchase price, Nasdaq vs workbook", site: D.series.PLTR[0], source: V.series.PLTR[0], sourceRef: "data/raw/nasdaq_PLTR.json vs workbook" });
   check({ section: "3", figure: `PLTR latest close (${END})`, site: D.series.PLTR.at(-1)!, source: D.series.PLTR.at(-1)!, sourceRef: "Nasdaq historical API", status: "manual" });
   for (const t of ["PLTR", PICK, "SPY"]) {
@@ -263,6 +269,11 @@ async function buildDcf() {
     pvTerminal: cellNum(ws, "C29"), ev: cellNum(ws, "C30"), equity: cellNum(ws, "C32"),
     perShare: cellNum(ws, "C33"), tvShare: cellNum(ws, "C35"), gap: cellNum(ws, "C36"), year10Revenue: cellNum(ws, "C37"),
   };
+  // C5's note in the workbook still says "CONFIRM". Confirmed Dec 7, 2026 against the 8-K exhibit 99.1.
+  if (notes.baseRevenue.note.includes("CONFIRM")) {
+    notes.baseRevenue.note = "FY2026 revenue guidance of $8.530–8.534B (low end used), Outlook section, Palantir Q3 2026 press release (SEC 8-K exhibit 99.1, Nov 2, 2026)";
+    check({ section: "6", figure: "PLTR base revenue = FY2026 guidance low end ($M)", site: inputs.baseRevenue, source: 8530, sourceRef: "Palantir 8-K Nov 2, 2026, ex. 99.1 Outlook: $8.530-8.534B" });
+  }
   const site = reverseDcf(inputs);
   const plus1 = reverseDcf({ ...inputs, discountRate: site.discountRate + 0.01 });
   const implied = solveImpliedGrowth(inputs);
@@ -339,7 +350,48 @@ function buildJpm() {
     check({ section: "5", figure: `JPM FY${r.year} revenue, net of interest exp ($M)`, site: r.revenue as number, source: r.revenue as number, sourceRef: `SEC 10-K XBRL ${tags.revenue}, accn ${r.accn}`, status: "manual" });
     check({ section: "5", figure: `JPM FY${r.year} net income ($M)`, site: r.netIncome as number, source: r.netIncome as number, sourceRef: `SEC 10-K XBRL ${tags.netIncome}`, status: "manual" });
   }
+  // Part 2 step 3: where revenue comes from, costs, returns, funding.
+  const flow = (tag: string, start: string, end: string, form: string) => {
+    const xs = (facts[tag].units.USD as Fact[]).filter((x) => x.form === form && x.start === start && x.end === end);
+    if (!xs.length) throw new Error(`SEC ${tag} ${start}..${end} missing`);
+    return xs.sort((a, b) => (a.filed < b.filed ? 1 : -1))[0].val / 1e6;
+  };
+  const inst = (tag: string, end: string) => {
+    const xs = (facts[tag].units.USD as Fact[]).filter((x) => !x.start && x.end === end && (x.form === "10-Q" || x.form === "10-K"));
+    if (!xs.length) throw new Error(`SEC ${tag} @${end} missing`);
+    return xs.sort((a, b) => (a.filed < b.filed ? 1 : -1))[0].val / 1e6;
+  };
+  const FT = {
+    nii: "InterestIncomeExpenseNet", fees: "NoninterestIncome", expense: "NoninterestExpense",
+    comp: "LaborAndRelatedExpense", provision: "ProvisionForLoanLeaseAndOtherLosses",
+    buybacks: "PaymentsForRepurchaseOfCommonStock", dividends: "PaymentsOfDividends",
+  };
+  const period = (start: string, end: string, form: string) => Object.fromEntries(Object.entries(FT).map(([k, t]) => [k, flow(t, start, end, form)])) as Record<keyof typeof FT, number>;
+  const fy25 = { ...period("2025-01-01", "2025-12-31", "10-K"), revenue: rows[2].revenue as number, pretax: rows[2].pretax as number, netIncome: rows[2].netIncome as number };
+  const ytd25 = { ...period("2025-01-01", "2025-09-30", "10-Q"), revenue: flow(tags.revenue, "2025-01-01", "2025-09-30", "10-Q"), netIncome: flow(tags.netIncome, "2025-01-01", "2025-09-30", "10-Q") };
+  const ytd26 = { ...period("2026-01-01", "2026-09-30", "10-Q"), revenue: q.revenue, netIncome: q.netIncome };
+  const bs = (end: string) => ({
+    assets: inst("Assets", end), deposits: inst("Deposits", end), shortDebt: inst("ShortTermBorrowings", end),
+    longDebt: inst("LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities", end), equity: inst("StockholdersEquity", end),
+  });
+  const bs25 = bs("2025-12-31"), bs26 = bs("2026-09-30"), bs24 = bs("2024-12-31");
+  // Operating leverage on FY2025: revenue +10% with costs fixed, and with costs +5%.
+  const lev = (costGrowth: number) => {
+    const p = fy25.revenue * 1.1 - fy25.expense * (1 + costGrowth) - fy25.provision;
+    return p / fy25.pretax - 1;
+  };
+  const fundamentals = {
+    tags: FT, fy2025: fy25, ytd2025: ytd25, ytd2026: ytd26, balance: { "2024-12-31": bs24, "2025-12-31": bs25, "2026-09-30": bs26 },
+    leverage: { costsFlat: lev(0), costsUp5: lev(0.05) },
+    roe2025: fy25.netIncome / ((bs24.equity + bs25.equity) / 2),
+    roe2026Annualized: (ytd26.netIncome / 0.75) / ((bs25.equity + bs26.equity) / 2),
+    payout2025: (fy25.buybacks + fy25.dividends) / fy25.netIncome,
+  };
+  check({ section: "5", figure: "JPM FY2025 NII + noninterest income = revenue", site: fy25.nii + fy25.fees, source: fy25.revenue, sourceRef: "SEC XBRL InterestIncomeExpenseNet + NoninterestIncome vs RevenuesNetOfInterestExpense", tolerance: 1 });
+  check({ section: "5", figure: "JPM FY2025 revenue - expense - provision = pretax", site: fy25.revenue - fy25.expense - fy25.provision, source: fy25.pretax, sourceRef: "SEC XBRL", tolerance: 1 });
+  check({ section: "5", figure: "JPM ROE FY2025", site: fundamentals.roe2025, source: "-", sourceRef: "NetIncomeLoss / avg StockholdersEquity", status: "computed" });
   write("jpm.json", {
+    fundamentals,
     source: "SEC EDGAR XBRL company facts (JPMorgan Chase & Co., CIK 0000019617): 10-K FY2023-FY2025 and 10-Q for 9 months to Sep 30, 2026",
     retrieved: "2026-12-02",
     tags,
@@ -376,7 +428,23 @@ function buildPortfolio() {
     check({ section: "8", figure: `Portfolio ${k}: volatility`, site: v.vol, source: "-", sourceRef: "computed; equal weights", status: "computed" });
     check({ section: "8", figure: `Portfolio ${k}: beta`, site: v.beta, source: "-", sourceRef: "computed; equal weights", status: "computed" });
   }
+  const before = port(w0);
+  const candidates = CANDIDATES.map((t) => {
+    const wAdd: Record<string, number> = Object.fromEntries([...holdings, t].map((x) => [x, 1 / keepN]));
+    const p = port(wAdd);
+    const others = holdings.map((h) => correlation(rets[t], rets[h]));
+    return {
+      ticker: t,
+      avgCorrHoldings: others.reduce((a, b) => a + b, 0) / others.length,
+      corrPltr: correlation(rets[t], rets.PLTR),
+      corrSpy: correlation(rets[t], rets.SPY),
+      vol: p.vol, beta: p.beta,
+      volChange: p.vol - before.vol, betaChange: p.beta - before.beta,
+    };
+  });
+  for (const c of candidates) check({ section: "8", figure: `Candidate ${c.ticker}: portfolio vol after adding`, site: c.vol, source: "-", sourceRef: "computed; equal weights", status: "computed" });
   write("portfolio.json", {
+    candidates,
     assumption: holdingsFile.weights ? "Class weights from data/manual/portfolio_weights.json" : holdingsFile.ASSUMPTION,
     window: { start: PURCHASE, end: END },
     scenarios: {
@@ -435,10 +503,14 @@ async function buildJpmDcf() {
     const base = scenarios.Base.inputs as JpmScenario;
     const up = jpmDcf(model, { ...inputs, discountRate: inputs.discountRate + 0.01 }, base);
     check({ section: "7", figure: `JPM ${model} Base at discount rate +1pt`, site: up.perShare, source: "-", sourceRef: `${file} formulas with discount rate + 0.01`, status: "computed" });
+    const rates = [-0.02, -0.01, 0, 0.01, 0.02].map((d) => inputs.discountRate + d);
+    const gs = [0.02, 0.025, 0.03, 0.035, 0.04];
+    const sensitivity = { rates, terminalGrowth: gs, perShare: rates.map((r) => gs.map((g) => jpmDcf(model, { ...inputs, discountRate: r }, { ...base, terminalGrowth: g }).perShare)) };
+    check({ section: "6b", figure: `JPM ${model} sensitivity centre = Base`, site: jpmDcf(model, inputs, { ...base, terminalGrowth: base.terminalGrowth }).perShare, source: scenarios.Base.perShare as number, sourceRef: "grid at base rate and base g", tolerance: 1e-9 });
     models[model] = {
-      file, excelSaved, inputs, scenarios,
+      file, excelSaved, inputs, scenarios, sensitivity,
       labels: { growth: label(6), margin: label(7), reinvestment: label(8), terminalGrowth: label(9) },
-      reasons: { growth: String(val(dcfWs.getCell("E6").value)), margin: String(val(dcfWs.getCell("E7").value)), reinvestment: String(val(dcfWs.getCell("E8").value)), terminalGrowth: String(val(dcfWs.getCell("E9").value)) },
+      reasons: Object.fromEntries((["growth", "margin", "reinvestment", "terminalGrowth"] as const).map((k, j) => [k, String(val(dcfWs.getCell(`E${6 + j}`).value))])),
       about: String(val(dcfWs.getCell("A2").value)),
       ratesUp1: { discountRate: inputs.discountRate + 0.01, perShare: up.perShare, change: up.perShare / (scenarios.Base.perShare as number) - 1 },
     };

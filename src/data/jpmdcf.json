@@ -54,6 +54,59 @@
           "referenceBy": "Excel result JPM_DCF_Standard.xlsx DCF!D63"
         }
       },
+      "sensitivity": {
+        "rates": [
+          0.08009999999999999,
+          0.0901,
+          0.1001,
+          0.11009999999999999,
+          0.1201
+        ],
+        "terminalGrowth": [
+          0.02,
+          0.025,
+          0.03,
+          0.035,
+          0.04
+        ],
+        "perShare": [
+          [
+            392.1009276030499,
+            421.4864514336022,
+            456.7272929225972,
+            499.7708653018331,
+            553.5358601687332
+          ],
+          [
+            327.42481542110056,
+            347.61898938711454,
+            371.16541206856914,
+            398.97664972218365,
+            432.32956647123495
+          ],
+          [
+            278.9684359769486,
+            293.4863755059504,
+            310.0690466420904,
+            329.1921749565979,
+            351.4897973276411
+          ],
+          [
+            241.32720256657342,
+            252.12801058131524,
+            264.2720657223423,
+            278.0276443027965,
+            293.7395636417598
+          ],
+          [
+            211.2564754340999,
+            219.5112312203504,
+            228.67785507815788,
+            238.91706313679393,
+            250.42970037646523
+          ]
+        ]
+      },
       "labels": {
         "growth": "Revenue growth, years 1-5",
         "margin": "Pretax margin (stands in for operating margin)",
@@ -61,10 +114,10 @@
         "terminalGrowth": "Terminal growth (after year 10)"
       },
       "reasons": {
-        "growth": "DRAFT. Bear 1%: rate cuts shrink net interest income and loan growth stalls. Base 5%: close to JPM's long-run pace (FY2023-25 averaged about 7%, but 2023 was boosted by buying First Republic). Bull 8%: 2026 revenue is running about 15% above 2025, and part of that continues.",
-        "margin": "DRAFT. FY2023-25 pretax margin averaged about 40%. Bear 36%: higher credit losses in a slowdown. Bull 43%: the 2026 level (about 43% so far) holds.",
-        "reinvestment": "DRAFT. Spending on technology and branches that the business needs to grow. Bear spends more to defend share; Bull spends less.",
-        "terminalGrowth": "DRAFT. Long-run growth after year 10, about nominal GDP. Bear is a bit lower because big banks are mature."
+        "growth": "Bear 1%: rate cuts shrink net interest income and loan growth stalls. Base 5%: close to JPM's long-run pace (FY2023-25 averaged about 7%, but 2023 was boosted by buying First Republic). Bull 8%: 2026 revenue is running about 15% above 2025, and part of that continues.",
+        "margin": "FY2023-25 pretax margin averaged about 40%. Bear 36%: higher credit losses in a slowdown. Bull 43%: the 2026 level (about 43% so far) holds.",
+        "reinvestment": "Spending on technology and branches that the business needs to grow. Bear spends more to defend share; Bull spends less.",
+        "terminalGrowth": "Long-run growth after year 10, about nominal GDP. Bear is a bit lower because big banks are mature."
       },
       "about": "Same layout as the class template (and the PLTR reverse DCF): FCF = revenue x (margin x (1 - tax) - reinvestment), discounted at the cost of equity, then add cash and subtract debt.",
       "ratesUp1": {
@@ -127,6 +180,59 @@
           "referenceBy": "Excel result JPM_DCF_Bank.xlsx DCF!D61"
         }
       },
+      "sensitivity": {
+        "rates": [
+          0.08009999999999999,
+          0.0901,
+          0.1001,
+          0.11009999999999999,
+          0.1201
+        ],
+        "terminalGrowth": [
+          0.02,
+          0.025,
+          0.03,
+          0.035,
+          0.04
+        ],
+        "perShare": [
+          [
+            394.31896660270684,
+            411.99158904481925,
+            433.1856330839386,
+            459.07228419842653,
+            491.4068602421894
+          ],
+          [
+            333.9489266706203,
+            345.0076672334565,
+            357.90216740243136,
+            373.1321670280814,
+            391.3969028851835
+          ],
+          [
+            288.88902588921087,
+            296.072688065918,
+            304.27800585164687,
+            313.740374344009,
+            324.7735231002337
+          ],
+          [
+            254.02512964700944,
+            258.8094192336836,
+            264.18870904902957,
+            270.28183386629513,
+            277.24153280525053
+          ],
+          [
+            226.28802611661538,
+            229.5241083237122,
+            233.11766688964897,
+            237.1317067802663,
+            241.64496453043634
+          ]
+        ]
+      },
       "labels": {
         "growth": "Revenue growth, years 1-5",
         "margin": "Net margin (net income / revenue)",
@@ -134,10 +240,10 @@
         "terminalGrowth": "Terminal growth (after year 10)"
       },
       "reasons": {
-        "growth": "DRAFT. Bear 1%: rate cuts shrink net interest income and loan growth stalls. Base 5%: close to JPM's long-run pace (FY2023-25 averaged about 7%, but 2023 was boosted by buying First Republic). Bull 8%: 2026 revenue is running about 15% above 2025, and part of that continues.",
-        "margin": "DRAFT. FY2023-25 net margin averaged about 32%. Bear 28%: credit losses rise and rate cuts squeeze lending profits. Bull 33.5%: matches 2026 so far (33.7%).",
-        "reinvestment": "DRAFT. 1.0 = equity has to grow as fast as revenue. Bear 1.2: stricter capital rules force JPM to keep more. Bull 0.8: capital relief frees money for buybacks.",
-        "terminalGrowth": "DRAFT. Long-run growth after year 10, about nominal GDP. Bear is a bit lower because big banks are mature."
+        "growth": "Bear 1%: rate cuts shrink net interest income and loan growth stalls. Base 5%: close to JPM's long-run pace (FY2023-25 averaged about 7%, but 2023 was boosted by buying First Republic). Bull 8%: 2026 revenue is running about 15% above 2025, and part of that continues.",
+        "margin": "FY2023-25 net margin averaged about 32%. Bear 28%: credit losses rise and rate cuts squeeze lending profits. Bull 33.5%: matches 2026 so far (33.7%).",
+        "reinvestment": "1.0 = equity has to grow as fast as revenue. Bear 1.2: stricter capital rules force JPM to keep more. Bull 0.8: capital relief frees money for buybacks.",
+        "terminalGrowth": "Long-run growth after year 10, about nominal GDP. Bear is a bit lower because big banks are mature."
       },
       "about": "Bank version (cash flow to shareholders). A bank's 'debt' is its raw material, so there is no cash/debt step. Each year: net income minus the equity JPM must keep to grow (regulators require capital to grow with the balance sheet). What is left could be paid out as dividends and buybacks.",
       "ratesUp1": {

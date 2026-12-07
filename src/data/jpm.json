@@ -1,4 +1,79 @@
 {
+  "fundamentals": {
+    "tags": {
+      "nii": "InterestIncomeExpenseNet",
+      "fees": "NoninterestIncome",
+      "expense": "NoninterestExpense",
+      "comp": "LaborAndRelatedExpense",
+      "provision": "ProvisionForLoanLeaseAndOtherLosses",
+      "buybacks": "PaymentsForRepurchaseOfCommonStock",
+      "dividends": "PaymentsOfDividends"
+    },
+    "fy2025": {
+      "nii": 95443,
+      "fees": 87004,
+      "expense": 95640,
+      "comp": 54487,
+      "provision": 14212,
+      "buybacks": 31591,
+      "dividends": 16625,
+      "revenue": 182447,
+      "pretax": 72595,
+      "netIncome": 57048
+    },
+    "ytd2025": {
+      "nii": 70448,
+      "fees": 66201,
+      "expense": 71657,
+      "comp": 41369,
+      "provision": 9557,
+      "buybacks": 23327,
+      "dividends": 12208,
+      "revenue": 136649,
+      "netIncome": 44023
+    },
+    "ytd2026": {
+      "nii": 77913,
+      "fees": 79442,
+      "expense": 81461,
+      "comp": 45270,
+      "provision": 7765,
+      "buybacks": 16222,
+      "dividends": 13038,
+      "revenue": 157355,
+      "netIncome": 52954
+    },
+    "balance": {
+      "2024-12-31": {
+        "assets": 4002814,
+        "deposits": 2406032,
+        "shortDebt": 52893,
+        "longDebt": 401418,
+        "equity": 344758
+      },
+      "2025-12-31": {
+        "assets": 4424900,
+        "deposits": 2559320,
+        "shortDebt": 64776,
+        "longDebt": 435206,
+        "equity": 362438
+      },
+      "2026-09-30": {
+        "assets": 5091545,
+        "deposits": 2780793,
+        "shortDebt": 71339,
+        "longDebt": 460160,
+        "equity": 372368
+      }
+    },
+    "leverage": {
+      "costsFlat": 0.251321716371651,
+      "costsUp5": 0.18544941111646818
+    },
+    "roe2025": 0.16133575416150545,
+    "roe2026Annualized": 0.19217407950760698,
+    "payout2025": 0.8451830037862852
+  },
   "source": "SEC EDGAR XBRL company facts (JPMorgan Chase & Co., CIK 0000019617): 10-K FY2023-FY2025 and 10-Q for 9 months to Sep 30, 2026",
   "retrieved": "2026-12-02",
   "tags": {

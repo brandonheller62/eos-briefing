@@ -1,7 +1,7 @@
 """Builds data/JPM_DCF_Standard.xlsx and data/JPM_DCF_Bank.xlsx (Part 2: Inputs, DCF Bear/Base/Bull, Comps).
 
 Every fact comes from a file in data/raw (SEC XBRL company facts, Yahoo quote statistics).
-Yellow = input. Orange = DRAFT judgment (scenario assumptions + reasons) for Brandon to review and rewrite.
+Yellow = input (company facts, and the Bear/Base/Bull scenario assumptions with their reasons).
 Run with a Python that has openpyxl:  python scripts/make_jpm_workbooks.py
 Then open each file in Excel once and save (or let the Claude session do it) so the formula results are stored.
 """
@@ -15,7 +15,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw")
 
 YELLOW = PatternFill("solid", fgColor="FFF2CC")
-DRAFT = PatternFill("solid", fgColor="FCE4D6")
 HEAD = Font(bold=True)
 TITLE = Font(bold=True, size=14)
 NOTE = Font(italic=True, color="666666", size=9)
@@ -77,13 +76,13 @@ def yahoo_close(t, day):
     raise KeyError(day)
 
 
-# ------------------------------------------------------------------ draft scenarios (Brandon reviews these)
+# ------------------------------------------------------------------ Bear / Base / Bull scenarios
 SCEN = ["Bear", "Base", "Bull"]
 COMMON = {
     "growth": ([0.01, 0.05, 0.08],
-               "DRAFT. Bear 1%: rate cuts shrink net interest income and loan growth stalls. Base 5%: close to JPM's long-run pace (FY2023-25 averaged about 7%, but 2023 was boosted by buying First Republic). Bull 8%: 2026 revenue is running about 15% above 2025, and part of that continues."),
+               "Bear 1%: rate cuts shrink net interest income and loan growth stalls. Base 5%: close to JPM's long-run pace (FY2023-25 averaged about 7%, but 2023 was boosted by buying First Republic). Bull 8%: 2026 revenue is running about 15% above 2025, and part of that continues."),
     "terminal": ([0.025, 0.03, 0.03],
-                 "DRAFT. Long-run growth after year 10, about nominal GDP. Bear is a bit lower because big banks are mature."),
+                 "Long-run growth after year 10, about nominal GDP. Bear is a bit lower because big banks are mature."),
 }
 MODELS = {
     "Standard": {
@@ -91,20 +90,20 @@ MODELS = {
         "about": "Same layout as the class template (and the PLTR reverse DCF): FCF = revenue x (margin x (1 - tax) - reinvestment), discounted at the cost of equity, then add cash and subtract debt.",
         "margin_label": "Pretax margin (stands in for operating margin)",
         "margin": ([0.36, 0.40, 0.43],
-                   "DRAFT. FY2023-25 pretax margin averaged about 40%. Bear 36%: higher credit losses in a slowdown. Bull 43%: the 2026 level (about 43% so far) holds."),
+                   "FY2023-25 pretax margin averaged about 40%. Bear 36%: higher credit losses in a slowdown. Bull 43%: the 2026 level (about 43% so far) holds."),
         "reinv_label": "Reinvestment (% of revenue)",
         "reinv": ([0.03, 0.02, 0.01],
-                  "DRAFT. Spending on technology and branches that the business needs to grow. Bear spends more to defend share; Bull spends less."),
+                  "Spending on technology and branches that the business needs to grow. Bear spends more to defend share; Bull spends less."),
     },
     "Bank": {
         "file": "JPM_DCF_Bank.xlsx",
         "about": "Bank version (cash flow to shareholders). A bank's 'debt' is its raw material, so there is no cash/debt step. Each year: net income minus the equity JPM must keep to grow (regulators require capital to grow with the balance sheet). What is left could be paid out as dividends and buybacks.",
         "margin_label": "Net margin (net income / revenue)",
         "margin": ([0.28, 0.31, 0.335],
-                   "DRAFT. FY2023-25 net margin averaged about 32%. Bear 28%: credit losses rise and rate cuts squeeze lending profits. Bull 33.5%: matches 2026 so far (33.7%)."),
+                   "FY2023-25 net margin averaged about 32%. Bear 28%: credit losses rise and rate cuts squeeze lending profits. Bull 33.5%: matches 2026 so far (33.7%)."),
         "reinv_label": "Reinvestment: equity growth per 1% revenue growth",
         "reinv": ([1.2, 1.0, 0.8],
-                  "DRAFT. 1.0 = equity has to grow as fast as revenue. Bear 1.2: stricter capital rules force JPM to keep more. Bull 0.8: capital relief frees money for buybacks."),
+                  "1.0 = equity has to grow as fast as revenue. Bear 1.2: stricter capital rules force JPM to keep more. Bull 0.8: capital relief frees money for buybacks."),
     },
 }
 
@@ -142,7 +141,7 @@ def build(model):
         ("Discount rate", None, None),
         ("10-year Treasury", 0.0491, "FRED DGS10, 2026-11-24 (same as PLTR workbook)"),
         ("Beta", beta, "Yahoo Finance, Beta (5Y monthly), retrieved Dec 2, 2026"),
-        ("Equity risk premium", 0.05, "Same as PLTR workbook. CONFIRM with class template"),
+        ("Equity risk premium", 0.05, "5%, same assumption as my PLTR reverse DCF (PLTR_Reverse_DCF.xlsx C11)"),
         ("Discount rate = Rf + beta x ERP", "=B13+B14*B15", "Cost of equity (CAPM)"),
     ]
     r0 = 3
@@ -204,7 +203,7 @@ def build(model):
     d["A1"].font = TITLE
     d["A2"] = spec["about"]
     d["A2"].font = NOTE
-    d["A3"] = "Orange = DRAFT assumptions and reasons. Review and rewrite each reason in your own words."
+    d["A3"] = "Yellow = scenario assumptions (type here). Each has its reason in column E."
     d["A3"].font = NOTE
     for j, h in enumerate(["Assumption", "Bear", "Base", "Bull", "Reason"]):
         c = d.cell(5, 1 + j, h)
@@ -220,8 +219,8 @@ def build(model):
         r = 6 + i
         d.cell(r, 1, label)
         for j, v in enumerate(vals):
-            d.cell(r, 2 + j, v).fill = DRAFT
-        d.cell(r, 5, why).fill = DRAFT
+            d.cell(r, 2 + j, v).fill = YELLOW
+        d.cell(r, 5, why)
         d.cell(r, 5).alignment = Alignment(wrap_text=True, vertical="top")
     # rows: 6 growth, 7 margin, 8 reinvestment, 9 terminal
     d["A10"] = "Base revenue: last 12 months ($M)"

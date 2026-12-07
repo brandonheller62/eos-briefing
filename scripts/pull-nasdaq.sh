@@ -7,7 +7,7 @@ cd "$(dirname "$0")/../data/raw" || exit 0
 UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 TO=$(date +%Y-%m-%d)
 ok=0; bad=""
-for t in SPY PLTR IGV JPM ORCL SOFI CEG NVDA ELF CROX JNJ WMT GILD NBIX LLY TTWO CVX AAPL AVGO; do
+for t in SPY PLTR IGV JPM ORCL SOFI CEG NVDA ELF CROX JNJ WMT GILD NBIX LLY TTWO CVX AAPL AVGO BAC WFC C; do
   ac=stocks; { [ "$t" = SPY ] || [ "$t" = IGV ]; } && ac=etf
   tmp="nasdaq_$t.json.tmp"
   if curl -sf --max-time 15 -A "$UA" -H "Accept: application/json" \
@@ -19,5 +19,5 @@ for t in SPY PLTR IGV JPM ORCL SOFI CEG NVDA ELF CROX JNJ WMT GILD NBIX LLY TTWO
   fi
 done
 latest=$(python3 -c "import json; print(json.load(open('nasdaq_PLTR.json'))['data']['tradesTable']['rows'][0]['date'])" 2>/dev/null)
-echo "pull-nasdaq: $ok/19 refreshed; latest close $latest${bad:+; kept old data for:$bad}"
+echo "pull-nasdaq: $ok/22 refreshed; latest close $latest${bad:+; kept old data for:$bad}"
 exit 0

@@ -243,3 +243,8 @@ input[type="range"] {
   text-align: left;
   font-size: 1.12em;
 }
+
+/* lists inside written analysis blocks */
+.brief + .brief, .brief p + p { margin-top: 0.75rem; }
+ol.brief { list-style: decimal; padding-left: 1.25rem; }
+ol.brief li + li { margin-top: 0.5rem; }
