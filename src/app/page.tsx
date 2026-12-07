@@ -179,9 +179,9 @@ export default function Page() {
             {manual.comps.source}, {dateLabel(manual.comps.date)}. n/m = not meaningful (not profitable on that measure); — = not collected. PLTR trailing P/E fell from {manual.comps.pltrHistory.peAtPurchase} at purchase to {manual.comps.pltrHistory.peNow}; EV/EBITDA from {manual.comps.pltrHistory.evEbitdaAtPurchase} to {manual.comps.pltrHistory.evEbitdaNow}.
           </Src>
 
-          <Sub>Correlation of daily returns: class holdings + {PICK}</Sub>
+          <div id="heatmap" className="scroll-mt-8"><Sub>Correlation of daily returns: class holdings + {PICK}</Sub></div>
           <Heatmap labels={risk.correlation.tickers} matrix={risk.correlation.matrix} highlight={["PLTR", PICK]} />
-          <Src>{RISK_SRC} Pearson correlation of daily returns. Hover a cell for its exact value.</Src>
+          <Src>{RISK_SRC} Pearson correlation of daily returns. Hover a cell for its exact value. Heatmap idea borrowed from {config.borrowed.classmate}.</Src>
         </Section>
 
         {/* ---------------------------------------------------------------- 5 */}

@@ -14,10 +14,10 @@ export const config = {
     /** Which section-8 scenario is the trade: "keep" (keep PLTR, add JPM) or "sell" (sell PLTR, buy JPM). */
     trade: "keep" as "keep" | "sell",
     pickTarget: "$355",
-    // Brandon's own words (Dec 3, 2026).
+    // Brandon's own words (Dec 3, 2026); grammar cleaned and prices updated to the Dec 4 close on Dec 7.
     reasoning: [
-      "JPMorgan (JPM): $355 target. JPM trades around $321.75 as of dec 3rd, so $355 is about 10% upside, or about 12% with the dividend. The bank is very profitable: it earned a 21% return on tangible common equity last quarter once you strip out a one-time securities loss, and its forward P/E of 13.08 implies about $25 in next-year EPS. If earnings grow about 6% to $26.50 and the stock keeps its 13.5x multiple, you get roughly $355. I'm below the $374 analyst consensus because costs are outpacing revenue: expenses rose 12% while revenue rose 8%. Bottom line: JPM is a best-in-class bank that's already priced fairly, so expect steady gains, not a big jump.",
-      "Palantir (PLTR): $200 target. PLTR closed at $183.84 as of december 3rd, so $200 is about 9% upside, with a very wide range around it. The business is booming: revenue rose 96% last quarter to $2.3 billion, and management raised full-year guidance to roughly 91% growth. The problem is the price. At a forward P/E of 80.10, investors are paying about 80 times next year's EPS of roughly $2.30. If earnings grow about 45% to $3.35 and the multiple cools to 60x as growth slows, the stock lands near $200. That's the base case. A stumble could send it toward $120, and if growth stays above 70% it could reach $270. Bottom line: the company is great, but the stock already prices in years of great results.",
+      "JPMorgan (JPM): $355 target. JPM closed at $317.85 on Dec 4, 2026, so $355 is about 12% upside, or about 14% including the dividend. The bank is very profitable: excluding a one-time securities loss, it earned a 21% return on tangible common equity last quarter. Its forward P/E of 13.08 (as of Dec 2) implies about $25 in next-year EPS. If earnings grow about 6% to $26.50 and the stock keeps a 13.5x multiple, that gives roughly $355. I'm below the $374 analyst consensus because costs are outpacing revenue: expenses rose 12% while revenue rose 8%. Bottom line: JPM is a best-in-class bank that's already fairly priced, so I expect steady gains, not a big jump.",
+      "Palantir (PLTR): $200 target. PLTR closed at $177.92 on Dec 4, 2026, so $200 is about 12% upside, with a very wide range around it. The business is booming: revenue rose 96% last quarter to $2.3 billion, and management raised full-year guidance to roughly 91% growth. The problem is the price. At a forward P/E of 80.10 (as of Dec 2), investors are paying about 80 times next year's EPS of roughly $2.30. If earnings grow about 45% to $3.35 and the multiple cools to 60x as growth slows, the stock lands near $200. That's the base case. A stumble could send it toward $120, and if growth stays above 70%, it could reach $270. Bottom line: the company is great, but the stock already prices in years of great results.",
     ],
   },
 
@@ -36,8 +36,8 @@ export const config = {
 
   /* 10. Borrowed feature + shout-out. Fill both, then build the feature in src/components/BorrowedFeature.tsx */
   borrowed: {
-    feature: "[BRANDON: feature name]",
-    classmate: "[BRANDON: classmate's name]",
+    feature: "the correlation heatmap",
+    classmate: "James",
     link: "", // optional link to their briefing
   },
 } as const;
