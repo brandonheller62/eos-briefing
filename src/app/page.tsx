@@ -369,7 +369,7 @@ export default function Page() {
         <Section n={10} id="sources" title="Sources and build log">
           <Sub>Data sources</Sub>
           <ul className="brief max-w-[80ch]">
-            <li>Daily closes, Sep 4 – {dateLabel(prices.asOf)}, all tickers: Nasdaq historical quotes API (api.nasdaq.com), pulled Dec 3, 2026. Not dividend-adjusted.</li>
+            <li>Daily closes, Sep 4 – {dateLabel(prices.asOf)}, all tickers: Nasdaq historical quotes API (api.nasdaq.com), pulled Dec 7, 2026. Not dividend-adjusted.</li>
             <li>Cross-check against my class price sheet ({prices.file}, Sep 3 – {dateLabel(prices.workbookEnd)}): Nasdaq and the sheet agree on {(prices.workbookVsNasdaq.overlap - prices.workbookVsNasdaq.disagreements).toLocaleString("en-US")} of {prices.workbookVsNasdaq.overlap.toLocaleString("en-US")} closes; the {prices.workbookVsNasdaq.disagreements} differences (at most {usd(prices.workbookVsNasdaq.maxDiff)}) are Nov 27 half-day values the sheet took from Google Finance.</li>
             <li>Risk-free rate: {risk.riskFree.source}, {dateLabel(risk.riskFree.date)}. 10-year Treasury: {dcf.notes.riskFree.note}.</li>
             <li>PLTR beta (Yahoo): {risk.yahooBeta.source}, {dateLabel(risk.yahooBeta.date)}.</li>

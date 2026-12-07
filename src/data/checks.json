@@ -1373,47 +1373,47 @@
   },
   {
     "section": "3",
-    "figure": "PLTR latest close (2026-12-02)",
-    "site": 183.84,
-    "source": 183.84,
+    "figure": "PLTR latest close (2026-12-04)",
+    "site": 177.92,
+    "source": 177.92,
     "sourceRef": "Nasdaq historical API",
     "status": "manual"
   },
   {
     "section": "4",
-    "figure": "PLTR return (to 2026-12-02)",
-    "site": 0.05455171226983291,
+    "figure": "PLTR return (to 2026-12-04)",
+    "site": 0.020593127975678138,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "PLTR volatility (to 2026-12-02)",
-    "site": 0.5422327448535764,
+    "figure": "PLTR volatility (to 2026-12-04)",
+    "site": 0.5358992969033708,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "PLTR beta (to 2026-12-02)",
-    "site": 2.075542553194258,
+    "figure": "PLTR beta (to 2026-12-04)",
+    "site": 2.0631435323781293,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "PLTR Sharpe (to 2026-12-02)",
-    "site": 0.5909406309578269,
+    "figure": "PLTR Sharpe (to 2026-12-04)",
+    "site": 0.3342219729070544,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "PLTR max drawdown (to 2026-12-02)",
+    "figure": "PLTR max drawdown (to 2026-12-04)",
     "site": -0.31360918440564456,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
@@ -1421,39 +1421,39 @@
   },
   {
     "section": "4",
-    "figure": "JPM return (to 2026-12-02)",
-    "site": -0.09351996430961396,
+    "figure": "JPM return (to 2026-12-04)",
+    "site": -0.11373522194958718,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "JPM volatility (to 2026-12-02)",
-    "site": 0.22550951898739025,
+    "figure": "JPM volatility (to 2026-12-04)",
+    "site": 0.22355758021270816,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "JPM beta (to 2026-12-02)",
-    "site": 0.7323974113893367,
+    "figure": "JPM beta (to 2026-12-04)",
+    "site": 0.727211022289635,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "JPM Sharpe (to 2026-12-02)",
-    "site": -1.8792080532620048,
+    "figure": "JPM Sharpe (to 2026-12-04)",
+    "site": -2.24284509895025,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "JPM max drawdown (to 2026-12-02)",
+    "figure": "JPM max drawdown (to 2026-12-04)",
     "site": -0.13414566138746375,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
@@ -1461,23 +1461,23 @@
   },
   {
     "section": "4",
-    "figure": "SPY return (to 2026-12-02)",
-    "site": -0.040678274192082475,
+    "figure": "SPY return (to 2026-12-04)",
+    "site": -0.054674820498837984,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "SPY volatility (to 2026-12-02)",
-    "site": 0.20124714794877874,
+    "figure": "SPY volatility (to 2026-12-04)",
+    "site": 0.20007836264098813,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "SPY beta (to 2026-12-02)",
+    "figure": "SPY beta (to 2026-12-04)",
     "site": 1,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
@@ -1485,15 +1485,15 @@
   },
   {
     "section": "4",
-    "figure": "SPY Sharpe (to 2026-12-02)",
-    "site": -0.9697161229010525,
+    "figure": "SPY Sharpe (to 2026-12-04)",
+    "site": -1.242890878725342,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
     "status": "computed"
   },
   {
     "section": "4",
-    "figure": "SPY max drawdown (to 2026-12-02)",
+    "figure": "SPY max drawdown (to 2026-12-04)",
     "site": -0.1145952328999218,
     "source": "-",
     "sourceRef": "computed from Nasdaq closes with the formulas verified above",
@@ -1864,7 +1864,7 @@
   {
     "section": "8",
     "figure": "Portfolio sell: volatility",
-    "site": 0.22185178543374134,
+    "site": 0.22196219375417706,
     "source": "-",
     "sourceRef": "computed; equal weights",
     "status": "computed"
@@ -1872,7 +1872,7 @@
   {
     "section": "8",
     "figure": "Portfolio sell: beta",
-    "site": 0.9757937806048078,
+    "site": 0.9827690025692695,
     "source": "-",
     "sourceRef": "computed; equal weights",
     "status": "computed"
@@ -1880,7 +1880,7 @@
   {
     "section": "8",
     "figure": "Portfolio keep: volatility",
-    "site": 0.2311724172536233,
+    "site": 0.23108577145588047,
     "source": "-",
     "sourceRef": "computed; equal weights",
     "status": "computed"
@@ -1888,7 +1888,7 @@
   {
     "section": "8",
     "figure": "Portfolio keep: beta",
-    "site": 1.0404848848747754,
+    "site": 1.0463204454992026,
     "source": "-",
     "sourceRef": "computed; equal weights",
     "status": "computed"

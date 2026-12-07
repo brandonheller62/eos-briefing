@@ -29,7 +29,7 @@ export const config = {
 
   /* 9a. Beta comparison. This draft states the facts; edit it into your own words if your teacher wants that. */
   betaExplanation: [
-    "The two betas measure different things. Mine uses 61 daily returns from Sep 4 to Dec 2, 2026, measured against SPY. Yahoo's uses 60 monthly returns over five years against the S&P 500.",
+    "The two betas measure different things. Mine uses 63 daily returns from Sep 4 to Dec 4, 2026, measured against SPY. Yahoo's uses 60 monthly returns over five years against the S&P 500.",
     "A short window is dominated by recent events. In this quarter PLTR moved about twice as much as SPY on a typical day, and the window includes the November selloff, when SPY fell about 11% from its peak. Five years of monthly data average across calmer periods. They also smooth out daily noise that doesn't carry over from one day to the next.",
     "For the discount rate I used Yahoo's 1.61, because 61 days is too short to estimate a long-run beta reliably.",
   ],
