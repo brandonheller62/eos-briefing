@@ -16,8 +16,9 @@ import { BorrowedFeature } from "@/components/BorrowedFeature";
 import { pct, usd, usdM, usdMx, num, tone, dateLabel } from "@/lib/format";
 import type { ReverseDcfInputs } from "@/lib/dcf";
 
-// Rendered on every request: price-based numbers are recomputed from live Nasdaq closes (src/lib/live.ts).
-export const dynamic = "force-dynamic";
+// Same as market-monitor: the page is served from cache and re-rendered with fresh Nasdaq closes
+// (src/lib/live.ts) at most once a minute, triggered by the first visit after it goes stale.
+export const revalidate = 60;
 
 const PICK = "JPM" as const;
 

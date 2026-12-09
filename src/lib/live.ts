@@ -99,7 +99,7 @@ async function attempt(symbol: string, now: Date): Promise<Attempt> {
   const url = `https://api.nasdaq.com/api/quote/${symbol}/historical?assetclass=${assetclass}&fromdate=2026-09-01&todate=${now.toISOString().slice(0, 10)}&limit=200`;
   let res: Response;
   try {
-    res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(10_000) });
+    res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" }, next: { revalidate: 60 }, signal: AbortSignal.timeout(10_000) });
   } catch (err) {
     return { ok: false, reason: (err as Error).name === "TimeoutError" ? "timeout" : "network error" };
   }
