@@ -43,10 +43,10 @@ function check(c: Omit<Check, "status"> & { status?: Check["status"] }) {
 // Displayed numbers: Nasdaq daily closes (same free API as market-monitor), Sep 4 -> latest settled close.
 // Verification: the same math run on PLTR_EOS_Stats.xlsx (Prices tab, ends Nov 27) must reproduce every
 // Stats and Correlation cell, which proves the site's formulas equal the spreadsheet's.
+import { computeDisplayed, allTickers } from "../src/lib/live";
 const PURCHASE = "2026-09-04";
 const WORKBOOK_END = "2026-11-27";
 const PICK = "JPM";
-const CANDIDATES = ["JPM", "BAC", "WFC", "C"]; // banks tested for Part 2 step 2
 const STATS_FILE = "PLTR_EOS_Stats.xlsx";
 let END = WORKBOOK_END; // replaced by the latest Nasdaq close
 
@@ -58,6 +58,7 @@ const holdings: string[] = holdingsFile.holdings;
 let series: Record<string, number[]> = {};
 let rets: Record<string, number[]> = {};
 let workbookPltrClose = 0;
+let displayed: ReturnType<typeof computeDisplayed> | null = null;
 const statsClassEW: { vol: number; beta: number } | null = null; // checked inside buildPricesAndRisk instead
 
 function yahoo(t: string): Record<string, number> {
@@ -199,14 +200,12 @@ async function buildPricesAndRisk() {
   check({ section: "4", figure: "PLTR Nov 27 close (Part 1 'current')", site: workbookPltrClose, source: part1.pltr.current, sourceRef: "Part 1 write-up; workbook Prices tab" });
 
   // ================= Displayed run: Nasdaq prices, Sep 4 - latest close =================
-  const D = analyze(nq, tickers, END, rf);
+  // Same function the page runs on live Nasdaq closes (src/lib/live.ts).
+  const nqAll: Book = Object.fromEntries(allTickers(holdings).map((t) => [t, nq[t] ?? nasdaq(t)]));
+  const D = computeDisplayed(nqAll, holdings, rf, holdingsFile.weights ?? null);
+  displayed = D;
   series = D.series;
   rets = D.rets;
-  // Part 2 step 2: other banks considered before picking JPM (same dates as the displayed run).
-  for (const t of CANDIDATES.filter((c) => c !== PICK)) {
-    const book = nasdaq(t);
-    rets[t] = dailyReturns(D.dates.map((d) => { const v = book[d]; if (v == null) throw new Error(`No price for ${t} on ${d}`); return v; }));
-  }
   check({ section: "1/3", figure: "PLTR purchase price, Nasdaq vs workbook", site: D.series.PLTR[0], source: V.series.PLTR[0], sourceRef: "data/raw/nasdaq_PLTR.json vs workbook" });
   check({ section: "3", figure: `PLTR latest close (${END})`, site: D.series.PLTR.at(-1)!, source: D.series.PLTR.at(-1)!, sourceRef: "Nasdaq historical API", status: "manual" });
   for (const t of ["PLTR", PICK, "SPY"]) {
@@ -215,11 +214,10 @@ async function buildPricesAndRisk() {
       check({ section: "4", figure: `${t} ${k} (to ${END})`, site: v, source: "-", sourceRef: "computed from Nasdaq closes with the formulas verified above", status: "computed" });
   }
 
-  const corrTickers = [...holdings, PICK, "SPY"];
-  const corr = corrTickers.map((a) => corrTickers.map((b) => correlation(D.rets[a], D.rets[b])));
   const SRC_PRICES = `Nasdaq daily closes (api.nasdaq.com historical quotes), not dividend-adjusted.`;
   write("prices.json", {
-    purchaseDate: PURCHASE, asOf: END, pick: PICK, source: SRC_PRICES, file: STATS_FILE, workbookEnd: WORKBOOK_END,
+    purchaseDate: PURCHASE, asOf: D.asOf, pick: PICK, source: SRC_PRICES, file: STATS_FILE, workbookEnd: WORKBOOK_END,
+    holdings, weights: holdingsFile.weights ?? null, savedOn: new Date().toISOString().slice(0, 10),
     dates: D.dates, series: D.series,
     workbookVsNasdaq: { overlap, disagreements, maxDiff: Math.round(maxDiff * 100) / 100, diffs },
     workbookPltrClose,
@@ -229,7 +227,7 @@ async function buildPricesAndRisk() {
     riskFree: { ...part1.riskFree, value: rf, cell: `${STATS_FILE} Stats!B4` },
     yahooBeta: { ...part1.yahooBeta, PLTR: yahooBeta, cell: `${STATS_FILE} Stats!B36` },
     stats: D.stats,
-    correlation: { tickers: corrTickers, matrix: corr },
+    correlation: D.correlation,
     attribution: D.attribution,
     source: SRC_PRICES,
     verified: { end: WORKBOOK_END, file: STATS_FILE, pltrReturn: V.stats.PLTR.totalReturn, spyReturn: V.stats.SPY.totalReturn, pltrBeta: V.stats.PLTR.beta },
@@ -402,56 +400,18 @@ function buildJpm() {
 
 // ---------------------------------------------------------------- portfolio
 function buildPortfolio() {
-  const w0: Record<string, number> = holdingsFile.weights ?? Object.fromEntries(holdings.map((t) => [t, 1 / holdings.length]));
-  const sell: Record<string, number> = { ...w0, [PICK]: w0.PLTR };
-  delete sell.PLTR;
-  const keepN = holdings.length + 1;
-  const keep: Record<string, number> = Object.fromEntries([...holdings, PICK].map((t) => [t, 1 / keepN]));
-  const port = (w: Record<string, number>) => {
-    // Daily-rebalanced portfolio return = sum of weight x stock return each day.
-    const n = rets.SPY.length;
-    const r = Array.from({ length: n }, (_, k) => Object.entries(w).reduce((s, [t, wt]) => s + wt * rets[t][k], 0));
-    return {
-      weights: w,
-      vol: stdev(r) * Math.sqrt(TRADING_DAYS),
-      beta: covariance(r, rets.SPY) / covariance(rets.SPY, rets.SPY),
-      annReturn: mean(r) * TRADING_DAYS,
-    };
-  };
-  const sc = { before: port(w0), sell: port(sell), keep: port(keep) };
-  if (statsClassEW) {
-    check({ section: "8", figure: "Class EW portfolio volatility", site: sc.before.vol, source: statsClassEW.vol, sourceRef: `${STATS_FILE} Stats!C26`, tolerance: 1e-9 });
-    check({ section: "8", figure: "Class EW portfolio beta", site: sc.before.beta, source: statsClassEW.beta, sourceRef: `${STATS_FILE} Stats!D26`, tolerance: 1e-9 });
-  }
-  for (const [k, v] of Object.entries(sc)) {
+  const D = displayed!;
+  for (const [k, v] of Object.entries(D.scenarios)) {
     if (k === "before") continue;
     check({ section: "8", figure: `Portfolio ${k}: volatility`, site: v.vol, source: "-", sourceRef: "computed; equal weights", status: "computed" });
     check({ section: "8", figure: `Portfolio ${k}: beta`, site: v.beta, source: "-", sourceRef: "computed; equal weights", status: "computed" });
   }
-  const before = port(w0);
-  const candidates = CANDIDATES.map((t) => {
-    const wAdd: Record<string, number> = Object.fromEntries([...holdings, t].map((x) => [x, 1 / keepN]));
-    const p = port(wAdd);
-    const others = holdings.map((h) => correlation(rets[t], rets[h]));
-    return {
-      ticker: t,
-      avgCorrHoldings: others.reduce((a, b) => a + b, 0) / others.length,
-      corrPltr: correlation(rets[t], rets.PLTR),
-      corrSpy: correlation(rets[t], rets.SPY),
-      vol: p.vol, beta: p.beta,
-      volChange: p.vol - before.vol, betaChange: p.beta - before.beta,
-    };
-  });
-  for (const c of candidates) check({ section: "8", figure: `Candidate ${c.ticker}: portfolio vol after adding`, site: c.vol, source: "-", sourceRef: "computed; equal weights", status: "computed" });
+  for (const c of D.candidates) check({ section: "8", figure: `Candidate ${c.ticker}: portfolio vol after adding`, site: c.vol, source: "-", sourceRef: "computed; equal weights", status: "computed" });
   write("portfolio.json", {
-    candidates,
+    candidates: D.candidates,
     assumption: holdingsFile.weights ? "Class weights from data/manual/portfolio_weights.json" : holdingsFile.ASSUMPTION,
-    window: { start: PURCHASE, end: END },
-    scenarios: {
-      before: { label: "Before: class portfolio today", ...port(w0) },
-      sell: { label: `After: sell PLTR, buy ${PICK} (same weight)`, ...port(sell) },
-      keep: { label: `After: keep PLTR, add ${PICK} (all equal)`, ...port(keep) },
-    },
+    window: { start: PURCHASE, end: D.asOf },
+    scenarios: D.scenarios,
   });
 }
 

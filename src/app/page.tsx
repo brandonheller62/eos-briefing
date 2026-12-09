@@ -1,8 +1,9 @@
-import prices from "@/data/prices.json";
-import risk from "@/data/risk.json";
+import pricesSaved from "@/data/prices.json";
+import riskSaved from "@/data/risk.json";
 import dcf from "@/data/dcf.json";
 import jpm from "@/data/jpm.json";
-import portfolio from "@/data/portfolio.json";
+import portfolioSaved from "@/data/portfolio.json";
+import { liveBook, computeDisplayed, allTickers, type Book } from "@/lib/live";
 import manual from "@/data/manual.json";
 import jpmdcfRaw from "@/data/jpmdcf.json";
 import { config, youtubeEmbed } from "@/config";
@@ -15,14 +16,26 @@ import { BorrowedFeature } from "@/components/BorrowedFeature";
 import { pct, usd, usdM, usdMx, num, tone, dateLabel } from "@/lib/format";
 import type { ReverseDcfInputs } from "@/lib/dcf";
 
-const PICK = prices.pick as "JPM";
-const S = risk.stats;
-const last = (t: keyof typeof prices.series) => prices.series[t][prices.series[t].length - 1];
-const first = (t: keyof typeof prices.series) => prices.series[t][0];
-const ASOF = dateLabel(prices.asOf);
-const PRICE_SRC = `As of ${ASOF} close. Source: Nasdaq daily closes (api.nasdaq.com historical quotes), not dividend-adjusted.`;
-const END_LABEL = dateLabel(prices.asOf, false);
-const RISK_SRC = `${dateLabel(risk.window.start)} – ${ASOF}, ${risk.window.nReturns} daily returns. Computed from the price data above. Risk-free ${pct(risk.riskFree.value, 2, false)} (${risk.riskFree.source}, ${dateLabel(risk.riskFree.date)}).`;
+// Rendered on every request: price-based numbers are recomputed from live Nasdaq closes (src/lib/live.ts).
+export const dynamic = "force-dynamic";
+
+const PICK = "JPM" as const;
+
+/** Saved closes from the last build: the fallback for any ticker Nasdaq doesn't answer for. */
+const SAVED: Book = Object.fromEntries(
+  Object.entries(pricesSaved.series).map(([t, v]) => [t, Object.fromEntries(pricesSaved.dates.map((d, k) => [d, (v as number[])[k]]))]),
+);
+
+async function loadPrices() {
+  const tickers = allTickers(pricesSaved.holdings);
+  const { book, failed, fetchedAt } = await liveBook(tickers, SAVED);
+  const L = computeDisplayed(book, pricesSaved.holdings, riskSaved.riskFree.value, pricesSaved.weights as Record<string, number> | null);
+  const prices = { ...pricesSaved, asOf: L.asOf, dates: L.dates, series: L.series as typeof pricesSaved.series };
+  const risk = { ...riskSaved, window: L.window, stats: L.stats as typeof riskSaved.stats, correlation: L.correlation, attribution: L.attribution };
+  const portfolio = { ...portfolioSaved, window: { start: L.window.start, end: L.asOf }, scenarios: L.scenarios as typeof portfolioSaved.scenarios, candidates: L.candidates };
+  return { prices, risk, portfolio, failed, fetchedAt, live: failed.length < tickers.length };
+}
+
 const dcfInputs = dcf.inputs as ReverseDcfInputs;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const jd = jpmdcfRaw as any;
@@ -36,7 +49,16 @@ const NAV = [
   ["dcf", "DCF"], ["credit", "Credit"], ["portfolio", "Portfolio"], ["test", "Model test"], ["sources", "Sources"],
 ] as const;
 
-export default function Page() {
+export default async function Page() {
+  const { prices, risk, portfolio, failed, fetchedAt, live } = await loadPrices();
+  const S = risk.stats;
+  const last = (t: keyof typeof prices.series) => prices.series[t][prices.series[t].length - 1];
+  const first = (t: keyof typeof prices.series) => prices.series[t][0];
+  const ASOF = dateLabel(prices.asOf);
+  const PRICE_SRC = `As of ${ASOF} close. Source: Nasdaq daily closes (api.nasdaq.com historical quotes), not dividend-adjusted.`;
+  const END_LABEL = dateLabel(prices.asOf, false);
+  const RISK_SRC = `${dateLabel(risk.window.start)} – ${ASOF}, ${risk.window.nReturns} daily returns. Computed from the price data above. Risk-free ${pct(risk.riskFree.value, 2, false)} (${risk.riskFree.source}, ${dateLabel(risk.riskFree.date)}).`;
+
   const embed = youtubeEmbed(config.video.url);
   const q3 = manual.q3;
   const scen = portfolio.scenarios;
@@ -473,7 +495,7 @@ export default function Page() {
         <Section n={10} id="sources" title="Sources and build log">
           <Sub>Data sources</Sub>
           <ul className="brief max-w-[80ch]">
-            <li>Daily closes, Sep 4 – {dateLabel(prices.asOf)}, all tickers: Nasdaq historical quotes API (api.nasdaq.com), pulled Dec 7, 2026. Not dividend-adjusted.</li>
+            <li>Daily closes, Sep 4 – {dateLabel(prices.asOf)}, all tickers: Nasdaq historical quotes API (api.nasdaq.com), {live ? <>fetched live when this page loaded ({new Date(fetchedAt).toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" })} ET){failed.length > 0 && <>; saved copy from {dateLabel(prices.savedOn)} used for {failed.join(", ")}</>}</> : <>Nasdaq didn&apos;t answer, so this is the saved copy from {dateLabel(prices.savedOn)}</>}. Settled closes only. Not dividend-adjusted.</li>
             <li>Cross-check against my class price sheet ({prices.file}, Sep 3 – {dateLabel(prices.workbookEnd)}): Nasdaq and the sheet agree on {(prices.workbookVsNasdaq.overlap - prices.workbookVsNasdaq.disagreements).toLocaleString("en-US")} of {prices.workbookVsNasdaq.overlap.toLocaleString("en-US")} closes; the {prices.workbookVsNasdaq.disagreements} differences (at most {usd(prices.workbookVsNasdaq.maxDiff)}) are Nov 27 half-day values the sheet took from Google Finance.</li>
             <li>Risk-free rate: {risk.riskFree.source}, {dateLabel(risk.riskFree.date)}. 10-year Treasury: {dcf.notes.riskFree.note}.</li>
             <li>PLTR beta (Yahoo): {risk.yahooBeta.source}, {dateLabel(risk.yahooBeta.date)}.</li>
@@ -495,7 +517,7 @@ export default function Page() {
 
         <footer className="section-rule py-10">
           <p className="src">
-            Built with Next.js as a static site: no server, no login, no live data. Every number comes from a file in data/ through scripts/build-data.ts. Not investment advice. {config.author}, {config.course}.
+            Built with Next.js. No login. Prices are fetched from Nasdaq each time the page loads; every other number comes from a file in data/ through scripts/build-data.ts. Not investment advice. {config.author}, {config.course}.
           </p>
         </footer>
       </main>
