@@ -509,6 +509,16 @@ export default async function Page() {
             <li>Video: {config.video.caption}</li>
           </ul>
 
+          <Sub>Key prompts</Sub>
+          <ol className="brief max-w-[80ch]">
+            {config.keyPrompts.map((k) => (
+              <li key={k.prompt}>
+                <span className="text-accent">&ldquo;{k.prompt}&rdquo;</span> <span className="src">({dateLabel(k.date)})</span>
+                <div className="text-muted">{k.result}</div>
+              </li>
+            ))}
+          </ol>
+
           <Sub>Borrowed feature</Sub>
           <BorrowedFeature />
           <p className="mt-4 text-[1rem]">

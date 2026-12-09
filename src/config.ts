@@ -82,6 +82,15 @@ export const config = {
     "For the discount rate I used Yahoo's 1.61, because about three months of daily data is too short to estimate a long-run beta reliably.",
   ],
 
+  /* 10. Build log: key prompts. */
+  keyPrompts: [
+    { date: "2026-12-03", prompt: "can you use the same free nasdaq api to pull", result: "Prices moved to Nasdaq's free historical API, the same one my market-monitor site uses." },
+    { date: "2026-12-07", prompt: "credit the heatmap to james", result: "Shout-out added next to the heatmap." },
+    { date: "2026-12-07", prompt: "for the jpm and pltr write up fix the grammar and correct dates", result: "Caught a Dec 2 close labeled Dec 3; prices and upside corrected." },
+    { date: "2026-12-07", prompt: "is anything missing from the website check back with the rubric", result: "Found and added the missing trigger, sensitivity table, candidate stocks and JPM funding." },
+    { date: "2026-12-09", prompt: "make prices refresh on every reload - pull from nasdaq api same as market monitor", result: "Prices now load live from Nasdaq, refreshed at most once a minute." },
+  ],
+
   /* 10. Borrowed feature + shout-out. Fill both, then build the feature in src/components/BorrowedFeature.tsx */
   borrowed: {
     feature: "the correlation heatmap",
